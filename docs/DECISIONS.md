@@ -6,12 +6,11 @@ Record decisions with date, status, rationale and relevant changes. Proposed ite
 |---|---|---|
 | 2026-12-10 | Tatweer Track 2 Community; frontend-only interactive prototype | Agreed direction |
 | 2026-12-10 | Public landing, visual login, member and farmer dashboards | Agreed direction |
-| 2026-12-10 | GitHub Pages and target domain tatweer.pagik.eu | Agreed direction; setup unverified |
+| 2026-12-10 | GitHub Pages and target domain tatweer.pagik.eu | Verified for the public preview |
 | 2026-12-10 | Liwa Roots MVP name and sand/palm palette | Approved |
 | 2026-12-10 | React, TypeScript, Vite, hash routing and GitHub Actions | Approved |
 | 2026-12-10 | English interface and fictional, frontend-only interactions | Approved |
 | 2026-12-10 | Monthly and annual plans, full/shared/multiple plants, all demo crops, custom names, family access, independent farms, club-only plans, gifts, new planting and flexible harvest splits | Club-only plans superseded by v3 |
-
 | 2026-12-10 | Preserve the team repository as origin and publish from private preview main by push or manual dispatch | Approved |
 | 2026-12-10 | Public landing story v2, public marketplace and self-contained farm map, passport, harvest and voting previews | Approved |
 | 2026-12-10 | Family and Education programmes, Community Club as a Family benefit, two-way harvest and farm-coordinated use of donated produce | Approved |
@@ -20,5 +19,7 @@ Record decisions with date, status, rationale and relevant changes. Proposed ite
 | 2026-12-10 | Farmer operations share Member project, booking, order and harvest data. Donations and family fulfilment progress independently. | Approved |
 | 2026-12-10 | Farmer Portal Lite uses five primary destinations and preserves advanced screens and existing demo state | Approved |
 
+| 2026-12-10 | Release candidate feature freeze and approved Oasis mark for shared branding and favicon | Approved |
+
 ## Open items
-GitHub Pages settings, DNS and public deployment remain pending verification. Production services and additional localization remain outside the MVP.
+GitHub Pages and the live custom domain serve HTTPS. The Pages setting to enforce HTTPS is off. Production services and additional localization are outside the release scope.

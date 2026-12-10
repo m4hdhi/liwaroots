@@ -63,3 +63,16 @@ The team repository remains `origin` (`m4hdhi/liwaroots`). The private publicati
 - Reduced the overview to one photograph, four essential figures and a short action list. Reused local agricultural imagery where it identifies a farm, project or harvest request.
 - Unified member requests and donation coordination under Harvest & Giving. Family fulfilment and donation distribution remain independent in the shared demo state. My Farm groups project records, map and care notes, and Farm Visits includes bookings and events.
 - TypeScript, production build and Chromium validation passed, including 320 px layout, old links, cross-role dates and honey, independent completion and impact, later batches, visit updates, public checkout and the approved landing page.
+
+## Release candidate v1.0
+
+- Unified the header, portal sidebar, footer and favicon under the approved Oasis mark. Preserved the existing visual system and approved journeys.
+- Refined the narrow-screen marketplace grid and public header, removed the redundant demo entry on the role picker, and used distinct Member and Farmer overview photographs.
+- TypeScript and production build passed. Tested 54 routes at 1440, 768 and 320 px in Chromium from a static `/liwaroots/` subpath. Decoded all 21 WebP photos and the shared SVG. The checked journeys produced no browser console or request errors.
+- Verified the full landing-to-member-to-farmer-to-member journey in one tab, including simulated guest checkout, keyboard navigation and the separate family fulfilment and donation outcome totals.
+- The published Farmer Portal Lite build remains on the custom domain. GitHub Pages workflow mode, DNS CNAME and trusted HTTPS were verified. HTTPS enforcement is off. The RC is included in the final source submission. Publishing it to the preview site is a separate step.
+
+## Final source submission
+
+- The English README documents the problem, proposed ecosystem, two membership programmes, giving model and judge walkthrough. It includes two Mermaid diagrams and eight optimised WebP screenshots captured from the working production build.
+- Verified README image paths and anchors, clean dependency installation, TypeScript checks and the production build.

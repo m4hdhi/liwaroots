@@ -4,17 +4,17 @@ import type { Role } from '../data/demo'
 import { Marketplace } from '../components/Marketplace'
 import type { Demo } from '../data/useDemo'
 
-export function Header() {
+export function Header({ showDemoLink = true }: { showDemoLink?: boolean }) {
   return <header className="public-header"><div className="public-nav">
     <Brand />
     <nav aria-label="Main navigation"><a href="#/explore">Explore</a><a href="#/about">Our mission</a><a href="#/marketplace">Marketplace</a></nav>
-    <a className="button small" href="#/login">Open demo <Icon name="arrow" size={16} /></a>
+    {showDemoLink && <a className="button small" href="#/login">Open demo <Icon name="arrow" size={16} /></a>}
   </div></header>
 }
 
 export function Login({ destination }: { destination?: string }) {
   const [role, setRole] = useState<Role>('member')
-  return <><Header /><main className="login" id="main-content">
+  return <><Header showDemoLink={false} /><main className="login" id="main-content">
     <div className="login-photo"><div><p className="eyebrow">LIWA OASIS</p><h2>Grow with<br />the oasis.</h2></div></div>
     <section className="login-panel"><p className="eyebrow accent">INTERACTIVE PROTOTYPE</p><h1>Choose a demo role</h1><p>Explore a fictional account. No credentials are needed.</p>
       <fieldset className="role-options"><legend className="sr-only">Demo role</legend>

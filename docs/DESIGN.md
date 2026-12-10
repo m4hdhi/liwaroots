@@ -1,12 +1,12 @@
 # Design direction
 
-**Status:** Proposed baseline, pending refinement.
+**Status:** Release candidate v1.0.
 
 ## Identity
-Working name: Liwa Roots. Tagline proposal: Grow. Connect. Give back.
+Liwa Roots uses the Oasis mark, a minimalist palm, sun and dunes. The navigation and favicon use the same SVG. Georgia is the display face and system sans-serif is used for interface text.
 Natural, warm, editorial, contemporary. Inspired by Liwa's golden dunes and green date palm groves; no claim of official branding.
 
-## Proposed tokens
+## Colour tokens
 | Token | HEX | Role |
 |---|---|---|
 | Ivory | #F7F3EB | Base surface |
@@ -16,7 +16,7 @@ Natural, warm, editorial, contemporary. Inspired by Liwa's golden dunes and gree
 | Palm | #496247 | Primary accent |
 | Oasis | #25382C | Dark text and primary surfaces |
 
-Check actual contrast before selecting text/button color pairings. Typography, final logo and asset selection remain open.
+Ivory and sand are the primary surfaces, with Oasis for normal text and primary controls.
 
 ## Landing page
 Keep the original oasis hero. Alternate full-width photo crops, editorial text, split layouts and interactive previews. Use dune-shaped edges on selected sections. The six feature cards link to story sections. Use Intersection Observer for one-time CSS reveals, with reduced motion disabling the reveals and smooth scroll.

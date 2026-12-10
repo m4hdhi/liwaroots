@@ -16,7 +16,7 @@ export function Overview({ demo }: { demo: Demo }) {
   const active = demo.memberships.filter(item => !item.gift)
   return <>
     <header className="member-hero">
-      <StoryImage file="mission-farmer.webp" alt="A grower at work in a date palm grove" className="member-hero-photo" />
+      <StoryImage file="membership-family.webp" alt="A family walking through a date palm grove" className="member-hero-photo" />
       <div className="member-hero-copy"><p className="eyebrow">MY OASIS</p><h1>Welcome, {demo.displayName}.</h1>
         <p>See what is growing and what you can share from this season’s harvest.</p>
         <a className="button light small" href="#/member/projects">My Farm Projects <Icon name="arrow" size={16} /></a>

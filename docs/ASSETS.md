@@ -49,3 +49,9 @@ These fictional agricultural illustrations were generated with the built-in Open
 Common prompt prefix:
 
 > Photorealistic editorial landscape photograph, 3:2 crop, warm natural daylight, golden sand and olive greens, fictional Liwa Oasis UAE farm. No lettering, branding or watermarks.
+
+## Release candidate branding
+
+`public/oasis-mark.svg` is an original vector drawn for Liwa Roots using the approved palm, sun and dunes concept. The same file is used for the header, portal sidebar, footer and SVG favicon.
+
+The eight WebP files in `docs/screenshots/` were captured from the working release candidate in Chromium at 1440 × 940 and optimised for the README. The Harvest & Giving screenshot records an allocation created in the demo browser session.

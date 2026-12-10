@@ -179,8 +179,6 @@
   .farm-map-layout { gap: 0; }
 }
 @media (max-width: 480px) {
-  .public-header:has(+ .story) .public-nav .brand { font-size: 1.35rem; }
-  .public-header:has(+ .story) .public-nav .button { white-space: nowrap; }
   .programme-cards { grid-template-columns: 1fr; }
   .editorial-list > div { grid-template-columns: 1fr; }
 }

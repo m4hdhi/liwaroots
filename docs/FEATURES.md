@@ -1,6 +1,6 @@
 # Feature scope
 
-All features below are simulated frontend experiences. The MVP includes the core demo and the supporting views listed below.
+All features below are simulated frontend experiences. The release candidate includes the core demo and supporting views below.
 
 | Area | Page or feature | Priority |
 |---|---|---|
@@ -8,17 +8,16 @@ All features below are simulated frontend experiences. The MVP includes the core
 | Public | Public marketplace at `/#/marketplace` with shared catalogue, filtering and simulated checkout without login | P0 |
 | Public | Demo login: Member / Farmer role selection and one Login button | P0 |
 | Member | Overview, activity and upcoming events | P0 |
-| Member | My Memberships and digital plant passports with farm updates | P0 |
-| Member | Plant catalog: filter by farm and crop and choose a plant | P0 |
-| Member | My Harvest: allocate between delivery and community giving | P0 |
-| Member | Marketplace and My Orders | P1 |
+| Member | My Membership, My Farm Projects and Digital Farm Passports | P0 |
+| Member | Project Catalog with farm, category, crop and variety filters | P0 |
+| Member | My Harvest: allocate between family use and community giving, then choose delivery or farm collection | P0 |
+| Member | My Orders and harvest fulfilment history | P1 |
 | Member | Farm Experiences, Community Club, My Impact | P1 |
-| Farmer | Overview, Plants & Palms, Members | P0 |
-| Farmer | Farm Updates, Harvest Management | P0 |
-| Farmer | Products, Orders, Experiences, Revenue | P1 |
+| Farmer | Overview, My Farm, Members, Harvest & Giving and Farm Visits | P0 |
+| Farmer | Prior operations views retained by direct link | P1 |
 
 ## Primary demo flow
-Landing → Login → Member Overview → Plant passports → Khalas palm → My Harvest → choose split → confirm simulated allocation. For the farmer: Login → Farm Overview → Plants & Palms → related harvest and member data.
+Landing ecosystem → map → digital passport → Member → My Harvest → confirm allocation → Farmer → Harvest & Giving → complete family fulfilment and confirm simulated distribution → Member → My Orders and My Impact.
 
 ## Interaction rules
 Navigation, tabs, filters, selectors, dialogs and the allocation slider can use mock state. All confirmations explicitly indicate simulation. No real form submission, password collection, payment or donation processing. Use consistent IDs and data across portals; optional browser-only persistence must not imply a shared live database.

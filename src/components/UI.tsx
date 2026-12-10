@@ -20,14 +20,15 @@ export function Icon({ name, size = 24 }: { name: string; size?: number }) {
 }
 
 export function Brand() {
-  return <a className="brand" href="#/" aria-label="Liwa Roots home"><span className="brand-mark"><Icon name="palm" /></span><span>Liwa Roots</span></a>
+  return <a className="brand" href="#/" aria-label="Liwa Roots home"><img className="brand-mark" src={`${import.meta.env.BASE_URL}oasis-mark.svg`} width="37" height="37" alt="" /><span>Liwa Roots</span></a>
 }
 
 export function Dialog({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const titleId = useId()
   useEffect(() => { ref.current?.showModal() }, [])
-  return <dialog ref={ref} aria-labelledby="dialog-title" onCancel={close}>
-    <div className="dialog-heading"><h2 id="dialog-title">{title}</h2><button type="button" className="icon-button" onClick={close} aria-label="Close dialog">×</button></div>
+  return <dialog ref={ref} aria-labelledby={titleId} onCancel={close}>
+    <div className="dialog-heading"><h2 id={titleId}>{title}</h2><button type="button" className="icon-button" onClick={close} aria-label="Close dialog">×</button></div>
     {children}
   </dialog>
 }

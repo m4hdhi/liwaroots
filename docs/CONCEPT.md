@@ -1,17 +1,17 @@
 # Product concept
 
-- **Working name:** Liwa Roots
+- **Name:** Liwa Roots
 - **Hackathon:** Tatweer, Track 2: Community
-- **Status:** Draft, 10 December 2026
+- **Status:** Release candidate v1.0, 10 December 2026
 
 ## Purpose
 Connect Liwa farms with residents, families, visitors and businesses through ongoing agricultural participation. Help farms develop customer relationships and potential additional revenue while creating opportunities for local community engagement.
 
 ## Product pillars
-- Farm membership: sponsor a specific palm, share in a palm's harvest, several palms, or support planting a new crop. Membership does not convey land ownership or a financial return.
-- Harvest allocation: members view updates and choose home delivery, community giving or a split, subject to actual harvest availability.
+- Farm membership: Family Membership supports full, shared or multiple agricultural projects and new planting. Membership does not convey land ownership or a financial return.
+- Harvest allocation: members view updates and split produce between family use and community giving, with delivery or farm collection for the family share, subject to actual harvest availability.
 - Marketplace: discover and order locally produced farm goods.
-- Agrotourism: scheduled farm visits, family activities, planting, tastings and harvest experiences; explore included visits as a membership benefit.
+- Agrotourism: scheduled farm visits, family activities, planting, tastings and harvest experiences; guided family visits are included by advance booking.
 - Community club: invitations, tastings, feedback and voting are included with Family Membership.
 - Education Membership: guided learning and organised farm excursions for students, nurseries, schools, colleges and universities.
 - Community giving: members donate produce to the farm or platform, which could coordinate authorised distribution or marketplace sales for eligible programmes.

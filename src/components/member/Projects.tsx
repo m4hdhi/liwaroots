@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { canAllocate, weight } from '../../data/harvest'
 import { farms } from '../../data/demo'
-import { categories, memberProjects, participationFor, projectName, projects, type Project } from '../../data/projects'
+import { categories, memberProjects, participationFor, projectName, type Project } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
 import { storyPlants, type StoryPlant } from '../../data/story'
 import { FarmMap } from '../story/FarmStory'
@@ -23,7 +23,7 @@ export function ProjectCard({ project, name, children }: { project: Project; nam
 }
 
 export function MyProjects({ demo }: { demo: Demo }) {
-  const owned = memberProjects(demo.memberships)
+  const owned = memberProjects(demo.memberships, demo.catalogue)
   const [mapped, setMapped] = useState<StoryPlant>(storyPlants[0])
   return <><PageHeading title="My Farm Projects" description="Follow your projects and see what the growers are doing this season."
     action={<a className="button" href="#/member/catalog">Explore projects</a>} />
@@ -39,7 +39,7 @@ export function MyProjects({ demo }: { demo: Demo }) {
   </>
 }
 
-export function ExploreFarms() {
+export function ExploreFarms({ demo }: { demo: Demo }) {
   const farmImages = [
     ['farm-experience.webp', 'Visitors walking through a grove'],
     ['beehive.webp', 'A veiled beekeeper holding a hive frame'],
@@ -49,7 +49,7 @@ export function ExploreFarms() {
     <div className="project-grid">{farms.map((farm, index) => <article className="project-card" key={farm}>
       <StoryImage file={farmImages[index][0]} alt={farmImages[index][1]} className="project-photo" />
       <div className="project-card-copy"><p className="eyebrow accent">Illustrative farm</p><h2>{farm}</h2>
-        <p>{Array.from(new Set(projects.filter(project => project.farm === farm).map(project => project.category))).join(' · ')}</p>
+        <p>{Array.from(new Set(demo.catalogue.filter(project => project.farm === farm).map(project => project.category))).join(' · ')}</p>
         <a className="text-link" href={`#/member/catalog/${index}`}>Browse farm projects →</a>
       </div>
     </article>)}</div>
@@ -61,7 +61,7 @@ export function ProjectCatalog({ demo, farmIndex }: { demo: Demo; farmIndex?: st
   const [category, setCategory] = useState('All categories')
   const [variety, setVariety] = useState('All crops and varieties')
   const [choice, setChoice] = useState<Project | 'planting'>()
-  const byCategory = projects.filter(project => (farm === 'All farms' || project.farm === farm) &&
+  const byCategory = demo.catalogue.filter(project => (farm === 'All farms' || project.farm === farm) &&
     (category === 'All categories' || project.category === category))
   const results = byCategory.filter(project => variety === 'All crops and varieties' || project.variety === variety)
   const chooseFarm = (value: string) => { setFarm(value); setVariety('All crops and varieties') }
@@ -92,8 +92,8 @@ export function ProjectCatalog({ demo, farmIndex }: { demo: Demo; farmIndex?: st
 }
 
 export function FarmPassport({ demo, id }: { demo: Demo; id: string }) {
-  const owned = memberProjects(demo.memberships).find(item => item.project.id === id)
-  const project = owned?.project ?? projects.find(item => item.id === id)
+  const owned = memberProjects(demo.memberships, demo.catalogue).find(item => item.project.id === id)
+  const project = owned?.project ?? demo.catalogue.find(item => item.id === id)
   if (!project) return <><PageHeading title="Farm passport unavailable" description="This project is unavailable in the current demo session." /><a className="button" href="#/member/catalog">Open project catalog</a></>
   const batches = demo.harvests.filter(batch => batch.projectId === id)
   const ready = batches.filter(canAllocate)
@@ -107,7 +107,8 @@ export function FarmPassport({ demo, id }: { demo: Demo; id: string }) {
         <p>{project.description}</p>
         <dl className="story-facts">
           <div><dt>Farm and location</dt><dd>{project.farm} · {project.location}, Liwa Oasis</dd></div>
-          <div><dt>Current status</dt><dd>{latest?.status ?? project.status}</dd></div>
+          <div><dt>Project status</dt><dd>{project.status}</dd></div>
+          {latest && <div><dt>Latest harvest batch</dt><dd>{latest.status}</dd></div>}
           <div><dt>Seasonal production cycle</dt><dd>{project.season}</dd></div>
           <div><dt>Expected harvest</dt><dd>{project.expected}</dd></div>
           {ready.length > 0 && <div><dt>Available harvest</dt><dd>{weight(ready.reduce((sum, batch) => sum + batch.grams, 0))} in this demo</dd></div>}

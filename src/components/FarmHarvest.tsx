@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { harvestStages, isAllocated, weight, type HarvestStage, type PlannedHarvest } from '../data/harvest'
-import { projects } from '../data/projects'
 import type { Demo } from '../data/useDemo'
 import { PageHeading, Tile } from '../layouts/Portal'
 import { Dialog, Select } from './UI'
@@ -34,14 +33,15 @@ export function FarmHarvest({ demo, farm }: { demo: Demo; farm: string }) {
   }
 
   return <><PageHeading title="Harvest management" description="Prepare batches for collection and process confirmed allocations in the simulation." />
-    <div className="card-grid">{projects.filter(project => project.farm === farm).map(project =>
-      <Tile title={project.name} key={project.id} meta={project.id} icon="basket">
+    <div className="card-grid">{demo.catalogue.filter(project => project.farm === farm).map(project =>
+      <Tile title={project.name} key={project.id} meta={`${project.variety} · ${project.id}`} icon="basket">
         {demo.harvests.filter(batch => batch.projectId === project.id).map(batch =>
           <div className="farm-harvest-batch" key={batch.id}>
             <p><strong>{batch.id}</strong> · {batch.status} · {weight(batch.grams)}</p>
             {isAllocated(batch) ? <>
               <p>{weight(batch.allocation.familyGrams)} for the family · {weight(batch.allocation.givingGrams)} for giving</p>
               {batch.allocation.fulfilment && <p>{batch.allocation.fulfilment}</p>}
+              {batch.allocation.donation && <p>Donation · {batch.allocation.donation.status} <a className="text-link" href="#/farmer/donations">Manage donation →</a></p>}
               {batch.status === 'Allocated' && <button className="button small secondary" onClick={() => advance(batch.id, 'Allocated')}>Start processing</button>}
               {batch.status === 'Processing' && <button className="button small" onClick={() => advance(batch.id, 'Processing')}>Mark completed</button>}
             </> : <button className="button small secondary" onClick={() => { setEditing(true); setDraft(batch) }}

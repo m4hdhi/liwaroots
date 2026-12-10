@@ -54,3 +54,7 @@ Member routes are grouped by oasis, harvest, exploration, community and account.
 ## Member Portal v3 harvest batches
 
 Store weight in integer grams and keep allocation, fulfilment and lifecycle on the same harvest batch. A ready batch can be allocated once. Each project can have multiple independent batches. The farmer marks simulated receipt and distribution by advancing the batch through processing to completion. The landing story and public marketplace routes remain compatible.
+
+## Farmer Portal v2
+
+Use the shared in-memory project, listing, booking and harvest records as the source for farmer operations and member-facing views. Manage donation distribution separately from family fulfilment. Only confirmed simulated distribution contributes to the member’s distributed total. Keep illustrated revenue separate from the donated-produce totals.

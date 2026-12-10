@@ -65,12 +65,12 @@ export const projects = [
   ...activityProjects,
 ]
 
-export function memberProjects(memberships: Membership[]) {
+export function memberProjects(memberships: Membership[], catalogue: Project[]) {
   return memberships.flatMap(membership => {
     if (membership.gift || membership.programme === 'Education') return []
     if (membership.planting) {
       const { farm, crop } = membership.planting
-      const project: Project = {
+      const project: Project = catalogue.find(item => item.id === `NP-${membership.id}`) ?? {
         id: `NP-${membership.id}`, name: crop, category: 'New planting', variety: crop, farm, location: 'New planting area',
         description: 'Follow the farm’s next planting from preparation to establishment.',
         photo: 'seedling.webp', alt: 'A grower tending a young palm seedling', status: 'Planting planned', stage: 1,
@@ -80,7 +80,7 @@ export function memberProjects(memberships: Membership[]) {
       }
       return [{ project, membership }]
     }
-    return projects.filter(project => membership.plants.includes(project.id)).map(project => ({ project, membership }))
+    return catalogue.filter(project => membership.plants.includes(project.id)).map(project => ({ project, membership }))
   })
 }
 

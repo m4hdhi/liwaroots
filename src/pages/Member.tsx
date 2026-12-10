@@ -12,7 +12,7 @@ import '../styles/member.css'
 export function Orders({ demo, farm }: { demo: Demo; farm?: string }) {
   const orders = demo.orders.filter(order => !farm || order.farm === farm)
   return <><PageHeading title={farm ? 'Orders' : 'My orders'} description={farm ? `Simulated marketplace orders for ${farm}.` : 'Review simulated marketplace orders and track harvest fulfilment.'} />
-    <div className="card-grid">{orders.map(order => <Tile key={order.id} title={order.farm} meta="Simulated order" icon="basket">
+    <div className="card-grid">{orders.map(order => <Tile key={order.id} title={order.farm} meta={`Simulated order · ${order.status ?? "Pending"}`} icon="basket">
       {order.items.map(item => <p key={item.name}>{item.quantity} × {item.name}</p>)}<strong>{money(order.total)}</strong>
     </Tile>)}</div>{!orders.length && <p className="tile">No simulated marketplace orders yet.</p>}
     {!farm && <HarvestHistory demo={demo} />}
@@ -40,7 +40,7 @@ export function Member({ page, id, demo }: { page: string; id?: string; demo: De
   switch (page) {
     case 'memberships': return <Memberships demo={demo} />
     case 'projects': return <MyProjects demo={demo} />
-    case 'farms': return <ExploreFarms />
+    case 'farms': return <ExploreFarms demo={demo} />
     case 'catalog': return <ProjectCatalog key={id} demo={demo} farmIndex={id} />
     case 'passport': return id ? <FarmPassport demo={demo} id={id} /> : <MyProjects demo={demo} />
     case 'harvest': return <MemberHarvestPage key={id} demo={demo} selection={id} />

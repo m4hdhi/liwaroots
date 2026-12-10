@@ -2,12 +2,15 @@ import { useState } from 'react'
 import { Dialog, Select } from '../components/UI'
 import { Experiences } from '../components/Experiences'
 import { FarmHarvest } from '../components/FarmHarvest'
-import { canAllocate, weight } from '../data/harvest'
-import { projects } from '../data/projects'
-import { farms, plants, products, money } from '../data/demo'
+import { Donations } from '../components/farmer/Donations'
+import { FarmerMap, FarmProjects } from '../components/farmer/Projects'
+import { FarmOrders, FarmProducts } from '../components/farmer/Commerce'
+import { FarmAnalytics, FarmOverview, FarmSettings } from '../components/farmer/Overview'
+import { farms } from '../data/demo'
+import { farmData } from '../data/farm'
 import type { Demo } from '../data/useDemo'
-import { PageHeading, Stats, Tile } from '../layouts/Portal'
-import { Orders } from './Member'
+import { PageHeading, Tile } from '../layouts/Portal'
+import '../styles/farmer.css'
 
 function FarmUpdates({ demo, farm }: { demo: Demo; farm: string }) {
   const [open, setOpen] = useState(false)
@@ -29,45 +32,40 @@ function FarmUpdates({ demo, farm }: { demo: Demo; farm: string }) {
   </>
 }
 
+function FarmMembers({ demo, farm, education }: { demo: Demo; farm: string; education: boolean }) {
+  const data = farmData(demo, farm)
+  const members = education ? data.education : data.family
+  return <><PageHeading title={education ? 'Education Groups' : 'Family Members'} description={education ?
+    'Education memberships are for guided visits and agricultural learning.' : 'Family memberships are linked to projects and simulated harvest participation.'} />
+    {!members.length && <p className="tile">No {education ? 'education groups' : 'family memberships'} enrolled at this demo farm yet.</p>}
+    <div className="card-grid">{members.map(item => <Tile key={item.id} title={item.name} icon={education ? 'building' : 'group'}
+      meta={education ? 'Education Membership' : `Family Membership · ${item.cycle}`}>
+      {education ? <a className="text-link" href="#/farmer/experiences">Review scheduled visits →</a> :
+        <p>{data.projects.filter(project => item.plants.includes(project.id)).map(project => item.projectNames?.[project.id] ?? project.name).join(' · ') ||
+          (item.planting ? `${item.planting.crop} · Planting planned` : 'Family access included')}</p>}
+    </Tile>)}</div>
+  </>
+}
+
 export function Farmer({ page, demo }: { page: string; demo: Demo }) {
   const [farm, setFarm] = useState(farms[0])
-  const farmPlants = plants.filter(plant => plant.farm === farm)
-  const members = demo.memberships.filter(item => !item.gift &&
-    (item.planting?.farm === farm || item.plants.some(id => farmPlants.some(plant => plant.id === id))))
-  const orders = demo.orders.filter(item => item.farm === farm)
-  const revenue = orders.reduce((sum, order) => sum + order.total, 0)
-  const ready = demo.harvests.filter(batch => canAllocate(batch) && projects.some(project => project.id === batch.projectId && project.farm === farm))
   let content
-
   switch (page) {
-    case 'plants':
-      content = <><PageHeading title="Plants & palms" description="Browse crop records for the selected demo farm." />
-        <div className="card-grid">{farmPlants.map(item => <Tile key={item.id} title={item.name} meta={`${item.id} · Planted ${item.year}`} detail={item.detail} icon={item.icon}><p>{members.filter(member => member.plants.includes(item.id)).length} demo memberships</p></Tile>)}</div></>
-      break
-    case 'members':
-      content = <><PageHeading title="Members" description="Demo memberships connected to plants at this farm." />
-        <div className="card-grid">{members.map(item => <Tile key={item.id} title={item.name} meta={`${item.plan} · ${item.cycle}`} detail={item.planting ? `${item.planting.crop} · Planting planned` : 'Demo household · Family access included'} icon="group" />)}</div>
-        {!members.length && <p className="tile">No simulated plant memberships for this farm yet.</p>}</>
-      break
+    case 'farm': content = <FarmOverview demo={demo} farm={farm} profile />; break
+    case 'plants': content = <FarmProjects demo={demo} farm={farm} />; break
+    case 'map': content = <FarmerMap demo={demo} farm={farm} />; break
+    case 'members': case 'education': content = <FarmMembers demo={demo} farm={farm} education={page === 'education'} />; break
     case 'updates': content = <FarmUpdates demo={demo} farm={farm} />; break
     case 'harvest': content = <FarmHarvest demo={demo} farm={farm} />; break
-    case 'products':
-      content = <><PageHeading title="Products" description="Demo marketplace listings for this farm." /><div className="card-grid">
-        {products.filter(item => item.farm === farm).map(item => <Tile key={item.id} title={item.name} meta={item.category} detail={item.detail} icon={item.icon}><strong>{money(item.price)}</strong></Tile>)}
-      </div></>
-      break
-    case 'orders': content = <Orders demo={demo} farm={farm} />; break
-    case 'experiences': return <Experiences demo={demo} role="farmer" />
-    case 'revenue':
-      content = <><PageHeading title="Revenue" description="Illustrative marketplace totals from simulated orders at this farm." />
-        <Stats values={[[money(revenue), 'Simulated order total'], [orders.length, 'Demo orders'], [members.length, 'Demo plant memberships']]} /></>
-      break
-    default:
-      content = <><PageHeading title={farm} description="Review your crops, people and seasonal activity." />
-        <div className="portal-banner"><p className="eyebrow">FARM OPERATIONS</p><h2>See what’s ready to share.</h2><p>Update harvest weights and review demo giving allocations.</p><a className="button light small" href="#/farmer/harvest">Manage harvest →</a></div>
-        <Stats values={[[farmPlants.length, 'Plants tracked'], [members.length, 'Demo plant memberships'], [weight(ready.reduce((sum, batch) => sum + batch.grams, 0)), 'Ready harvest']]} />
-        <div className="card-grid"><Tile title="Keep members in the loop" icon="leaf" detail="Share a growing note or a harvest update."><a className="text-link" href="#/farmer/updates">Open farm updates →</a></Tile><Tile title="Review marketplace orders" icon="basket" detail={`${orders.length} demo orders from the marketplace.`}><a className="text-link" href="#/farmer/orders">Open orders →</a></Tile></div></>
+    case 'donations': content = <Donations demo={demo} farm={farm} />; break
+    case 'products': content = <FarmProducts demo={demo} farm={farm} />; break
+    case 'orders': content = <FarmOrders demo={demo} farm={farm} />; break
+    case 'experiences': case 'events': content = <Experiences demo={demo} role="farmer" farm={farm} view={page === 'events' ? 'events' : undefined} />; break
+    case 'revenue': case 'impact': case 'reports': content = <FarmAnalytics demo={demo} farm={farm} view={page} />; break
+    case 'settings': content = <FarmSettings demo={demo} farm={farm} />; break
+    default: content = <FarmOverview demo={demo} farm={farm} />
   }
-
-  return <><div className="filters farm-filter"><Select label="Demo farm" value={farm} options={farms} change={setFarm} /></div>{content}</>
+  return <><div className="filters farm-filter"><Select label="Demo farm" value={farm} options={farms} change={setFarm} /></div>
+    <div key={`${farm}-${page}`}>{content}</div>
+  </>
 }

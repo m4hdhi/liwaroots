@@ -50,3 +50,10 @@ The illustrated isometric map exposes individual plant IDs and updates the selec
 - Collect a ready batch once, with a family and community split and simulated delivery or farm collection where relevant. My Orders lists the harvest fulfilment history separately from marketplace orders.
 - The farmer can edit unallocated batches, add future batches to the same project and advance allocations from Allocated through Processing to Completed. My Impact counts personal receipt and simulated distribution only after completion.
 - The Member navigation links to the public marketplace. Legacy member marketplace hashes redirect there, with the shared cart and marketplace orders retained.
+
+## Farmer Portal v2 operations
+
+- Farm-scoped overview and grouped navigation cover project management, household and education programmes, harvest requests, public listings, bookings, donations and reports. Farm profile text and project location notes are fictional.
+- Farmer project edits, care notes, listing updates, booking confirmations and order statuses carry across the demo roles in one tab.
+- Each allocated batch has independent family fulfilment and donation states. A planned donation can be divided between direct food support and a proposed marketplace channel. Processing and distribution totals advance only through their respective actions.
+- Revenue charts show assumed fees and completed simulated sales. No net sale proceeds, payments or donations are transferred.

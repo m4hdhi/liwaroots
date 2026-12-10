@@ -3,7 +3,7 @@ import { StoryImage } from './StoryImage'
 import { storyPlants, type StoryPlant } from '../../data/story'
 import { farms } from '../../data/demo'
 
-export function FarmMap({ plant, select, memberProjects }: { plant: StoryPlant; select: (plant: StoryPlant) => void; memberProjects?: string[] }) {
+export function FarmMap({ plant, select, memberProjects, projectHref }: { projectHref?: string; plant: StoryPlant; select: (plant: StoryPlant) => void; memberProjects?: string[] }) {
   return <div className="farm-map-layout">
     <div className="farm-map">
       <svg viewBox="0 0 600 370" aria-hidden="true">
@@ -42,7 +42,7 @@ export function FarmMap({ plant, select, memberProjects }: { plant: StoryPlant; 
       <h3>{plant.name}</h3>
       <p>{farms[0]} · {plant.row}</p>
       <p>{plant.health} · Planted {plant.year}</p>
-      {memberProjects ? memberProjects.includes(plant.id) && <a className="text-link" href={`#/member/passport/${plant.id}`}>Open your farm passport →</a> :
+      {projectHref ? <a className="text-link" href={projectHref}>Open farm projects →</a> : memberProjects ? memberProjects.includes(plant.id) && <a className="text-link" href={`#/member/passport/${plant.id}`}>Open your farm passport →</a> :
         <a className="text-link" href="#/story/passport">Read its plant passport ↓</a>}
     </div>
   </div>

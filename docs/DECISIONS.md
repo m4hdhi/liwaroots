@@ -17,6 +17,7 @@ Record decisions with date, status, rationale and relevant changes. Proposed ite
 | 2026-12-10 | Family and Education programmes, Community Club as a Family benefit, two-way harvest and farm-coordinated use of donated produce | Approved |
 | 2026-12-10 | Extend Member Portal to date varieties, orchards, apiaries, greenhouse vegetables, herbs, seasonal crops and new plantings. Family supports harvest participation and Education focuses on learning and excursions. | Approved |
 | 2026-12-10 | Harvest allocation is stored per batch, farmer completion drives simulated receipts and distribution, and member shopping uses the shared public marketplace | Approved |
+| 2026-12-10 | Farmer operations share Member project, booking, order and harvest data. Donations and family fulfilment progress independently. | Approved |
 
 ## Open items
 GitHub Pages settings, DNS and public deployment remain pending verification. Production services and additional localization remain outside the MVP.

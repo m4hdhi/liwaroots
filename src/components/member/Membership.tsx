@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Dialog, Select } from '../UI'
 import { PageHeading, Tile } from '../../layouts/Portal'
 import { crops, farms, type Membership, type Plan } from '../../data/demo'
-import { participationFor, projects } from '../../data/projects'
+import { participationFor } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
 
 const planLabels: Record<Plan, string> = {
@@ -14,10 +14,10 @@ const plantingCrops = [...crops, 'Tomatoes', 'Mint', 'Basil']
 export function JoinProject({ demo, close, startPlan = 'Full plant', projectId, education = false, initialFarm }: {
   demo: Demo; close: () => void; startPlan?: Plan; projectId?: string; education?: boolean; initialFarm?: string
 }) {
-  const start = projects.find(project => project.id === projectId)
+  const start = demo.catalogue.find(project => project.id === projectId)
   const [plan, setPlan] = useState(startPlan)
   const [cycle, setCycle] = useState<Membership['cycle']>('Monthly')
-  const [ids, setIds] = useState<string[]>([start?.id ?? projects[0].id])
+  const [ids, setIds] = useState<string[]>([start?.id ?? demo.catalogue[0].id])
   const [farm, setFarm] = useState(start?.farm ?? initialFarm ?? farms[0])
   const [crop, setCrop] = useState(crops[0])
   const [name, setName] = useState('')
@@ -25,7 +25,7 @@ export function JoinProject({ demo, close, startPlan = 'Full plant', projectId, 
   const [projectNames, setProjectNames] = useState<Record<string, string>>({})
   const multiple = plan === 'Multiple plants'
   const planting = plan === 'New planting'
-  const choices = projects.filter(project => participationFor(project).includes(plan))
+  const choices = demo.catalogue.filter(project => participationFor(project).includes(plan))
   const options = start ? [...participationFor(start), 'New planting' as const] : plans
   const selected = choices.filter(project => ids.includes(project.id))
 
@@ -34,7 +34,7 @@ export function JoinProject({ demo, close, startPlan = 'Full plant', projectId, 
       event.preventDefault()
       demo.setMemberships(previous => [...previous, {
         id: Date.now(), name: name.trim() || (education ? 'Education Membership' : planting ? crop : selected[0]?.name ?? 'Family project'),
-        programme: education ? 'Education' : 'Family', plants: education || planting ? [] : selected.map(project => project.id),
+        educationFarm: education ? farm : undefined, programme: education ? 'Education' : 'Family', plants: education || planting ? [] : selected.map(project => project.id),
         projectNames: !education && multiple ? Object.fromEntries(selected.flatMap(project => {
           const customName = projectNames[project.id]?.trim()
           return customName ? [[project.id, customName]] : []
@@ -46,13 +46,13 @@ export function JoinProject({ demo, close, startPlan = 'Full plant', projectId, 
         gift ? 'Demo gift membership created.' : 'Demo Family Membership created.')
       close()
     }}>
-      {education ? <p>For students and education groups. Includes practical learning, seasonal activities and group excursions by advance booking.</p> : <>
+      {education ? <><p>For students and education groups. Includes practical learning, seasonal activities and group excursions by advance booking.</p><Select label="Education farm" value={farm} options={farms} change={setFarm} /></> : <>
         <Select label="Project participation" value={planLabels[plan]} options={options.map(option => planLabels[option])} change={label => {
           const next = plans.find(option => planLabels[option] === label) ?? 'Full plant'
           setPlan(next)
           if (next !== 'Multiple plants') {
-            const first = projects.find(project => ids.includes(project.id) && participationFor(project).includes(next))
-            const fallback = projects.find(project => participationFor(project).includes(next))
+            const first = demo.catalogue.find(project => ids.includes(project.id) && participationFor(project).includes(next))
+            const fallback = demo.catalogue.find(project => participationFor(project).includes(next))
             setIds(first ? [first.id] : fallback ? [fallback.id] : [])
           }
         }} />
@@ -98,7 +98,7 @@ export function Memberships({ demo }: { demo: Demo }) {
     <div className="card-grid">{demo.memberships.map(item => <Tile key={item.id} title={item.name}
       meta={item.programme === 'Education' ? 'Education · Learning and excursions' : `Family · ${item.cycle} · ${item.plan === 'Education activities' ? item.plan : planLabels[item.plan]}${item.gift ? ' · Gift' : ''}`}
       icon={item.programme === 'Education' ? 'building' : 'palm'}>
-      {item.plants.map(id => <p key={id}>{projects.find(project => project.id === id)?.name}</p>)}
+      {item.plants.map(id => <p key={id}>{demo.catalogue.find(project => project.id === id)?.name}</p>)}
       {item.planting && <p>{item.planting.crop} · {item.planting.farm} · Planting planned</p>}
       {item.programme === 'Education' && <a className="text-link" href="#/member/experiences/education">Browse educational excursions →</a>}
     </Tile>)}</div>

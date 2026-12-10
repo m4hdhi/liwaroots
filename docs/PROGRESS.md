@@ -49,3 +49,10 @@ The team repository remains `origin` (`m4hdhi/liwaroots`). The private publicati
 - Added the shared batch lifecycle and farmer controls for creating, editing and processing batches. Completion counts toward simulated family receipt and distribution. Earlier stages count only toward allocation.
 - Routed member marketplace bookmarks to the public marketplace while preserving the cart and orders. The approved landing page was preserved.
 - TypeScript, production build and Chromium checks passed, including 0%, 50% and 100% giving, growing restrictions, duplicate prevention, future batches, processing and completed impact totals, public checkout and 320 px layout.
+
+## Farmer Portal v2
+
+- Added the image-led farm overview, grouped navigation, project editor and map, Family and Education views, shared booking and order management, public listing editor, and illustrative revenue and impact reports.
+- Kept harvest processing and donation distribution independent. Member history and impact read the shared batch state. Farmers can route donated weight to direct food support or proposed marketplace sales, then progress it through separate processing and completion.
+- TypeScript, production build and Chromium checks passed. Covered all 17 farmer routes at 320 px, cross-role harvest and donation completion, project and care edits, booking completion, listing price and availability, order status and landing-page regression.
+- All activity, membership fees and financial figures remain fictional. Demo data reset on reload.

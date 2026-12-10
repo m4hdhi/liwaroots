@@ -6,12 +6,15 @@ export type Membership = {
   plants: string[]
   projectNames?: Record<string, string>
   plan: Plan | 'Education activities'
+  educationFarm?: string
   programme?: 'Family' | 'Education'
   cycle: 'Monthly' | 'Annual'
   gift: boolean
   planting?: { farm: string; crop: string }
 }
-export type Order = { id: number; items: { name: string; quantity: number }[]; total: number; farm: string }
+export type OrderStatus = 'Pending' | 'Processing' | 'Completed'
+export type VisitStatus = 'Requested' | 'Confirmed' | 'Completed'
+export type Order = { id: number; status?: OrderStatus; items: { name: string; quantity: number }[]; total: number; farm: string }
 export type FarmUpdate = { farm: string; title: string; message: string }
 
 export const farms = ['Dune & Date Farm', 'Al Safa Growers', 'Sandstone Orchard']
@@ -25,12 +28,14 @@ export const plants = [
   { id: 'SO-014', name: 'Sweet lime', crop: crops[4], farm: farms[2], detail: 'A mellow citrus harvested in the cooler months.', year: 2023, icon: 'fruit' },
 ] as const
 
-export const products = [
+export type Product = { id: string; name: string; detail: string; category: string; farm: string; price: number; icon: string; available?: boolean }
+
+export const products: Product[] = [
   { id: 'dates', name: 'Khalas dates', detail: 'Soft amber dates · 500 g', category: 'Dates', farm: farms[0], price: 35, icon: 'palm' },
   { id: 'syrup', name: 'Small-batch date syrup', detail: 'Slow-reduced · 250 ml', category: 'Pantry', farm: farms[0], price: 28, icon: 'basket' },
   { id: 'figs', name: 'Orchard fig box', detail: 'Seasonal figs · 400 g', category: 'Fresh produce', farm: farms[2], price: 32, icon: 'fruit' },
   { id: 'honey', name: 'Sidr blossom honey', detail: 'Single-orchard honey · 200 g', category: 'Pantry', farm: farms[1], price: 65, icon: 'basket' },
-] as const
+]
 
 export const experiences = [
   { id: 'grove', name: 'Golden hour grove walk', date: '19 Dec 2026', detail: 'Walk the palm rows with a grower and taste two date varieties.', farm: farms[0], capacity: 12 },

@@ -9,9 +9,9 @@ import { PageHeading } from '../../layouts/Portal'
 import { ProjectCard } from './Projects'
 
 export function Overview({ demo }: { demo: Demo }) {
-  const owned = memberProjects(demo.memberships)
-  const totals = harvestTotals(harvestForMember(demo.harvests, demo.memberships).map(({ batch }) => batch))
-  const bookings = experiences.filter(item => demo.bookings[item.id])
+  const owned = memberProjects(demo.memberships, demo.catalogue)
+  const totals = harvestTotals(harvestForMember(demo.harvests, demo.memberships, demo.catalogue).map(({ batch }) => batch))
+  const bookings = experiences.filter(item => demo.bookings[item.id] && demo.visitStatuses[item.id] !== 'Completed')
   const updates = demo.updates.filter(item => owned.some(({ project }) => project.farm === item.farm))
   const active = demo.memberships.filter(item => !item.gift)
   return <>
@@ -40,7 +40,7 @@ export function Overview({ demo }: { demo: Demo }) {
         <li key={index}><p className="eyebrow accent">{item.farm}</p><b>{item.title}</b><p>{item.message}</p></li>)}</ul></section>
       <section className="member-agenda">
         <h2>Upcoming visits</h2>
-        {bookings.length ? <ul className="member-timeline">{bookings.map(item => <li key={item.id}><b>{item.name}</b><p>{item.date} · {demo.bookings[item.id]} guests</p></li>)}</ul> : <p>No demo bookings yet. Guided visits can be reserved in advance.</p>}
+        {bookings.length ? <ul className="member-timeline">{bookings.map(item => <li key={item.id}><b>{item.name}</b><p>{item.date} · {demo.bookings[item.id]} guests · {demo.visitStatuses[item.id] ?? 'Requested'}</p></li>)}</ul> : <p>No demo bookings yet. Guided visits can be reserved in advance.</p>}
         <a className="text-link" href="#/member/experiences">Browse farm visits →</a>
         <h3>Community invitation</h3><p>Winter orchard tasting · 9 Jan 2027</p>
         <a className="text-link" href="#/member/events">Explore events and tastings →</a>

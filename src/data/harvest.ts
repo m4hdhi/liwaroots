@@ -1,4 +1,4 @@
-import { memberProjects } from './projects'
+import { memberProjects, type Project } from './projects'
 import type { Membership } from './demo'
 
 export const harvestStages = ['Growing', 'Harvesting', 'Ready to collect'] as const
@@ -7,9 +7,11 @@ export const fulfilments = ['Home delivery', 'Farm collection'] as const
 export type Fulfilment = typeof fulfilments[number]
 
 type Batch = { id: string; projectId: string; grams: number }
+export type Donation = { supportGrams: number; saleGrams: number; status: 'Allocated' | 'Processing' | 'Completed' }
 type Allocation = {
   familyGrams: number
   givingGrams: number
+  donation?: Donation
   fulfilment?: Fulfilment
 }
 
@@ -36,8 +38,8 @@ export function splitHarvest(grams: number, communityPercent: number) {
   return { givingGrams, familyGrams: grams - givingGrams }
 }
 
-export function harvestForMember(harvests: Harvest[], memberships: Membership[]) {
-  const owned = memberProjects(memberships)
+export function harvestForMember(harvests: Harvest[], memberships: Membership[], catalogue: Project[]) {
+  const owned = memberProjects(memberships, catalogue)
   return harvests.flatMap(batch => {
     const association = owned.find(({ project }) => project.id === batch.projectId)
     return association ? [{ batch, ...association }] : []
@@ -53,9 +55,9 @@ export function harvestTotals(batches: Harvest[]) {
     if (isAllocated(batch)) {
       totals.allocated += batch.grams
       totals.giving += batch.allocation.givingGrams
+      if (batch.allocation.donation?.status === 'Completed') totals.distributed += batch.allocation.givingGrams
       if (batch.status === 'Completed') {
         totals.received += batch.allocation.familyGrams
-        totals.distributed += batch.allocation.givingGrams
       }
     }
     return totals

@@ -72,7 +72,7 @@ function HarvestCard({ entry, open }: { entry: MemberHarvest; open: () => void }
 }
 
 export function MemberHarvestPage({ demo, selection }: { demo: Demo; selection?: string }) {
-  const entries = harvestForMember(demo.harvests, demo.memberships)
+  const entries = harvestForMember(demo.harvests, demo.memberships, demo.catalogue)
   const totals = harvestTotals(entries.map(({ batch }) => batch))
   const [filter, setFilter] = useState<Filter>('All batches')
   const [selectId, setSelectId] = useState<string | undefined>(selection)
@@ -97,7 +97,7 @@ export function MemberHarvestPage({ demo, selection }: { demo: Demo; selection?:
 }
 
 function records(demo: Demo) {
-  return harvestForMember(demo.harvests, demo.memberships).flatMap(entry =>
+  return harvestForMember(demo.harvests, demo.memberships, demo.catalogue).flatMap(entry =>
     isAllocated(entry.batch) ? [{ ...entry, batch: entry.batch }] : [])
 }
 
@@ -113,9 +113,9 @@ function HistoryItem({ entry, donationOnly }: {
       {!!allocation.familyGrams && <p>{weight(allocation.familyGrams)} for your family{status === 'Completed' ? ' · Received in demo' : ''}</p>}
     </div>}
     {!!allocation.givingGrams && <div><strong>{weight(allocation.givingGrams)} for giving</strong>
-      <p>{status === 'Completed' ? 'Distributed in demo' : status === 'Processing' ? 'Distribution in progress' : 'Awaiting distribution'}</p>
+      <p>{allocation.donation?.status === 'Completed' ? 'Distributed in demo' : allocation.donation?.status === 'Processing' ? 'Distribution in progress' : 'Awaiting distribution'}</p>
     </div>}
-    <span className="badge">{status}</span>
+    <span className="badge">{donationOnly ? allocation.donation?.status ?? 'Allocated' : status}</span>
   </li>
 }
 
@@ -133,7 +133,7 @@ export function Impact({ demo }: { demo: Demo }) {
   const entries = records(demo)
   const donations = entries.filter(({ batch }) => batch.allocation.givingGrams > 0)
   const totals = harvestTotals(entries.map(({ batch }) => batch))
-  const projects = new Set(memberProjects(demo.memberships).map(({ project }) => project.id))
+  const projects = new Set(memberProjects(demo.memberships, demo.catalogue).map(({ project }) => project.id))
   return <><PageHeading title="My Impact" description="Track your participation and harvest outcomes in the simulation." />
     <Stats values={[[weight(totals.received), 'Personal harvest received'], [weight(totals.giving), 'Allocated to giving'],
       [weight(totals.distributed), 'Distributed in demo'], [Object.values(demo.bookings).filter(Boolean).length, 'Demo farm visits booked'],

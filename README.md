@@ -21,7 +21,7 @@ Run `npm run typecheck`, `npm run build` and `npm run preview` to validate and i
 ## Demo walkthrough
 
 1. Explore the landing story, select a plant on the illustrated farm map, try the family/community harvest split, or try a public marketplace purchase at `/#/marketplace`. Choose the Member demo for the account walkthrough.
-2. Open **Plant passports** and view the Khalas palm, then use **My harvest** to choose and confirm an allocation.
+2. Open **My Farm Projects** and view the Khalas palm or beehive passport, then use **My harvest** to choose and confirm an allocation.
 3. Try a membership from the catalog, add a product to the cart, or book a fictional farm visit.
 4. Switch to Farmer. Open **Harvest management** to see the allocation, or use **Farm updates** to publish a note that appears in the member’s plant passport.
 

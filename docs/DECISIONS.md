@@ -15,6 +15,7 @@ Record decisions with date, status, rationale and relevant changes. Proposed ite
 | 2026-12-10 | Preserve the team repository as origin and publish from private preview main by push or manual dispatch | Approved |
 | 2026-12-10 | Public landing story v2, public marketplace and self-contained farm map, passport, harvest and voting previews | Approved |
 | 2026-12-10 | Family and Education programmes, Community Club as a Family benefit, two-way harvest and farm-coordinated use of donated produce | Approved |
+| 2026-12-10 | Extend Member Portal to date varieties, orchards, apiaries, greenhouse vegetables, herbs, seasonal crops and new plantings. Family supports harvest participation and Education focuses on learning and excursions. | Approved |
 
 ## Open items
 GitHub Pages settings, DNS and public deployment remain pending verification. Production services and additional localization remain outside the MVP.

@@ -4,7 +4,9 @@ export type Membership = {
   id: number
   name: string
   plants: string[]
-  plan: Plan
+  projectNames?: Record<string, string>
+  plan: Plan | 'Education activities'
+  programme?: 'Family' | 'Education'
   cycle: 'Monthly' | 'Annual'
   gift: boolean
   planting?: { farm: string; crop: string }
@@ -34,11 +36,15 @@ export const products = [
 export const experiences = [
   { id: 'grove', name: 'Golden hour grove walk', date: '19 Dec 2026', detail: 'Walk the palm rows with a grower and taste two date varieties.', farm: farms[0], capacity: 12 },
   { id: 'planting', name: 'Family planting morning', date: '26 Dec 2026', detail: 'Plant a seedling and learn how young trees get established.', farm: farms[1], capacity: 8 },
+  { id: 'education', name: 'Oasis classroom excursion', date: '7 Jan 2027', detail: 'A guided group visit exploring crops, soils and greenhouse growing.', farm: farms[0], capacity: 24 },
+  { id: 'harvest-visit', name: 'Seasonal orchard harvest', date: '16 Jan 2027', detail: 'Join a grower for a seasonal fruit harvest and sorting demonstration.', farm: farms[2], capacity: 12 },
+  { id: 'apiary', name: 'Meet the beekeeper', date: '23 Jan 2027', detail: 'Observe a supervised colony inspection from a designated visitor area.', farm: farms[1], capacity: 8 },
   { id: 'tasting', name: 'Winter orchard tasting', date: '9 Jan 2027', detail: 'Try seasonal fruit and explore the orchard with the team.', farm: farms[2], capacity: 10 },
 ]
 
 export const initialMemberships: Membership[] = [
   { id: 1, name: 'Sunrise', plants: ['DD-017'], plan: 'Full plant', cycle: 'Annual', gift: false },
+  { id: 2, name: 'Golden Hive', plants: ['AS-H01'], plan: 'Shared plant', cycle: 'Monthly', gift: false },
 ]
 
 export const initialUpdates: FarmUpdate[] = [
@@ -50,6 +56,7 @@ export const initialHarvests: Harvest[] = [
   { plant: 'DD-017', kilos: 12, status: 'Ready' },
   { plant: 'DD-026', kilos: 9, status: 'Harvesting' },
   { plant: 'AS-011', kilos: 6, status: 'Growing' },
+  { plant: 'AS-H01', kilos: 2, status: 'Ready' },
 ]
 
 export const initialOrders: Order[] = [

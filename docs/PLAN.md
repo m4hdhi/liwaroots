@@ -44,3 +44,9 @@ See FEATURES.md for page scope and DESIGN.md for visual direction.
 ## Submission plan draft
 
 Liwa Roots connects communities with independent farms in Liwa Oasis. We will demonstrate how households can follow a plant through its digital passport, participate in a farm membership and split an available harvest between personal use and community giving. The member demo also covers local goods, farm visits, gifts and a community club. The farmer demo shows how growers can update crops and harvests, publish growing notes and review simulated orders. We will build a responsive English-language React prototype with fictional farms and local interactions, then validate both role journeys and publish it on GitHub Pages at tatweer.pagik.eu.
+
+## Member Portal v2
+
+The agricultural scope covers six date varieties (Khalas, Medjool, Barhi, Dabbas, Lulu and Khenaizi), orchard fruit, apiaries and honey, vegetable plots and greenhouses, herb gardens, seasonal crops and new plantings. The landing page adds a compact ecosystem introduction.
+
+Member routes are grouped by oasis, harvest, exploration, community and account. The project catalogue and Digital Farm Passport reuse the original plant IDs so existing routes, farmer crop updates and plant harvests remain connected. Additional project records use category-specific photos, care notes and production cycles.

@@ -28,3 +28,7 @@ Shared design system with desktop sidebar, mobile navigation, cards, tables and 
 
 ## Assets
 Use original or appropriately licensed photographs/illustrations. Record source, license and relevant attribution in `docs/ASSETS.md` when assets are introduced. Clearly distinguish illustrative imagery from real farm records.
+
+## Member Portal v2
+
+Use a photographic welcome banner, grouped navigation, a concise summary of available harvest and activity, and image-led project and visit cards. Use project-specific photos and care vocabulary in passports. The landing story retains its existing sections and adds a compact ecosystem introduction.

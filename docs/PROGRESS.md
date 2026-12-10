@@ -34,3 +34,11 @@ The team repository remains `origin` (`m4hdhi/liwaroots`). The private publicati
 - Added nine original generated WebPs for the story and kept the original oasis hero. See ASSETS.md for the file list and prompts.
 - TypeScript, production build and Chromium checks passed. Verification covered 0%, 50% and 100% allocation, all nine images, guest checkout, 320 px mobile layout and the existing member and farmer journeys.
 - The v3 commit is intended for `preview/main`, where the Pages workflow publishes automatic updates.
+
+## Member Portal v2
+
+- Added the agricultural ecosystem introduction to the approved landing story and an image-led Member dashboard with grouped navigation.
+- Added six date varieties, orchard trees, apiary, greenhouse, herb garden and planned planting projects. Existing plant IDs and links remain valid. Added eleven locally stored, generated WebP photographs documented in ASSETS.md.
+- Separated Family project participation from Education excursions. Added project filters and passports, map highlights for mapped projects, simulated fulfilment, illustrated visits, event bookings, crop and product voting, and fictional account settings.
+- TypeScript, production build and Chromium validation passed. Checks covered all Member navigation routes, catalogue filters, family and education flows, mobile layout down to 320 px, public guest checkout and cross-role farm updates.
+- Member Portal v2 is prepared for publication to `preview/main`. Farm, harvest, booking and membership data are fictional and stored in memory.

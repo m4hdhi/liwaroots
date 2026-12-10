@@ -85,6 +85,11 @@ export function Landing() {
       <StoryImage file="mission-farmer.webp" alt="A grower tending irrigation among date palms" className="mission-photo" />
     </section>
 
+    <section className="wrap ecosystem-section" aria-labelledby="ecosystem-title" data-reveal>
+      <div><p className="eyebrow accent">AGRICULTURE IN THE OASIS</p><h2 id="ecosystem-title">More grows here than dates.</h2></div>
+      <p>Date palms are our first example. Explore Khalas, Medjool, Barhi, Dabbas, Lulu and Khenaizi alongside fig, pomegranate and citrus orchards, beekeeping and honey, vegetable greenhouses, herbs, seasonal crops and new planting projects.</p>
+    </section>
+
     <section className="section wrap story-explore" id="explore">
       <p className="eyebrow accent">FROM FARM TO COMMUNITY</p>
       <h2>Find your place in the oasis</h2>

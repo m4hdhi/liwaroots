@@ -2,13 +2,16 @@ import { useState, type ReactNode } from 'react'
 import { Brand, Icon } from '../components/UI'
 import type { Role } from '../data/demo'
 
+const memberGroups = [
+  { title: 'My Oasis', links: [['overview', 'Overview', 'grid'], ['memberships', 'My Membership', 'palm'], ['projects', 'My Farm Projects', 'leaf']] },
+  { title: 'My Harvest', links: [['harvest', 'My Harvest', 'basket'], ['impact', 'My Impact', 'heart']] },
+  { title: 'Explore', links: [['farms', 'Explore Farms', 'sun'], ['catalog', 'Project Catalog', 'leaf'], ['marketplace', 'Marketplace', 'basket']] },
+  { title: 'Community', links: [['experiences', 'Farm Visits', 'calendar'], ['events', 'Events and Tastings', 'sun'], ['club', 'Community Voting', 'group']] },
+  { title: 'Account', links: [['orders', 'My Orders', 'basket'], ['settings', 'Settings', 'grid']] },
+]
+
 export const navigation = {
-  member: [
-    ['overview', 'Overview', 'grid'], ['memberships', 'My memberships', 'palm'], ['catalog', 'Plant catalog', 'leaf'],
-    ['passport', 'Plant passports', 'leaf'], ['harvest', 'My harvest', 'basket'], ['marketplace', 'Marketplace', 'basket'],
-    ['orders', 'My orders', 'basket'], ['experiences', 'Farm experiences', 'calendar'], ['club', 'Community club', 'group'],
-    ['impact', 'My impact', 'heart'],
-  ],
+  member: [...memberGroups.flatMap(group => group.links), ['passport', 'Farm Passport', 'leaf']],
   farmer: [
     ['overview', 'Overview', 'grid'], ['plants', 'Plants & palms', 'palm'], ['members', 'Members', 'group'],
     ['updates', 'Farm updates', 'leaf'], ['harvest', 'Harvest management', 'basket'], ['products', 'Products', 'basket'],
@@ -18,12 +21,15 @@ export const navigation = {
 
 export function Portal({ role, page, notice, children }: { role: Role; page: string; notice: string; children: ReactNode }) {
   const [open, setOpen] = useState(false)
-  return <div className="portal">
+  const navLink = ([id, label, icon]: string[]) => <a key={id} href={`#/${role}/${id}`}
+    aria-current={id === page || role === 'member' && page === 'passport' && id === 'projects' ? 'page' : undefined} onClick={() => setOpen(false)}><Icon name={icon} size={18} /> {label}</a>
+  return <div className={role === 'member' ? 'portal member-portal' : 'portal'}>
     <aside className="sidebar">
       <div className="sidebar-brand"><Brand /><button type="button" className="icon-button mobile-menu" aria-label="Toggle portal navigation" aria-expanded={open} aria-controls="portal-nav" onClick={() => setOpen(!open)}><Icon name="menu" /></button></div>
       <nav className={open ? 'side-nav expanded' : 'side-nav'} id="portal-nav" aria-label={`${role} navigation`}>
-        <p className="eyebrow">{role} portal</p>
-        {navigation[role].map(([id, label, icon]) => <a key={id} href={`#/${role}/${id}`} aria-current={id === page ? 'page' : undefined} onClick={() => setOpen(false)}><Icon name={icon} size={18} /> {label}</a>)}
+        {role === 'member' ? memberGroups.map(group => <div className="side-group" key={group.title}>
+          <p className="eyebrow">{group.title}</p>{group.links.map(navLink)}
+        </div>) : <><p className="eyebrow">Farmer portal</p>{navigation.farmer.map(navLink)}</>}
         <a className="switch-role" href="#/login">Switch demo role <Icon name="arrow" size={16} /></a>
       </nav>
     </aside>

@@ -9,10 +9,12 @@ export function useDemo() {
   const [orders, setOrders] = useState(initialOrders)
   const [cart, setCart] = useState<Record<string, number>>({})
   const [bookings, setBookings] = useState<Record<string, number>>({})
-  const [vote, setVote] = useState('')
+  const [votes, setVotes] = useState<Record<'crop' | 'product', string>>({ crop: '', product: '' })
+  const [displayName, setDisplayName] = useState('Noor')
+  const [fulfilment, setFulfilment] = useState<Record<string, 'Home delivery' | 'Farm collection'>>({})
   const [notice, setNotice] = useState('')
   return { memberships, setMemberships, updates, setUpdates, harvests, setHarvests, allocations, setAllocations,
-    orders, setOrders, cart, setCart, bookings, setBookings, vote, setVote, notice, setNotice }
+    orders, setOrders, cart, setCart, bookings, setBookings, votes, setVotes, displayName, setDisplayName, fulfilment, setFulfilment, notice, setNotice }
 }
 
 export type Demo = ReturnType<typeof useDemo>

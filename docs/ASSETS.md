@@ -27,3 +27,25 @@ All nine photographs were generated with the built-in OpenAI image generation to
 The common prompt prefix for each subject was:
 
 > Original photorealistic editorial photograph for Liwa Roots, fictional Liwa Oasis inspired farm in the UAE. Warm natural light, golden sand, olive green date palms, realistic details and documentary color grading. Landscape 3:2 editorial framing with a clear central subject. No lettering, logos, watermarks or borders.
+
+## Member Portal v2 photographs
+
+These fictional agricultural illustrations were generated with the built-in OpenAI image generation tool and converted to 1200 × 800 WebP. Crop and date labels describe the illustrative subject.
+
+| Asset in `public/images/` | Subject requested |
+|---|---|
+| `barhi.webp` | A compact bunch of round golden-yellow Barhi dates hanging from a date palm. |
+| `dabbas.webp` | A dense cluster of small amber-brown Dabbas dates on a date palm, field portrait. |
+| `lulu.webp` | A date palm bunch with dark ripe Lulu dates, isolated by soft background blur. |
+| `khenaizi.webp` | A date palm bunch with deep red and burgundy Khenaizi dates and pale stems. |
+| `orchard.webp` | A fig, pomegranate and citrus orchard on a fictional Liwa farm, low trees and visible ripe pomegranates in the foreground. |
+| `beehive.webp` | A beekeeper in a full protective veil inspecting a wooden honeycomb frame beside a hive in a shaded UAE farm apiary. |
+| `greenhouse.webp` | View down a small UAE farm greenhouse with productive rows of tomatoes and cucumbers. |
+| `herbs.webp` | Healthy mint and basil in low sandy raised beds in a UAE oasis farm, drip tubing and palms in the background. |
+| `seedling.webp` | A young date palm seedling just planted in sandy soil, a gardener's gloved hands tending the base. |
+| `honey.webp` | A small unlabelled jar of amber Sidr honey next to a cut honeycomb on a farm table in a shaded UAE oasis apiary. |
+| `medjool.webp` | Long plump glossy brown Medjool dates hanging on their stems on a date palm in a UAE oasis orchard. |
+
+Common prompt prefix:
+
+> Photorealistic editorial landscape photograph, 3:2 crop, warm natural daylight, golden sand and olive greens, fictional Liwa Oasis UAE farm. No lettering, branding or watermarks.

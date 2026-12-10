@@ -3,7 +3,7 @@ import { StoryImage } from './StoryImage'
 import { storyPlants, type StoryPlant } from '../../data/story'
 import { farms } from '../../data/demo'
 
-export function FarmMap({ plant, select }: { plant: StoryPlant; select: (plant: StoryPlant) => void }) {
+export function FarmMap({ plant, select, memberProjects }: { plant: StoryPlant; select: (plant: StoryPlant) => void; memberProjects?: string[] }) {
   return <div className="farm-map-layout">
     <div className="farm-map">
       <svg viewBox="0 0 600 370" aria-hidden="true">
@@ -31,9 +31,9 @@ export function FarmMap({ plant, select }: { plant: StoryPlant; select: (plant: 
           <ellipse cx="259" cy="231" rx="11" ry="5" /><ellipse cx="286" cy="244" rx="11" ry="5" />
         </g>
       </svg>
-      {storyPlants.map(item => <button className={`map-plant map-${item.icon}`} type="button" key={item.id}
+      {storyPlants.map(item => <button className={`map-plant map-${item.icon}${memberProjects?.includes(item.id) ? " member-map-plant" : ""}`} type="button" key={item.id}
         style={{ left: `${item.x / 6}%`, top: `${item.y / 3.7}%` }} aria-pressed={plant.id === item.id}
-        aria-label={`${item.name}, ${item.crop}, ${item.id}`} onClick={() => select(item)}>
+        aria-label={`${item.name}, ${item.crop}, ${item.id}${memberProjects?.includes(item.id) ? ", your project" : ""}`} onClick={() => select(item)}>
         <Icon name={item.icon} size={24} /><span>{item.id}</span>
       </button>)}
     </div>
@@ -42,7 +42,8 @@ export function FarmMap({ plant, select }: { plant: StoryPlant; select: (plant: 
       <h3>{plant.name}</h3>
       <p>{farms[0]} · {plant.row}</p>
       <p>{plant.health} · Planted {plant.year}</p>
-      <a className="text-link" href="#/story/passport">Read its plant passport ↓</a>
+      {memberProjects ? memberProjects.includes(plant.id) && <a className="text-link" href={`#/member/passport/${plant.id}`}>Open your farm passport →</a> :
+        <a className="text-link" href="#/story/passport">Read its plant passport ↓</a>}
     </div>
   </div>
 }

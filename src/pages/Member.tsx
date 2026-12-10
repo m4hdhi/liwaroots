@@ -1,112 +1,41 @@
 import { useState } from 'react'
-import { Dialog, Select } from '../components/UI'
+import { Select } from '../components/UI'
 import { Experiences } from '../components/Experiences'
 import { Marketplace } from '../components/Marketplace'
-import { crops, farms, plants, money, type Membership, type Plan } from '../data/demo'
+import { Memberships } from '../components/member/Membership'
+import { ExploreFarms, FarmPassport, MyProjects, ProjectCatalog } from '../components/member/Projects'
+import { Overview, Settings } from '../components/member/Overview'
+import { money } from '../data/demo'
+import { memberProjects } from '../data/projects'
 import type { Demo } from '../data/useDemo'
 import { PageHeading, Stats, Tile } from '../layouts/Portal'
+import '../styles/member.css'
 
-const plans: Plan[] = ['Full plant', 'Shared plant', 'Multiple plants', 'New planting']
-const plantFarm = (id: string) => plants.find(plant => plant.id === id)?.farm
-const enrolledPlants = (memberships: Membership[]) => plants.filter(plant => memberships.some(item => !item.gift && item.plants.includes(plant.id)))
 const link = (page: string) => `#/member/${page}`
-
-function Join({ demo, close, startPlan, plantId }: { demo: Demo; close: () => void; startPlan: Plan; plantId?: string }) {
-  const [plan, setPlan] = useState(startPlan)
-  const [cycle, setCycle] = useState<Membership['cycle']>('Monthly')
-  const [selected, setSelected] = useState(plantId ? [plantId] : [plants[0].id])
-  const [farm, setFarm] = useState(plantFarm(selected[0]) || farms[0])
-  const [crop, setCrop] = useState(crops[0])
-  const [name, setName] = useState('')
-  const [gift, setGift] = useState(false)
-  const plantPlan = plan !== 'New planting'
-  const multiple = plan === 'Multiple plants'
-  return <Dialog title="Set up a demo membership" close={close}>
-    <form className="form-stack" onSubmit={event => {
-      event.preventDefault()
-      const membershipPlants = plantPlan ? selected : []
-      const defaultName = plan === 'New planting' ? crop : plan
-      const planting = plan === 'New planting' ? { farm, crop } : undefined
-      demo.setMemberships(previous => [...previous, { id: Date.now(), name: name.trim() || defaultName, plants: membershipPlants, plan, cycle, gift, planting }])
-      demo.setNotice(gift ? 'Demo gift membership created.' : 'Demo membership created. Family access is included.')
-      close()
-    }}>
-      <Select label="Plant option" value={plan} options={plans} change={value => {
-        setPlan(value as Plan)
-        if (value !== 'Multiple plants') setSelected([selected[0] ?? plants[0].id])
-      }} />
-      <Select label="Subscription term" value={cycle} options={['Monthly', 'Annual']} change={value => setCycle(value as Membership['cycle'])} />
-      {plantPlan && (multiple ? <fieldset className="plant-options"><legend>Choose at least two plants</legend>{plants.map(plant => <label key={plant.id}><input type="checkbox" checked={selected.includes(plant.id)} onChange={event => {
-        setSelected(event.target.checked ? [...selected, plant.id] : selected.filter(id => id !== plant.id))
-      }} /> {plant.name} · {plant.farm}</label>)}</fieldset> :
-        <Select label="Plant" value={plants.find(plant => plant.id === selected[0])?.name || ''} options={plants.map(plant => plant.name)} change={value => setSelected(plants.filter(plant => plant.name === value).map(plant => plant.id))} />)}
-      {plan === 'New planting' && <><Select label="Farm" value={farm} options={farms} change={setFarm} /><Select label="Crop" value={crop} options={crops} change={setCrop} /></>}
-      <label className="field">Custom plant or group name<input value={name} maxLength={45} onChange={event => setName(event.target.value)} placeholder="Optional fictional name" /></label>
-      <label className="check"><input type="checkbox" checked={gift} onChange={event => setGift(event.target.checked)} /> Make this a gift membership</label>
-      <p className="hint">Family access is included. This is a simulated subscription.</p>
-      <button className="button" disabled={plantPlan && selected.length < (multiple ? 2 : 1)}>Create demo membership</button>
-    </form>
-  </Dialog>
-}
-
-function Memberships({ demo }: { demo: Demo }) {
-  const [join, setJoin] = useState<Plan>()
-  return <><PageHeading title="My memberships" description="Manage your Family Membership plant options and gifts." action={<button className="button" onClick={() => setJoin('Full plant')}>New membership</button>} />
-    <div className="card-grid">{demo.memberships.map(item => <Tile key={item.id} title={item.name} meta={`${item.cycle} · ${item.plan}${item.gift ? ' · Gift' : ''}`} icon="palm">
-      {item.plants.map(id => <p key={id}>{plants.find(plant => plant.id === id)?.name} · {plantFarm(id)}</p>)}
-      {item.planting && <p>{item.planting.crop} · {item.planting.farm} · Planting planned</p>}
-      <p>Family access and Community Club included</p>
-      {!item.gift && item.plants.length > 0 && <a className="text-link" href={link(`passport/${item.plants[0]}`)}>Open plant passport →</a>}
-    </Tile>)}</div>
-    {join && <Join demo={demo} close={() => setJoin(undefined)} startPlan={join} />}
-  </>
-}
-
-function Catalog({ demo }: { demo: Demo }) {
-  const [farm, setFarm] = useState('All farms')
-  const [crop, setCrop] = useState('All crops')
-  const [choice, setChoice] = useState<{ plan: Plan; id?: string }>()
-  const results = plants.filter(plant => (farm === 'All farms' || plant.farm === farm) && (crop === 'All crops' || plant.crop === crop))
-  return <><PageHeading title="Plant catalog" description="Explore crops from independent demo farms across the oasis." action={<button className="button" onClick={() => setChoice({ plan: 'New planting' })}>Support a new planting</button>} />
-    <div className="filters"><Select label="Farm" value={farm} options={['All farms', ...farms]} change={setFarm} /><Select label="Crop" value={crop} options={['All crops', ...crops]} change={setCrop} /></div>
-    {results.length === 0 && <p className="tile">No plants match these filters.</p>}
-    <div className="card-grid">{results.map(plant => <Tile key={plant.id} title={plant.name} meta={plant.farm} detail={plant.detail} icon={plant.icon}>
-      <div className="actions"><a className="text-link" href={link(`passport/${plant.id}`)}>View passport →</a><button className="button small secondary" onClick={() => setChoice({ plan: 'Full plant', id: plant.id })}>Choose plant</button></div>
-    </Tile>)}</div>
-    {choice && <Join demo={demo} close={() => setChoice(undefined)} startPlan={choice.plan} plantId={choice.id} />}
-  </>
-}
-
-function Passport({ demo, id }: { demo: Demo; id?: string }) {
-  const plant = plants.find(item => item.id === id)
-  if (!plant) return <><PageHeading title={id ? 'Plant passport unavailable' : 'Plant passports'} description="Follow the history and farm updates for your plants." />
-    <div className="card-grid">{enrolledPlants(demo.memberships).map(item => <Tile key={item.id} title={item.name} meta={item.farm} icon={item.icon}><a className="text-link" href={link(`passport/${item.id}`)}>Open passport →</a></Tile>)}</div>
-  </>
-  const membership = demo.memberships.find(item => !item.gift && item.plants.includes(plant.id))
-  return <><PageHeading title={membership && membership.plants.length === 1 ? membership.name : plant.name} description={`Digital plant passport · ${plant.id}`} />
-    <div className="portal-banner"><p className="eyebrow">{plant.farm}</p><h2>{plant.name}</h2><p>{plant.detail}</p></div>
-    <Stats values={[[plant.crop, 'Crop'], [plant.year, 'Planted'], [demo.harvests.find(item => item.plant === plant.id)?.status ?? 'Growing', 'Harvest status']]} />
-    <h2>Farm updates</h2><div className="card-grid">{demo.updates.filter(item => item.farm === plant.farm).map((item, index) => <Tile key={index} title={item.title} detail={item.message} />)}</div>
-    {membership && <a className="button" href={link('harvest')}>Go to my harvest</a>}
-  </>
-}
-
 const kilos = (weight: number) => Number(weight.toFixed(2))
 
-function HarvestAllocation({ demo }: { demo: Demo }) {
-  const ready = demo.harvests.filter(item => item.status === 'Ready' && item.kilos > 0 && enrolledPlants(demo.memberships).some(plant => plant.id === item.plant))
-  const [id, setId] = useState(ready[0]?.plant ?? '')
+function HarvestAllocation({ demo, projectId }: { demo: Demo; projectId?: string }) {
+  const owned = memberProjects(demo.memberships)
+  const ready = demo.harvests.filter(item => item.status === 'Ready' && item.kilos > 0 && owned.some(({ project }) => project.id === item.plant))
+  const [id, setId] = useState(projectId ?? ready[0]?.plant ?? '')
+  const [deliveryChoice, setDeliveryChoice] = useState<Demo['fulfilment'][string]>()
   const harvest = ready.find(item => item.plant === id) ?? ready[0]
   const [split, setSplit] = useState<number>()
   const percent = split ?? (harvest ? demo.allocations[harvest.plant] : undefined) ?? 25
   const giving = harvest ? kilos(harvest.kilos * percent / 100) : 0
-  return <><PageHeading title="My harvest" description="Decide how to share the available harvest from your demo plants." />
+  const fulfilment = deliveryChoice ?? (harvest ? demo.fulfilment[harvest.plant] : undefined) ?? 'Farm collection'
+  return <><PageHeading title="My Harvest" description="Choose how to share available produce from your Family projects."  />
     {harvest ? <div className="tile allocation">
-      <label className="field">Available harvest<select value={harvest.plant} onChange={event => { setId(event.target.value); setSplit(undefined) }}>{ready.map(item => <option key={item.plant} value={item.plant}>{plants.find(plant => plant.id === item.plant)?.name} · {item.kilos} kg</option>)}</select></label>
+      <label className="field">Available harvest<select value={harvest.plant} onChange={event => { setId(event.target.value); setSplit(undefined); setDeliveryChoice(undefined) }}>{ready.map(item => <option key={item.plant} value={item.plant}>{owned.find(({ project }) => project.id === item.plant)?.project.name} · {item.kilos} kg</option>)}</select></label>
       <Stats values={[[`${kilos(harvest.kilos - giving)} kg`, 'For your family'], [`${giving} kg`, 'For the community']]} />
       <label className="field">Community giving · {percent}%<input type="range" min="0" max="100" step="1" value={percent} onChange={event => setSplit(Number(event.target.value))} /></label>
+      {percent < 100 && <Select label="Simulated fulfilment" value={fulfilment} options={['Home delivery', 'Farm collection']}
+        change={value => setDeliveryChoice(value as Demo['fulfilment'][string])} />}
+      <p className="hint giving-note">The farm coordinates direct food support or potential marketplace sales for farm sustainability and authorised charitable programmes. Members receive no financial returns.</p>
       <p className="hint">{demo.allocations[harvest.plant] !== undefined ? `Saved demo allocation · ${demo.allocations[harvest.plant]}% for community giving.` : 'Allocations are simulated and depend on available harvest.'}</p>
-      <button className="button" onClick={() => { demo.setAllocations(previous => ({ ...previous, [harvest.plant]: percent })); demo.setNotice('Demo harvest allocation confirmed.') }}>Confirm demo allocation</button>
+      <button className="button" onClick={() => { demo.setAllocations(previous => ({ ...previous, [harvest.plant]: percent }))
+        demo.setFulfilment(previous => ({ ...previous, [harvest.plant]: fulfilment }))
+        demo.setNotice(percent < 100 ? `Demo harvest allocation confirmed. ${fulfilment} selected.` : 'Demo harvest allocation confirmed.') }}>Confirm demo allocation</button>
     </div> : <p className="tile">There is no demo harvest ready for allocation yet.</p>}
   </>
 }
@@ -121,42 +50,44 @@ export function Orders({ demo, farm }: { demo: Demo; farm?: string }) {
 }
 
 function Club({ demo }: { demo: Demo }) {
-  return <><PageHeading title="Community club" description="Events, tastings and voting are included with Family Membership." /><div className="card-grid">
-    <Tile title="What should we grow next?" detail="Choose a crop for a future community planting." icon="group">
-      <div className="actions">{['Desert fig', 'Sweet lime', 'Pomegranate'].map(item => <button key={item} className={`button small ${demo.vote === item ? '' : 'secondary'}`} aria-pressed={demo.vote === item} onClick={() => { demo.setVote(item); demo.setNotice(`Demo vote saved for ${item}.`) }}>{item}</button>)}</div>
-    </Tile><Tile title="Meet at the orchard" detail="Browse the next tasting and other farm experiences." icon="calendar"><a className="text-link" href={link('experiences')}>View farm experiences →</a></Tile>
+  const ballots = [
+    { title: 'What should we grow next?', options: ['Desert fig', 'Sweet lime', 'Pomegranate'], key: 'crop' },
+    { title: 'What should we make next?', options: ['Date and honey gift box', 'Seasonal herb bundle', 'Orchard preserve'], key: 'product' },
+  ] as const
+  return <><PageHeading title="Community Voting" description="Events, tastings and voting are included with Family Membership." /><div className="card-grid">
+    {ballots.map(ballot => <Tile key={ballot.key} title={ballot.title} icon={ballot.key === 'crop' ? 'leaf' : 'basket'}>
+      <div className="actions">{ballot.options.map(item => <button key={item} className={`button small ${demo.votes[ballot.key] === item ? '' : 'secondary'}`}
+        aria-pressed={demo.votes[ballot.key] === item} onClick={() => {
+          demo.setVotes(previous => ({ ...previous, [ballot.key]: item }))
+          demo.setNotice(`Demo vote saved for ${item}.`)
+        }}>{item}</button>)}</div>
+    </Tile>)}
+    <Tile title="Meet at the orchard" detail="Browse the next tasting and community events." icon="calendar"><a className="text-link" href="#/member/events">View events and tastings →</a></Tile>
   </div></>
 }
 
 function Impact({ demo }: { demo: Demo }) {
   const giving = demo.harvests.reduce((sum, item) => sum + item.kilos * (demo.allocations[item.plant] ?? 0) / 100, 0)
-  return <><PageHeading title="My impact" description="A snapshot of your activity within the simulation." /><Stats values={[[`${kilos(giving)} kg`, 'Allocated to demo giving'], [demo.memberships.length, 'Demo memberships'], [Object.values(demo.bookings).filter(Boolean).length, 'Demo visits booked']]} />
+  return <><PageHeading title="My Impact" description="A snapshot of your activity within the simulation." /><Stats values={[[`${kilos(giving)} kg`, 'Allocated to demo giving'], [demo.memberships.length, 'Demo memberships'], [Object.values(demo.bookings).filter(Boolean).length, 'Demo visits booked']]} />
     <a className="button secondary" href={link('harvest')}>Review harvest allocation</a></>
-}
-
-function Overview({ demo }: { demo: Demo }) {
-  return <><PageHeading title="Your roots in Liwa" description="Follow your plants and see what’s happening across the oasis." />
-    <div className="portal-banner"><p className="eyebrow">SEASONAL HARVEST</p><h2>From your plant, to your table.</h2><p>Check your available harvest and choose how to share it.</p><a className="button light small" href={link('harvest')}>Manage my harvest →</a></div>
-    <Stats values={[[demo.memberships.length, 'Demo memberships'], [enrolledPlants(demo.memberships).length, 'Plants followed'], [demo.orders.length, 'Simulated orders']]} />
-    <h2>What’s happening</h2><div className="card-grid">
-      <Tile title="Follow your plants" detail="See the crop history, farm and latest notes for your plants." icon="palm"><a className="text-link" href={link('passport')}>Open plant passports →</a></Tile>
-      <Tile title="Golden hour grove walk" detail="19 Dec 2026 · Dune & Date Farm" icon="calendar"><a className="text-link" href={link('experiences')}>Browse experiences →</a></Tile>
-      {demo.updates.slice(0, 2).map((item, index) => <Tile key={index} title={item.title} meta={item.farm} detail={item.message} icon="leaf" />)}
-    </div></>
 }
 
 export function Member({ page, id, demo }: { page: string; id?: string; demo: Demo }) {
   switch (page) {
     case 'memberships': return <Memberships demo={demo} />
-    case 'catalog': return <Catalog demo={demo} />
-    case 'passport': return <Passport demo={demo} id={id} />
-    case 'harvest': return <HarvestAllocation demo={demo} />
+    case 'projects': return <MyProjects demo={demo} />
+    case 'farms': return <ExploreFarms />
+    case 'catalog': return <ProjectCatalog key={id} demo={demo} farmIndex={id} />
+    case 'passport': return id ? <FarmPassport demo={demo} id={id} /> : <MyProjects demo={demo} />
+    case 'harvest': return <HarvestAllocation key={id} demo={demo} projectId={id} />
     case 'marketplace': return <Marketplace demo={demo} onOrder={() => { window.location.hash = link('orders') }}
-      heading={cart => <PageHeading title="Marketplace" description="Explore locally grown produce and small-batch pantry goods in AED demo prices." action={cart} />} />
+      heading={cart => <PageHeading title="Marketplace" description="Explore locally grown produce and pantry goods in AED demo prices." action={cart} />} />
     case 'orders': return <Orders demo={demo} />
-    case 'experiences': return <Experiences demo={demo} role="member" />
+    case 'experiences': return <Experiences demo={demo} role="member" view={id === 'education' ? 'education' : undefined} />
+    case 'events': return <Experiences demo={demo} role="member" view="events" />
     case 'club': return <Club demo={demo} />
     case 'impact': return <Impact demo={demo} />
+    case 'settings': return <Settings demo={demo} />
     default: return <Overview demo={demo} />
   }
 }

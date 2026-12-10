@@ -35,3 +35,11 @@ Education Membership serves students, nurseries, schools, colleges and universit
 ## Public interactions
 
 The illustrated isometric map exposes individual plant IDs and updates the selected passport. The passport shows an illustrative date palm image, farm location, health, maintenance, growing cycle and expected harvest. One harvest slider and three presets allocate the full available share between family use and community giving. A proposed flow explains how a farm or platform could coordinate distribution through authorised organisations or sell donated produce to support eligible programmes. Members receive no financial return. The club poll records one fictional choice in memory. Anyone can browse and try a simulated purchase through the public marketplace.
+
+## Member Portal v2
+
+- The personalised overview brings together active memberships, project progress, available harvest, allocated giving, booked visits, recent farm updates and community invitations.
+- Family Membership uses monthly or annual subscriptions and project participation. Education Membership centres on activities, learning and group excursions. It carries no automatic harvest entitlement.
+- Explore Farms links to a filtered catalogue. Date varieties, fruit trees, beehives, vegetable plots, herb gardens and planned plantings lead to project-specific farm passports. The grove map marks the member’s mapped projects.
+- Ready Family project harvests support personal use and community giving. Home delivery and farm collection are simulated. The farm or platform manages the proposed subsequent use of donated produce.
+- Separate visit, tasting and voting views cover family and educational activities, supervised demonstrations, and future crop and product votes. Settings controls the fictional greeting for the current session.

@@ -19,7 +19,9 @@ Natural, warm, editorial, contemporary. Inspired by Liwa's golden dunes and gree
 Check actual contrast before selecting text/button color pairings. Typography, final logo and asset selection remain open.
 
 ## Landing page
-Large atmospheric photography; clear narrative, dune-inspired section transitions, subtle scroll animations, generous spacing and obvious calls to action. Prefer lightweight CSS motion rather than heavy effects. Respect prefers-reduced-motion.
+Keep the original oasis hero. Alternate full-width photo crops, editorial text, split layouts and interactive previews. Use dune-shaped edges on selected sections. The six feature cards link to story sections. Use Intersection Observer for one-time CSS reveals, with reduced motion disabling the reveals and smooth scroll.
+
+Use the reusable `StoryImage` figure for additional local WebP assets. The existing illustrative oasis photograph is used for the current story views, including the passport demo. Add plant-specific imagery when suitable photographs are supplied, with provenance recorded in ASSETS.md.
 
 ## Portals
 Shared design system with desktop sidebar, mobile navigation, cards, tables and consistent forms. Prioritize clear labels, keyboard focus, readable typography and meaningful empty/demo states.

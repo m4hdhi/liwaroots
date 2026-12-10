@@ -4,7 +4,8 @@ All features below are simulated frontend experiences. The MVP includes the core
 
 | Area | Page or feature | Priority |
 |---|---|---|
-| Public | Landing: mission, membership, marketplace, visits, giving, club, corporate partnerships | P0 |
+| Public | Landing story: mission, memberships and programmes, farm map, digital passport, harvest split, marketplace, visits, club, impact and demo entry | P0 |
+| Public | Public marketplace at `/#/marketplace` with shared catalogue and category filter | P0 |
 | Public | Demo login: Member / Farmer role selection and one Login button | P0 |
 | Member | Overview, activity and upcoming events | P0 |
 | Member | My Memberships and digital plant passports with farm updates | P0 |
@@ -28,3 +29,7 @@ Production services, verified real partners, operational donation compliance, li
 ## Membership options
 
 Choose Monthly or Annual and a full plant, shared plant, multiple plants, new planting or standalone Community Club membership. The catalog covers the demo farms and crops. Memberships support custom labels and gifts and include family access. Gift creation uses fictional labels and collects no recipient details. Members can change the personal use and community giving split for each ready, enrolled harvest.
+
+## Public interactions
+
+The illustrated isometric map exposes individual plant IDs and updates the selected passport. The passport shows a sample image, farm location, health, maintenance, growing cycle and expected harvest. Three harvest sliders redistribute the two unedited shares so receive, sell and donate always total 100%. The club poll records one fictional choice in memory. The public catalogue is browsable without choosing a demo role. The member cart stays in the Member portal.

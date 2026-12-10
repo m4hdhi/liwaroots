@@ -2,7 +2,7 @@
 
 | Asset | Source | Use |
 |---|---|---|
-| `public/images/liwa-oasis.webp` | Original image generated for Liwa Roots using the built-in OpenAI image generation tool. Converted to WebP locally. | Illustrative Liwa Oasis panorama for landing, login and portal banners. It depicts no verified participating farm. |
+| `public/images/liwa-oasis.webp` | Original image generated for Liwa Roots using the built-in OpenAI image generation tool. Converted to WebP locally. | Illustrative Liwa Oasis panorama for landing hero and story crops, illustrative passport image, login and portal banners. It depicts no verified participating farm. |
 
 ## Generation prompt
 

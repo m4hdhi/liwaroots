@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Dialog, Select } from '../components/UI'
 import { Experiences } from '../components/Experiences'
+import { ProductCatalog } from '../components/ProductCatalog'
 import { crops, farms, plants, products, money, type Membership, type Plan } from '../data/demo'
 import type { Demo } from '../data/useDemo'
 import { PageHeading, Stats, Tile } from '../layouts/Portal'
@@ -111,16 +112,15 @@ function HarvestAllocation({ demo }: { demo: Demo }) {
 }
 
 function Marketplace({ demo }: { demo: Demo }) {
-  const [category, setCategory] = useState('All products')
   const [showCart, setShowCart] = useState(false)
   const items = products.filter(item => demo.cart[item.id] > 0)
   const changeQuantity = (id: string, by: number) => demo.setCart(previous => ({ ...previous, [id]: Math.max(0, (previous[id] || 0) + by) }))
   const total = items.reduce((sum, item) => sum + item.price * demo.cart[item.id], 0)
   return <><PageHeading title="Marketplace" description="Explore locally grown produce and small-batch pantry goods in AED demo prices." action={<button className="button" onClick={() => setShowCart(true)}>Cart ({items.reduce((sum, item) => sum + demo.cart[item.id], 0)})</button>} />
-    <div className="filters"><Select label="Category" value={category} options={['All products', ...new Set(products.map(item => item.category))]} change={setCategory} /></div>
-    <div className="card-grid">{products.filter(item => category === 'All products' || item.category === category).map(item => <Tile key={item.id} title={item.name} detail={item.detail} meta={item.farm} icon={item.icon}>
-      <div className="actions"><strong>{money(item.price)}</strong><button className="button small secondary" onClick={() => { changeQuantity(item.id, 1); demo.setNotice(`${item.name} added to the demo cart.`) }}>Add to cart</button></div>
-    </Tile>)}</div>
+    <ProductCatalog action={item => <button className="button small secondary" onClick={() => {
+      changeQuantity(item.id, 1)
+      demo.setNotice(`${item.name} added to the demo cart.`)
+    }}>Add to cart</button>} />
     {showCart && <Dialog title="Demo shopping cart" close={() => setShowCart(false)}>
       {items.length === 0 && <p>Your cart is empty.</p>}
       <ul className="cart-list">{items.map(item => <li key={item.id}><span>{item.name} × {demo.cart[item.id]}</span><div className="actions"><button className="icon-button" aria-label={`Remove one ${item.name}`} onClick={() => changeQuantity(item.id, -1)}>−</button><button className="icon-button" aria-label={`Add one ${item.name}`} onClick={() => changeQuantity(item.id, 1)}>+</button></div></li>)}</ul>

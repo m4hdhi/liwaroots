@@ -31,6 +31,12 @@ A reviewer opens the public URL, understands the concept, selects either role wi
 - Your plan: English, at most 2,000 characters.
 - Your first piece of work: https://tatweer.pagik.eu once published and verified.
 
+## Landing story v2
+
+Use section hashes under `/#/story/` for the public narrative and preserve the existing `/#/about` and `/#/explore` links. The story explains participation before visitors choose a demo role. The public catalogue at `/#/marketplace` shares product display and filtering with the member marketplace.
+
+The public farm map, linked passport, three-way harvest allocator and club vote use fictional data and local state. The story previews and the portal workflows have separate state.
+
 See FEATURES.md for page scope and DESIGN.md for visual direction.
 
 ## Submission plan draft

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Portal, navigation } from './layouts/Portal'
 import { useDemo } from './data/useDemo'
-import { Landing, Login } from './pages/Public'
+import { Login, PublicMarketplace } from './pages/Public'
+import { Landing } from './pages/Landing'
 import { Member } from './pages/Member'
 import { Farmer } from './pages/Farmer'
 import './styles/main.css'
@@ -25,18 +26,20 @@ function App() {
     return () => window.removeEventListener('hashchange', changeRoute)
   }, [setNotice])
   useEffect(() => {
-    if (section === 'explore' || section === 'about') {
-      const target = document.getElementById(section)
-      target?.setAttribute('tabindex', '-1')
-      target?.focus({ preventScroll: true })
-      target?.scrollIntoView()
+    const anchor = section === 'story' ? destination : section === 'explore' || section === 'about' ? section : undefined
+    const target = anchor ? document.getElementById(anchor) : null
+    if (target?.matches('.story > section')) {
+      target.setAttribute('tabindex', '-1')
+      target.focus({ preventScroll: true })
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' })
       return
     }
     window.scrollTo(0, 0)
     const main = document.getElementById('main-content')
     main?.setAttribute('tabindex', '-1')
     main?.focus({ preventScroll: true })
-  }, [route, section])
+  }, [route, section, destination])
 
   if (section === 'member' || section === 'farmer') {
     const page = navigation[section].some(([key]) => key === destination) ? destination : 'overview'
@@ -44,6 +47,7 @@ function App() {
       {section === 'member' ? <Member key={page} page={page} id={id} demo={demo} /> : <Farmer page={page} demo={demo} />}
     </Portal>
   }
+  if (section === 'marketplace') return <PublicMarketplace />
   if (section === 'login') return <Login destination={navigation.member.some(([key]) => key === destination) ? destination : undefined} />
   return <Landing />
 }

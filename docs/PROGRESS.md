@@ -18,3 +18,11 @@ Last updated 2026-12-10.
 ## Publication
 
 The team repository remains `origin` (`m4hdhi/liwaroots`). The private publication repository is `preview` (`icymust/tatweer-track2`). Both Pages jobs require the preview repository and `main`. The README records the remaining Pages, DNS and HTTPS checks, and PLAN.md includes the English submission plan draft.
+
+## Landing upgrade v2
+
+- Expanded the public landing page into a story covering the mission, memberships and programmes, the farm map and plant passport, harvest choices, marketplace, guided visits, club and community impact.
+- Added selectable SVG farm markers, a three-way harvest split, a fictional club poll, and a public marketplace route with shared catalogue and filtering.
+- Reused the original WebP in the hero and story crops. The passport currently uses the illustrative oasis image while dedicated plant photographs are pending.
+- TypeScript and the production build passed. Chromium checks covered all six story jumps, keyboard map selection, linked passport, allocation edge cases, voting, the public catalogue, reduced motion and responsive widths down to 320 px. The member cart and portal regression journeys also passed.
+- Landing v2 is local. The previous MVP is published from the preview repository.

@@ -21,7 +21,7 @@ Check actual contrast before selecting text/button color pairings. Typography, f
 ## Landing page
 Keep the original oasis hero. Alternate full-width photo crops, editorial text, split layouts and interactive previews. Use dune-shaped edges on selected sections. The six feature cards link to story sections. Use Intersection Observer for one-time CSS reveals, with reduced motion disabling the reveals and smooth scroll.
 
-Use the reusable `StoryImage` figure for additional local WebP assets. The existing illustrative oasis photograph is used for the current story views, including the passport demo. Add plant-specific imagery when suitable photographs are supplied, with provenance recorded in ASSETS.md.
+Use the reusable `StoryImage` figure for additional local WebP assets. Keep the original oasis image in the hero. Use distinct editorial photographs for the story and separate Family and Education membership cards. Photos are generated illustrations, with prompts and provenance recorded in ASSETS.md. The passport photo illustrates a date crop rather than the selected fictional plant.
 
 ## Portals
 Shared design system with desktop sidebar, mobile navigation, cards, tables and consistent forms. Prioritize clear labels, keyboard focus, readable typography and meaningful empty/demo states.

@@ -1,5 +1,5 @@
 export type Role = 'member' | 'farmer'
-export type Plan = 'Full plant' | 'Shared plant' | 'Multiple plants' | 'New planting' | 'Community club'
+export type Plan = 'Full plant' | 'Shared plant' | 'Multiple plants' | 'New planting'
 export type Membership = {
   id: number
   name: string

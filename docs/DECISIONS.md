@@ -10,10 +10,11 @@ Record decisions with date, status, rationale and relevant changes. Proposed ite
 | 2026-12-10 | Liwa Roots MVP name and sand/palm palette | Approved |
 | 2026-12-10 | React, TypeScript, Vite, hash routing and GitHub Actions | Approved |
 | 2026-12-10 | English interface and fictional, frontend-only interactions | Approved |
-| 2026-12-10 | Monthly and annual plans, full/shared/multiple plants, all demo crops, custom names, family access, independent farms, club-only plans, gifts, new planting and flexible harvest splits | Approved |
+| 2026-12-10 | Monthly and annual plans, full/shared/multiple plants, all demo crops, custom names, family access, independent farms, club-only plans, gifts, new planting and flexible harvest splits | Club-only plans superseded by v3 |
 
 | 2026-12-10 | Preserve the team repository as origin and publish from private preview main by push or manual dispatch | Approved |
 | 2026-12-10 | Public landing story v2, public marketplace and self-contained farm map, passport, harvest and voting previews | Approved |
+| 2026-12-10 | Family and Education programmes, Community Club as a Family benefit, two-way harvest and farm-coordinated use of donated produce | Approved |
 
 ## Open items
 GitHub Pages settings, DNS and public deployment remain pending verification. Production services and additional localization remain outside the MVP.

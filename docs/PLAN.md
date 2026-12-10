@@ -31,11 +31,13 @@ A reviewer opens the public URL, understands the concept, selects either role wi
 - Your plan: English, at most 2,000 characters.
 - Your first piece of work: https://tatweer.pagik.eu once published and verified.
 
-## Landing story v2
+## Landing story
 
-Use section hashes under `/#/story/` for the public narrative and preserve the existing `/#/about` and `/#/explore` links. The story explains participation before visitors choose a demo role. The public catalogue at `/#/marketplace` shares product display and filtering with the member marketplace.
+Use section hashes under `/#/story/` for the public narrative and preserve the existing `/#/about` and `/#/explore` links. The story explains participation before visitors choose a demo role. The public catalogue at `/#/marketplace` shares product display, filtering and simulated checkout with the member marketplace.
 
-The public farm map, linked passport, three-way harvest allocator and club vote use fictional data and local state. The story previews and the portal workflows have separate state.
+The public farm map, linked passport, two-way harvest allocator and club vote use fictional data and local state. The map, harvest preview and club poll have their own local state. Both marketplace routes share the demo cart and orders.
+
+Family and Education are the two membership programmes. Plant options belong to Family Membership, which also includes Community Club participation. The giving story covers the proposed farm-coordinated use of donated produce.
 
 See FEATURES.md for page scope and DESIGN.md for visual direction.
 

@@ -1,54 +1,53 @@
 import { useId, useState } from 'react'
 import { Icon } from '../UI'
 
-const harvestChoices = [
-  { key: 'receive', label: 'Receive', detail: 'Keep your share for home use.', icon: 'basket' },
-  { key: 'sell', label: 'Sell', detail: 'Offer your share through the farm marketplace.', icon: 'leaf' },
-  { key: 'donate', label: 'Donate', detail: 'Set aside a share for authorised community partners.', icon: 'heart' },
+const presets = [
+  ['Keep all', 0],
+  ['Share equally', 50],
+  ['Donate all', 100],
 ] as const
 
-type Split = [number, number, number]
-const initialSplit: Split = [50, 25, 25]
-
 export function HarvestPreview() {
-  const [split, setSplit] = useState<Split>(initialSplit)
-  const group = useId()
-
-  function allocate(index: number, value: number) {
-    const [first, second] = split.map((_, i) => i).filter(i => i !== index)
-    const available = 100 - value
-    const previous = split[first] + split[second]
-    const firstShare = Math.round(available * (previous ? split[first] / previous : 0.5))
-    const next: Split = [...split]
-    next[index] = value
-    next[first] = firstShare
-    next[second] = available - firstShare
-    setSplit(next)
-  }
+  const [community, setCommunity] = useState(50)
+  const slider = useId()
+  const family = 100 - community
 
   return <fieldset className="harvest-preview">
     <legend>Try a harvest split</legend>
-    <p className="hint">Move any slider. The other two adjust to keep the total at 100%.</p>
+    <p className="hint">Choose how much of the available harvest to donate.</p>
     <div className="harvest-chart" aria-hidden="true">
-      {harvestChoices.map((choice, index) => <span key={choice.key} className={choice.key} style={{ width: `${split[index]}%` }} />)}
+      <span className="receive" style={{ width: `${family}%` }} />
+      <span className="donate" style={{ width: `${community}%` }} />
     </div>
-    {harvestChoices.map((choice, index) => {
-      const id = `${group}-${choice.key}`
-      return <div className="harvest-control" key={choice.key}>
-        <div className="harvest-label">
-          <Icon name={choice.icon} size={18} />
-          <label htmlFor={id}>{choice.label}</label>
-          <span>{split[index]}%</span>
-        </div>
-        <p className="hint" id={`${id}-detail`}>{choice.detail}</p>
-        <input id={id} type="range" min="0" max="100" value={split[index]}
-          aria-describedby={`${id}-detail`} aria-valuetext={`${split[index]} percent`}
-          onChange={event => allocate(index, Number(event.target.value))} />
-      </div>
-    })}
-    <div className="harvest-footer"><p>Allocated <strong>{split.reduce((sum, part) => sum + part, 0)}%</strong></p>
-      <button className="button secondary small" type="button" onClick={() => setSplit(initialSplit)}>Reset split</button></div>
+    <div className="harvest-label">
+      <p>For your family <strong>{family}%</strong></p>
+      <label htmlFor={slider}>For the community <strong>{community}%</strong></label>
+    </div>
+    <div className="harvest-control">
+      <input id={slider} type="range" min="0" max="100" value={community}
+        aria-valuetext={`${community}% for the community, ${family}% for your family`}
+        onChange={event => setCommunity(Number(event.target.value))} />
+    </div>
+    <div className="harvest-footer">
+      {presets.map(([label, value]) => <button key={label} className={`button small ${community === value ? '' : 'secondary'}`}
+        type="button" aria-pressed={community === value} onClick={() => setCommunity(value)}>{label}</button>)}
+    </div>
   </fieldset>
+}
+
+export function GivingFlow() {
+  return <div className="giving-flow">
+    <p className="eyebrow accent">PROPOSED OPERATIONAL MODEL</p>
+    <h3>What happens to donated harvest?</h3>
+    <ol className="giving-steps">
+      <li><Icon name="heart" size={21} /><div><strong>Members donate available produce</strong><p>The farm or platform receives the donated share.</p></div></li>
+      <li><Icon name="leaf" size={21} /><div><strong>The farm or platform coordinates its use</strong>
+        <ul><li>Distribute produce directly through authorised community organisations.</li>
+          <li>Sell it through the public marketplace and potentially use the proceeds for farm maintenance, farm development or authorised charitable programmes.</li></ul>
+      </div></li>
+    </ol>
+    <p className="hint">Members do not sell produce or receive financial returns.</p>
+  </div>
 }
 
 const ballot = ['Desert fig', 'Sweet lime', 'Pomegranate']

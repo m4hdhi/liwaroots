@@ -47,7 +47,7 @@ function App() {
       {section === 'member' ? <Member key={page} page={page} id={id} demo={demo} /> : <Farmer page={page} demo={demo} />}
     </Portal>
   }
-  if (section === 'marketplace') return <PublicMarketplace />
+  if (section === 'marketplace') return <PublicMarketplace demo={demo} />
   if (section === 'login') return <Login destination={navigation.member.some(([key]) => key === destination) ? destination : undefined} />
   return <Landing />
 }

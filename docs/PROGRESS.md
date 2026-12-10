@@ -25,4 +25,12 @@ The team repository remains `origin` (`m4hdhi/liwaroots`). The private publicati
 - Added selectable SVG farm markers, a three-way harvest split, a fictional club poll, and a public marketplace route with shared catalogue and filtering.
 - Reused the original WebP in the hero and story crops. The passport currently uses the illustrative oasis image while dedicated plant photographs are pending.
 - TypeScript and the production build passed. Chromium checks covered all six story jumps, keyboard map selection, linked passport, allocation edge cases, voting, the public catalogue, reduced motion and responsive widths down to 320 px. The member cart and portal regression journeys also passed.
-- Landing v2 is local. The previous MVP is published from the preview repository.
+- Landing v2 was committed before the v3 refinements.
+
+## Landing refinements v3
+
+- Replaced the programme list with Family and Education membership cards. Plant options remain separate, and Community Club is a Family Membership benefit in the story and portal.
+- Simplified the public harvest preview to one slider with three presets. Added the proposed farm-coordinated donation flow and enabled simulated checkout on the public marketplace without requiring a role.
+- Added nine original generated WebPs for the story and kept the original oasis hero. See ASSETS.md for the file list and prompts.
+- TypeScript, production build and Chromium checks passed. Verification covered 0%, 50% and 100% allocation, all nine images, guest checkout, 320 px mobile layout and the existing member and farmer journeys.
+- The v3 commit is intended for `preview/main`, where the Pages workflow publishes automatic updates.

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Brand, Icon } from '../components/UI'
 import type { Role } from '../data/demo'
-import { ProductCatalog } from '../components/ProductCatalog'
+import { Marketplace } from '../components/Marketplace'
+import type { Demo } from '../data/useDemo'
 
 export function Header() {
   return <header className="public-header"><div className="public-nav">
@@ -25,16 +26,19 @@ export function Login({ destination }: { destination?: string }) {
   </main></>
 }
 
-export function PublicMarketplace() {
+export function PublicMarketplace({ demo }: { demo: Demo }) {
   return <><Header /><main id="main-content" className="wrap section public-market">
-    <p className="eyebrow accent">FICTIONAL FARM CATALOGUE</p>
-    <h1>Public marketplace</h1>
-    <p>Browse sample products from independent demo farms. Prices and availability are illustrative.</p>
-    <ProductCatalog />
+    <Marketplace demo={demo} onOrder={() => demo.setNotice('Simulated order placed. No payment was collected.')}
+      heading={cart => <>
+        <p className="eyebrow accent">FICTIONAL FARM CATALOGUE</p>
+        <div className="market-heading"><h1>Public marketplace</h1>{cart}</div>
+        <p>Browse and try a simulated purchase from independent demo farms. No membership or login required.</p>
+        {demo.notice && <p className="notice" role="status">{demo.notice}</p>}
+      </>} />
     <section className="market-details">
       <h2>From the farm to your table</h2>
       <p>The marketplace concept includes seasonal farm boxes, gift collections and institutional orders for schools and local businesses. In a future service, farms could offer home delivery or collection at the farm.</p>
-      <div className="actions"><a className="button secondary" href="#/story/marketplace">Back to the marketplace story</a><a className="button" href="#/member/marketplace">Try the simulated member cart</a></div>
+      <div className="actions"><a className="button secondary" href="#/story/marketplace">Back to the marketplace story</a></div>
     </section>
   </main><PublicFooter /></>
 }

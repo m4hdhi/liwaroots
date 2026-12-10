@@ -12,8 +12,9 @@ Connect Liwa farms with residents, families, visitors and businesses through ong
 - Harvest allocation: members view updates and choose home delivery, community giving or a split, subject to actual harvest availability.
 - Marketplace: discover and order locally produced farm goods.
 - Agrotourism: scheduled farm visits, family activities, planting, tastings and harvest experiences; explore included visits as a membership benefit.
-- Community club: invitations, product tastings, feedback and voting on potential new products or crops.
-- Community and corporate participation: explore company sponsorship, school and nursery supply, and community giving through appropriately authorized partners.
+- Community club: invitations, tastings, feedback and voting are included with Family Membership.
+- Education Membership: guided learning and organised farm excursions for students, nurseries, schools, colleges and universities.
+- Community giving: members donate produce to the farm or platform, which could coordinate authorised distribution or marketplace sales for eligible programmes.
 
 ## Participants
 Members and families, participating farms, visitors, companies, educational institutions and future authorized community partners. No actual partnerships are claimed.

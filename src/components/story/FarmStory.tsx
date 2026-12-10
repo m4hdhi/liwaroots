@@ -49,7 +49,7 @@ export function FarmMap({ plant, select }: { plant: StoryPlant; select: (plant: 
 
 export function PlantPassport({ plant }: { plant: StoryPlant }) {
   return <article className="story-passport">
-    <StoryImage alt="Date palm groves beneath the dunes of a Liwa-inspired oasis" caption="Illustrative oasis photograph" className="passport-photo" />
+    <StoryImage file="plant-passport.webp" alt="Close-up of developing dates hanging from a palm" caption="Illustrative date palm crop photo" className="passport-photo" />
     <div className="passport-info" aria-live="polite">
       <p className="eyebrow accent">{plant.id} · {plant.crop}</p>
       <div className="passport-heading"><h3>{plant.name}</h3><span className="badge">{plant.health}</span></div>

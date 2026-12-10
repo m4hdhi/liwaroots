@@ -76,7 +76,7 @@ svg { flex: 0 0 auto; vertical-align: middle; }
 .approach p:not(.eyebrow) { max-width: 52ch; color: #eee7d9; margin-bottom: 1.4rem; }
 .public-footer { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .8rem; color: var(--muted); }
 .login { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100svh - 76px); }
-.login-photo { display: flex; align-items: end; padding: clamp(2rem, 6vw, 7rem); background: linear-gradient(0deg, #172b1be0, #293f2925), var(--oasis-photo) center / cover; color: var(--ivory); }
+.login-photo { display: flex; align-items: end; padding: clamp(2rem, 6vw, 7rem); background: linear-gradient(0deg, #172b1be0, #293f2925), url('/images/farm-experience.webp') center / cover; color: var(--ivory); }
 .login-photo h2 { margin-top: 1rem; color: var(--sand); font-style: italic; font-size: clamp(3rem, 6vw, 6rem); }
 .login-panel { align-self: center; padding: clamp(1.6rem, 5.5vw, 6rem); }
 .login-panel h1 { margin: .5rem 0 .8rem; }
@@ -99,7 +99,7 @@ svg { flex: 0 0 auto; vertical-align: middle; }
 .badge { border-radius: 999px; background: #eee4d2; padding: .3rem .7rem; letter-spacing: 0; }
 .page-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .9rem; margin: 1.6rem 0 1.4rem; }
 .page-heading p { margin-top: .5rem; color: var(--muted); }
-.portal-banner { padding: clamp(1.3rem, 4vw, 3rem); border-radius: 20px; background: linear-gradient(90deg, #20372af7, #24362996), var(--oasis-photo) center / cover; color: var(--ivory); margin-bottom: 1rem; }
+.portal-banner { padding: clamp(1.3rem, 4vw, 3rem); border-radius: 20px; background: linear-gradient(90deg, #20372af7, #24362996), url('/images/membership-palm.webp') center / cover; color: var(--ivory); margin-bottom: 1rem; }
 .portal-banner h2 { margin: .7rem 0; }
 .portal-banner .button { margin-top: .9rem; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: .75rem; margin: 1rem 0 1.5rem; }

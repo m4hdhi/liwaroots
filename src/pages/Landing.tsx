@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/UI'
 import { FarmMap, PlantPassport } from '../components/story/FarmStory'
-import { ClubPreview, HarvestPreview } from '../components/story/Participation'
+import { ClubPreview, GivingFlow, HarvestPreview } from '../components/story/Participation'
 import { StoryImage } from '../components/story/StoryImage'
 import { storyPlants, type StoryPlant } from '../data/story'
 import { Header, PublicFooter } from './Public'
@@ -11,9 +11,9 @@ const offerings = [
   { icon: 'palm', title: 'Farm Memberships', text: 'Follow a palm, share a seasonal crop or support a new planting.', to: 'membership' },
   { icon: 'basket', title: 'Local Marketplace', text: 'Discover dates, orchard fruit and small-batch goods from independent growers.', to: 'marketplace' },
   { icon: 'sun', title: 'Agrotourism', text: 'Walk the groves, meet the growers and learn what thrives in the desert.', to: 'visits' },
-  { icon: 'heart', title: 'Community Giving', text: 'Explore how a share of the harvest could support your community.', to: 'harvest' },
+  { icon: 'heart', title: 'Community Giving', text: 'See how the farm could put donated harvest to use.', to: 'giving' },
   { icon: 'group', title: 'Community Club', text: 'Join tastings, meet other members and vote on what farms might grow next.', to: 'club' },
-  { icon: 'building', title: 'Corporate Partnerships', text: 'Explore team participation, gift memberships and support for future plantings.', to: 'programmes' },
+  { icon: 'building', title: 'Education Membership', text: 'Explore guided farm visits, growing activities and group excursions.', to: 'programmes' },
 ]
 
 const memberships = [
@@ -25,12 +25,30 @@ const memberships = [
 ]
 
 const programmes = [
-  ['Individual', 'Choose a plant and follow its progress throughout the season.'],
-  ['Student', 'Get involved with local growing and see how farm work changes over the year.'],
-  ['Family', 'Share one membership with your household and take part in family farm activities.'],
-  ['Education', 'Plan classroom activities and guided excursions with a farm.'],
-  ['Corporate', 'Support plantings, organise team visits or give memberships as gifts.'],
-  ['Community', 'Join the club for tastings, events and votes through a standalone membership.'],
+  {
+    title: 'Family Membership',
+    photo: 'membership-family.webp',
+    alt: 'A family walking between rows of date palms',
+    audience: 'For individuals and families · Monthly or annual',
+    benefits: [
+      'Choose a full plant, a shared plant, multiple plants or a new planting.',
+      'Name your plant and follow its digital passport, farm updates and harvest progress.',
+      'Receive or donate your share of the available harvest.',
+      'Book included guided family farm visits in advance.',
+      'Take part in community events, tastings and votes.',
+    ],
+  },
+  {
+    title: 'Education Membership',
+    photo: 'membership-education.webp',
+    alt: 'Students and an educator examining a young plant outdoors',
+    audience: 'For students, nurseries, schools, colleges and universities',
+    benefits: [
+      'Visit a farm with a guide and take part in agricultural learning programmes.',
+      'Plant seedlings and join seasonal harvesting activities.',
+      'Arrange organised group excursions by advance booking.',
+    ],
+  },
 ]
 
 export function Landing() {
@@ -64,6 +82,7 @@ export function Landing() {
         <div className="story-copy"><p>Liwa Roots connects local farms with families, residents, students and organisations. Follow what grows, learn from farmers and take part in the life of a farm across the seasons.</p>
           <p>Memberships, farm visits and a local marketplace could help growers build year-round relationships with their communities.</p></div>
       </div>
+      <StoryImage file="mission-farmer.webp" alt="A grower tending irrigation among date palms" className="mission-photo" />
     </section>
 
     <section className="section wrap story-explore" id="explore">
@@ -77,9 +96,10 @@ export function Landing() {
 
     <section className="story-band dune-band" id="membership">
       <div className="wrap story-space story-split" data-reveal>
-        <div className="story-copy"><p className="eyebrow accent">FARM MEMBERSHIP</p><h2>Start with a plant.</h2>
+        <div className="story-copy"><p className="eyebrow accent">FAMILY MEMBERSHIP · PLANT OPTIONS</p><h2>Start with a plant.</h2>
           <p>Choose from crops a farm actually grows, such as date palms, figs, limes and pomegranates. Give your plant a name and follow it across the growing season.</p>
           <p className="hint">Membership is participation in a farm programme. Land ownership stays with the farm, and harvest depends on actual production.</p>
+          <StoryImage file="membership-palm.webp" alt="A mature date palm growing in a sandy orchard" className="membership-palm-photo" />
         </div>
         <dl className="editorial-list">{memberships.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
       </div>
@@ -100,33 +120,43 @@ export function Landing() {
     </section>
 
     <section className="wrap story-space" id="programmes">
-      <div className="story-intro" data-reveal><p className="eyebrow accent">MEMBERSHIP FOR EVERYONE</p><h2>Make the season yours.</h2>
-        <p>Monthly subscriptions offer a way to get started, while annual subscriptions let members follow a full growing cycle. Each programme connects a different part of the community to the farms.</p></div>
-      <dl className="programmes">{programmes.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
+      <div className="story-intro" data-reveal><p className="eyebrow accent">MEMBERSHIP PROGRAMMES</p><h2>Make the season yours.</h2>
+        <p>Pick the programme that fits how you want to take part in farm life.</p></div>
+      <div className="programme-cards" data-reveal>{programmes.map(programme => <article className="programme-card" key={programme.title}>
+        <StoryImage file={programme.photo} alt={programme.alt} className="programme-photo" />
+        <div className="programme-copy"><h3>{programme.title}</h3><p>{programme.audience}</p>
+          <ul>{programme.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>
+        </div>
+      </article>)}</div>
     </section>
 
     <section className="story-band harvest-band" id="harvest">
       <div className="wrap story-space story-split" data-reveal>
         <div className="story-copy"><p className="eyebrow accent">YOUR HARVEST, YOUR CHOICE</p><h2>Decide where your harvest goes.</h2>
-          <p>Receive some for yourself, offer a share for sale through the farm marketplace, or set aside a share for donation through authorised community partners.</p>
-          <p>Potential sale proceeds could support plant maintenance, farm development or charitable programmes. This simulation moves percentages only.</p></div>
+          <p>Keep available produce for your family or donate a share to the farm or platform for community use.</p>
+          <a className="text-link" href="#/story/giving">See what happens to donated produce ↓</a></div>
         <HarvestPreview />
       </div>
     </section>
 
+    <section className="wrap story-space story-split" id="giving" data-reveal>
+      <StoryImage file="community-giving.webp" alt="Hands packing dates into cardboard produce boxes" className="giving-photo" />
+      <GivingFlow />
+    </section>
+
     <section id="marketplace" className="market-story">
-      <StoryImage alt="Golden desert ridges overlooking a date palm plantation" className="story-panorama" />
+      <StoryImage file="marketplace-products.webp" alt="Dates, figs, honey and an orchard produce box" className="story-panorama" />
       <div className="wrap story-space story-split" data-reveal>
         <div><p className="eyebrow accent">PUBLIC MARKETPLACE</p><h2>Shop with the seasons.</h2></div>
         <div className="story-copy"><p>Explore dates, pantry goods and orchard produce from independent farms. A future marketplace could offer seasonal farm boxes, gift collections and institutional orders for schools and organisations.</p>
-          <p>Farms could offer home delivery or collection during a farm visit. The public catalogue shows fictional products and sample prices.</p>
+          <p>Farms could offer home delivery or collection during a farm visit. Anyone can browse and try a simulated purchase without membership or login.</p>
           <a className="button" href="#/marketplace">Browse the public marketplace <Icon name="arrow" size={18} /></a></div>
       </div>
     </section>
 
     <section className="story-band visit-band" id="visits">
       <div className="wrap story-space story-split" data-reveal>
-        <StoryImage alt="A path winding through a palm grove at golden hour" className="visit-photo" />
+        <StoryImage file="farm-experience.webp" alt="A grower leading visitors through rows of date palms" className="visit-photo" />
         <div className="story-copy"><p className="eyebrow accent">AGROTOURISM</p><h2>Spend a day in the grove.</h2>
           <p>Book guided farm visits in advance and use the family access included with membership. Join seasonal harvesting, help with planting or sit down for a tasting with a grower.</p>
           <p>Schools and education groups could arrange excursions around irrigation, crop cycles and farming in an arid climate.</p>
@@ -136,7 +166,9 @@ export function Landing() {
 
     <section className="wrap story-space story-split" id="club" data-reveal>
       <div className="story-copy"><p className="eyebrow accent">COMMUNITY CLUB</p><h2>Have a say in what grows next.</h2>
-        <p>Club members could join exclusive tastings and events, give growers feedback on new products and vote on future crops. A standalone club membership is an option for people who want to take part without a plant subscription.</p></div>
+        <p>Family Membership includes the Community Club. Take part in tastings and events, give growers feedback on products, and vote on future crops.</p>
+        <StoryImage file="community-tasting.webp" alt="Guests sharing dates and tea at an outdoor farm tasting" className="club-photo" />
+      </div>
       <ClubPreview />
     </section>
 
@@ -156,7 +188,7 @@ export function Landing() {
 
     <section className="approach story-cta" id="start"><div className="wrap" data-reveal>
       <p className="eyebrow">TATWEER HACKATHON · TRACK 2</p><h2>See Liwa Roots in action.</h2>
-      <p>Explore either role or browse the public catalogue. The demo uses fictional farms, accounts and transactions.</p>
+      <p>Explore either role or browse the public catalogue. The demo uses fictional farms, accounts and transactions. The photographs are generated illustrations of UAE farm life.</p>
       <div className="actions"><a className="button light" href="#/member">Member demo <Icon name="arrow" size={17} /></a><a className="button light" href="#/farmer">Farmer demo <Icon name="arrow" size={17} /></a><a className="button glass" href="#/marketplace">Public marketplace <Icon name="arrow" size={17} /></a></div>
     </div></section>
   </main><PublicFooter /></>

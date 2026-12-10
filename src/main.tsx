@@ -5,7 +5,7 @@ import { useDemo } from './data/useDemo'
 import { Login, PublicMarketplace } from './pages/Public'
 import { Landing } from './pages/Landing'
 import { Member } from './pages/Member'
-import { Farmer } from './pages/Farmer'
+import { Farmer, farmerRedirects } from './pages/Farmer'
 import './styles/main.css'
 
 const currentRoute = () => window.location.hash.replace(/^#\/?/, '')
@@ -17,6 +17,7 @@ function App() {
   const demo = useDemo()
   const { setNotice } = demo
   const [section, destination, id] = route.split('/')
+  const legacyFarmer = section === 'farmer' ? farmerRedirects.get(destination) : undefined
   const legacyMarketplace = destination === 'marketplace' && (section === 'member' || section === 'login')
   useEffect(() => {
     function changeRoute() {
@@ -27,6 +28,10 @@ function App() {
     return () => window.removeEventListener('hashchange', changeRoute)
   }, [setNotice])
   useEffect(() => {
+    if (legacyFarmer) {
+      window.location.replace(legacyFarmer)
+      return
+    }
     if (legacyMarketplace) {
       window.location.replace('#/marketplace')
       return
@@ -44,13 +49,18 @@ function App() {
     const main = document.getElementById('main-content')
     main?.setAttribute('tabindex', '-1')
     main?.focus({ preventScroll: true })
-  }, [route, section, destination, legacyMarketplace])
+  }, [route, section, destination, legacyMarketplace, legacyFarmer])
 
   if (section === 'marketplace' || legacyMarketplace) return <PublicMarketplace demo={demo} />
-  if (section === 'member' || section === 'farmer') {
+  if (section === 'farmer') {
+    return <Portal role="farmer" page={destination || 'overview'} notice={demo.notice}>
+      {!legacyFarmer && <Farmer page={destination || 'overview'} view={id} demo={demo} />}
+    </Portal>
+  }
+  if (section === 'member') {
     const page = navigation[section].some(([key]) => key === destination) ? destination : 'overview'
     return <Portal role={section} page={page} notice={demo.notice}>
-      {section === 'member' ? <Member key={page} page={page} id={id} demo={demo} /> : <Farmer page={page} demo={demo} />}
+      <Member key={page} page={page} id={id} demo={demo} />
     </Portal>
   }
   if (section === 'login') return <Login destination={navigation.member.some(([key]) => key === destination) ? destination : undefined} />

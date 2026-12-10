@@ -56,3 +56,10 @@ The team repository remains `origin` (`m4hdhi/liwaroots`). The private publicati
 - Kept harvest processing and donation distribution independent. Member history and impact read the shared batch state. Farmers can route donated weight to direct food support or proposed marketplace sales, then progress it through separate processing and completion.
 - TypeScript, production build and Chromium checks passed. Covered all 17 farmer routes at 320 px, cross-role harvest and donation completion, project and care edits, booking completion, listing price and availability, order status and landing-page regression.
 - All activity, membership fees and financial figures remain fictional. Demo data reset on reload.
+
+## Farmer Portal Lite
+
+- Consolidated the farmer sidebar into Overview, My Farm, Members, Harvest & Giving and Farm Visits. Kept the role switch secondary and retained advanced screens by direct URL. Older core bookmarks redirect to the relevant Lite view.
+- Reduced the overview to one photograph, four essential figures and a short action list. Reused local agricultural imagery where it identifies a farm, project or harvest request.
+- Unified member requests and donation coordination under Harvest & Giving. Family fulfilment and donation distribution remain independent in the shared demo state. My Farm groups project records, map and care notes, and Farm Visits includes bookings and events.
+- TypeScript, production build and Chromium validation passed, including 320 px layout, old links, cross-role dates and honey, independent completion and impact, later batches, visit updates, public checkout and the approved landing page.

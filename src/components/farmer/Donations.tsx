@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { farmData } from '../../data/farm'
 import { splitHarvest, weight, type Donation } from '../../data/harvest'
 import type { Demo } from '../../data/useDemo'
-import { PageHeading, Stats } from '../../layouts/Portal'
+import { Stats } from '../../layouts/Portal'
 import { Dialog } from '../UI'
 
 export function Donations({ demo, farm }: { demo: Demo; farm: string }) {
@@ -15,14 +15,16 @@ export function Donations({ demo, farm }: { demo: Demo; farm: string }) {
   function update(id: string, status: Donation['status'], change: (donation: Donation) => Donation) {
     demo.setHarvests(previous => previous.map(batch => {
       if (batch.id !== id || !batch.allocation?.donation || batch.allocation.donation.status !== status) return batch
-      return { ...batch, allocation: { ...batch.allocation, donation: change(batch.allocation.donation) } }
+      const donation = change(batch.allocation.donation)
+      return { ...batch, status: batch.allocation.familyGrams > 0 ? batch.status : donation.status,
+        allocation: { ...batch.allocation, donation } }
     }))
   }
 
-  return <><PageHeading title="Donations" description="Plan and track donated produce in the proposed distribution model." />
+  return <><h2>Donation coordination</h2>
     <Stats values={[[weight(donationGrams('Allocated')), 'Allocated · awaiting processing'],
       [weight(donationGrams('Processing')), 'Processing'], [weight(donationGrams('Completed')), 'Distributed in demo']]} />
-    <p className="tile">Direct food support would go through authorised organisations. Marketplace sales could support farm sustainability and authorised charitable programmes. Any allocation of net proceeds would depend on approved operational agreements. Members receive no financial returns.</p>
+    <p className="farmer-giving-note">In this demo, the farm coordinates direct food support through authorised organisations or proposed marketplace sales for farm sustainability and authorised charitable programmes. Members receive no financial returns.</p>
     {!donations.length && <p className="farmer-empty">No donated batches for this farm yet. Member harvest allocations appear here.</p>}
     <div className="card-grid">{donations.map(({ batch, donation, project }) => <article className="tile" key={batch.id}>
       <p className="eyebrow accent">{batch.id} · {donation.status}</p>

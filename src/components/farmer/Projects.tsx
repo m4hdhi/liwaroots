@@ -3,9 +3,8 @@ import { categories, projects as templates, type Project } from '../../data/proj
 import { storyPlants, type StoryPlant } from '../../data/story'
 import { canAllocate, weight } from '../../data/harvest'
 import type { Demo } from '../../data/useDemo'
-import { PageHeading } from '../../layouts/Portal'
 import { FarmMap } from '../story/FarmStory'
-import { ProjectCard } from '../member/Projects'
+import { StoryImage } from '../story/StoryImage'
 import { Dialog, Select } from '../UI'
 
 const projectTypes: Record<Project['category'], string> = {
@@ -19,17 +18,22 @@ export function FarmProjects({ demo, farm }: { demo: Demo; farm: string }) {
   const current = edit && edit !== 'new' ? edit : undefined
   const farmProjects = demo.catalogue.filter(project => project.farm === farm)
 
-  return <><PageHeading title="Farm Projects" description="Keep crop records, care notes and project status current."
-    action={<button className="button" onClick={() => { setCategory('Date palm'); setEdit('new') }}>Create demo project</button>} />
-    <div className="project-grid">{farmProjects.map(project => {
+  const featured = farmProjects.find(project => project.category === 'Vegetable plot') ?? farmProjects.find(project => project.category === 'Herb garden') ?? farmProjects.find(project => project.category === 'Fruit tree')
+  return <>
+    {featured && <figure className="farmer-feature">
+      <StoryImage file={featured.photo} alt={featured.alt} className="farmer-feature-photo" />
+      <figcaption><strong>{featured.name}</strong><span>{featured.location} · {featured.status}</span></figcaption>
+    </figure>}
+    <div className="farmer-section-heading"><h2>Farm projects</h2>
+      <button className="button small secondary" onClick={() => { setCategory('Date palm'); setEdit('new') }}>Create demo project</button></div>
+    <ul className="farmer-list">{farmProjects.map(project => {
       const available = demo.harvests.filter(batch => batch.projectId === project.id && canAllocate(batch)).reduce((sum, batch) => sum + batch.grams, 0)
-      return <ProjectCard key={project.id} project={project}>
-        <p>{weight(available)} available · {project.care.length} care notes</p>
-        {project.care.at(-1) && <p>Latest care: {project.care.at(-1)?.note}</p>}
-        <div className="actions"><button className="button small secondary" onClick={() => { setEdit(project); setCategory(project.category) }}>Edit project</button>
-          <a className="text-link" href="#/farmer/harvest">Manage harvest →</a></div>
-      </ProjectCard>
-    })}</div>
+      return <li key={project.id}>
+        <div><strong>{project.name}</strong><p>{project.location} · {project.status}{available ? ` · ${weight(available)} available` : ''}</p>
+          {project.care.at(-1) && <p className="hint">{project.care.at(-1)?.note}</p>}</div>
+        <button className="button small secondary" onClick={() => { setEdit(project); setCategory(project.category) }} aria-label={`Edit ${project.name}`}>Edit</button>
+      </li>
+    })}</ul>
     {edit && <Dialog title={current ? `Edit ${current.name}` : 'Create demo project'} close={() => setEdit(undefined)}>
       <form className="form-stack" onSubmit={event => {
         event.preventDefault()
@@ -71,18 +75,17 @@ export function FarmerMap({ demo, farm }: { demo: Demo; farm: string }) {
   const [location, setLocation] = useState<string>()
   const projects = demo.catalogue.filter(project => project.farm === farm)
   const locations = [...new Set(projects.map(project => project.location))]
-  return <><PageHeading title="Farm Map" description={`Explore illustrative project locations at ${farm}.`} />
-    {farm === 'Dune & Date Farm' && <FarmMap plant={marker} select={setMarker} projectHref="#/farmer/plants" />}
+  return <><h2>Farm map</h2>
+    {farm === 'Dune & Date Farm' && <FarmMap plant={marker} select={setMarker} projectHref="#/farmer/farm" />}
     {farm !== 'Dune & Date Farm' && <div className="farm-zones" role="group" aria-label="Illustrative farm zones">
       {locations.map(zone => <button key={zone} type="button" aria-pressed={location === zone} onClick={() => setLocation(zone)}>
         <strong>{zone}</strong><span>{projects.filter(project => project.location === zone).length} project records</span>
       </button>)}
     </div>}
-    <div className="tile member-section">
+    <div className="member-section">
       <Select label="Project location" value={location ?? 'All locations'} options={['All locations', ...locations]} change={setLocation} />
       <ul className="member-timeline">{projects.filter(project => !location || location === 'All locations' || project.location === location).map(project =>
         <li key={project.id}><b>{project.name}</b><p>{project.location} · {project.category} · {project.id}</p></li>)}</ul>
-      <a className="text-link" href="#/farmer/plants">Manage project records →</a>
     </div>
   </>
 }

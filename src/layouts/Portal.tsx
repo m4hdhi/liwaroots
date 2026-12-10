@@ -10,19 +10,14 @@ const memberGroups = [
   { title: 'Account', links: [['orders', 'My Orders', 'basket'], ['settings', 'Settings', 'grid']] },
 ]
 
-const farmerGroups = [
-  { title: 'Farm management', links: [['overview', 'Overview', 'grid'], ['farm', 'My Farm', 'building'], ['plants', 'Farm Projects', 'leaf'], ['map', 'Farm Map', 'sun']] },
-  { title: 'Memberships', links: [['members', 'Family Members', 'group'], ['education', 'Education Groups', 'building']] },
-  { title: 'Production', links: [['harvest', 'Harvest Management', 'basket'], ['updates', 'Farm Updates', 'leaf']] },
-  { title: 'Commerce', links: [['products', 'Products', 'basket'], ['orders', 'Orders', 'basket'], ['revenue', 'Revenue', 'sun']] },
-  { title: 'Community', links: [['donations', 'Donations', 'heart'], ['experiences', 'Farm Visits', 'calendar'], ['events', 'Events and Tastings', 'sun']] },
-  { title: 'Analytics', links: [['impact', 'Community Impact', 'heart'], ['reports', 'Reports', 'grid']] },
-  { title: 'Account', links: [['settings', 'Settings', 'grid']] },
+const farmerLinks = [
+  ['overview', 'Overview', 'grid'], ['farm', 'My Farm', 'building'], ['members', 'Members', 'group'],
+  ['harvest', 'Harvest & Giving', 'basket'], ['experiences', 'Farm Visits', 'calendar'],
 ]
 
 export const navigation = {
   member: [...memberGroups.flatMap(group => group.links), ['passport', 'Farm Passport', 'leaf']],
-  farmer: farmerGroups.flatMap(group => group.links),
+  farmer: farmerLinks,
 }
 
 export function Portal({ role, page, notice, children }: { role: Role; page: string; notice: string; children: ReactNode }) {
@@ -33,7 +28,7 @@ export function Portal({ role, page, notice, children }: { role: Role; page: str
     <aside className="sidebar">
       <div className="sidebar-brand"><Brand /><button type="button" className="icon-button mobile-menu" aria-label="Toggle portal navigation" aria-expanded={open} aria-controls="portal-nav" onClick={() => setOpen(!open)}><Icon name="menu" /></button></div>
       <nav className={open ? 'side-nav expanded' : 'side-nav'} id="portal-nav" aria-label={`${role} navigation`}>
-        {(role === 'member' ? memberGroups : farmerGroups).map(group => <div className="side-group" key={group.title}>
+        {role === 'farmer' ? farmerLinks.map(navLink) : memberGroups.map(group => <div className="side-group" key={group.title}>
           <p className="eyebrow">{group.title}</p>{group.links.map(navLink)}
         </div>)}
         {role === 'member' && <a className="public-market-link" href="#/marketplace">Public marketplace <Icon name="arrow" size={13} /></a>}

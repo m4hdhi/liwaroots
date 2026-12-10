@@ -32,3 +32,7 @@ Use original or appropriately licensed photographs/illustrations. Record source,
 ## Member Portal v2
 
 Use a photographic welcome banner, grouped navigation, a concise summary of available harvest and activity, and image-led project and visit cards. Use project-specific photos and care vocabulary in passports. The landing story retains its existing sections and adds a compact ecosystem introduction.
+
+## Farmer Portal Lite
+
+Use an ivory and sand overview with one farm photograph and four essential figures. Show projects as concise records with one representative farm image. Use product photography where it helps identify harvest requests. Visits and memberships are text-led to keep status and actions easy to scan.

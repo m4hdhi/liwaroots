@@ -57,3 +57,9 @@ The illustrated isometric map exposes individual plant IDs and updates the selec
 - Farmer project edits, care notes, listing updates, booking confirmations and order statuses carry across the demo roles in one tab.
 - Each allocated batch has independent family fulfilment and donation states. A planned donation can be divided between direct food support and a proposed marketplace channel. Processing and distribution totals advance only through their respective actions.
 - Revenue charts show assumed fees and completed simulated sales. No net sale proceeds, payments or donations are transferred.
+
+## Farmer Portal Lite
+
+The submission demo exposes five farmer destinations: Overview, My Farm, Members, Harvest & Giving, and Farm Visits. My Farm groups project records, the map and care updates. Members shows Family and Education together. Farm Visits combines bookings and the selected farm’s calendar.
+
+Harvest & Giving opens on member requests and shows family fulfilment and donation status side by side. Donation coordination and farm-batch preparation are on the same page. Older project, map, update, education, donation and event links redirect into the corresponding Lite view. Commerce, analytics and settings remain available by their existing direct routes.

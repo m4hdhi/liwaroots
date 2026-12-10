@@ -6,59 +6,30 @@ import { PageHeading, Stats } from '../../layouts/Portal'
 import { Icon } from '../UI'
 import { StoryImage } from '../story/StoryImage'
 
-export function FarmOverview({ demo, farm, profile = false }: { demo: Demo; farm: string; profile?: boolean }) {
+export function FarmOverview({ demo, farm }: { demo: Demo; farm: string }) {
   const data = farmData(demo, farm)
   const { photo, alt, description } = farmProfiles[farm]
-  const latest = demo.updates.filter(item => item.farm === farm).slice(0, 3)
-  const delivery = data.pending.filter(batch => batch.allocation.fulfilment === 'Home delivery').length
-  const collection = data.pending.filter(batch => batch.allocation.fulfilment === 'Farm collection').length
-  const awaiting = data.donationGrams('Allocated') + data.donationGrams('Processing')
+  const pending = data.pending.filter(batch => batch.allocation.familyGrams > 0).length
+  const donations = data.donations.filter(item => item.donation.status !== 'Completed').length
+  const visits = data.upcoming.filter(visit => (demo.visitStatuses[visit.id] ?? 'Requested') === 'Requested').length
   return <>
-    <header className="member-hero">
-      <StoryImage file={photo} alt={alt} className="member-hero-photo" />
-      <div className="member-hero-copy"><p className="eyebrow">{profile ? 'MY FARM · FICTIONAL FARM PROFILE' : 'FARM OPERATIONS · LIWA OASIS'}</p>
-        <h1>{profile ? 'My Farm' : farm}</h1>
-        {profile && <p><strong>{farm}</strong></p>}
+    <header className="farmer-intro">
+      <div><p className="eyebrow accent">FARM OVERVIEW · LIWA OASIS</p><h1>{farm}</h1>
         <p>{demo.farmSettings[farm]?.description || description}</p>
-        <a className="button light small" href={profile ? '#/farmer/settings' : '#/farmer/harvest'}>{profile ? 'Edit demo farm profile' : 'Manage harvest'} <Icon name="arrow" size={16} /></a>
+        <a className="button small" href="#/farmer/harvest">Review harvest &amp; giving <Icon name="arrow" size={16} /></a>
       </div>
+      <StoryImage file={photo} alt={alt} className="farmer-intro-photo" />
     </header>
-    {profile ? <section className="member-section">
-      <h2>Production areas</h2>
-      <ul className="member-timeline">{[...new Set(data.projects.map(project => project.location))].map(location =>
-        <li key={location}><b>{location}</b><p>{data.projects.filter(project => project.location === location).map(project => project.name).join(', ')}</p></li>)}</ul>
-      {demo.farmSettings[farm]?.contact && <p>{demo.farmSettings[farm].contact}</p>}
-      <a className="text-link" href="#/farmer/map">Open farm map →</a>
-    </section> : <>
-      <div className="member-quick farmer-metrics">
-        <a href="#/farmer/members"><Icon name="group" /><strong>{data.family.length + data.education.length}</strong><span>Active demo memberships</span></a>
-        <a href="#/farmer/plants"><Icon name="leaf" /><strong>{data.projects.length}</strong><span>Farm projects</span></a>
-        <a href="#/farmer/harvest"><Icon name="basket" /><strong>{data.available}</strong><span>Available harvest</span></a>
-        <a href="#/farmer/harvest"><Icon name="grid" /><strong>{collection} / {delivery}</strong><span>Pending collection / delivery</span></a>
-        <a href="#/farmer/donations"><Icon name="heart" /><strong>{weight(awaiting)}</strong><span>Donated produce awaiting distribution</span></a>
-        <a href="#/farmer/experiences"><Icon name="calendar" /><strong>{data.upcoming.length}</strong><span>Upcoming booked visits</span></a>
-        <a href="#/farmer/revenue"><Icon name="sun" /><strong>{money(data.revenue.memberships + data.revenue.sales + data.revenue.experiences)}</strong><span>Illustrative revenue</span></a>
-      </div>
-      <div className="member-columns member-section">
-        <section><h2>Recent activity</h2>
-          <ul className="member-timeline">{latest.map((item, index) => <li key={index}><b>{item.title}</b><p>{item.message}</p></li>)}
-            {data.batches.filter(batch => batch.allocation).slice(-2).map(batch => <li key={batch.id}><b>{batch.id}</b><p>Harvest request · {batch.status}</p></li>)}</ul>
-          {!latest.length && <a className="text-link" href="#/farmer/updates">Write a farm update →</a>}
-        </section>
-        <section className="member-agenda"><h2>Needs attention</h2>
-          <ul className="member-timeline">
-            <li><a className="text-link" href="#/farmer/harvest">{data.pending.length} harvest requests →</a></li>
-            <li><a className="text-link" href="#/farmer/donations">{data.donations.filter(item => item.donation.status !== 'Completed').length} donation batches →</a></li>
-            <li><a className="text-link" href="#/farmer/orders">{data.orders.filter(order => order.status !== 'Completed').length} marketplace orders →</a></li>
-          </ul>
-          <h3>Upcoming farm visits</h3>
-          {data.upcoming.length ? <ul className="member-timeline">{data.upcoming.map(visit => <li key={visit.id}>
-            <b>{visit.name}</b><p>{visit.date} · {demo.bookings[visit.id]} guests · {demo.visitStatuses[visit.id] ?? 'Requested'}</p>
-          </li>)}</ul> : <p>No upcoming demo bookings for this farm.</p>}
-          <a className="text-link" href="#/farmer/experiences">Manage farm visits →</a>
-        </section>
-      </div>
-    </>}
+    <Stats values={[[data.family.length + data.education.length, 'Active memberships'], [data.projects.length, 'Farm projects'],
+      [data.available, 'Available harvest'], [weight(data.donationGrams('Allocated') + data.donationGrams('Processing')), 'Donated produce to distribute']]} />
+    <section className="farmer-attention">
+      <h2>Needs attention</h2>
+      {pending + donations + visits ? <ul className="farmer-list">
+        {pending > 0 && <li><a href="#/farmer/harvest">{pending} family fulfilment {pending === 1 ? 'request' : 'requests'} <Icon name="arrow" size={17} /></a></li>}
+        {donations > 0 && <li><a href="#/farmer/harvest/giving">{donations} donation {donations === 1 ? 'batch' : 'batches'} to coordinate <Icon name="arrow" size={17} /></a></li>}
+        {visits > 0 && <li><a href="#/farmer/experiences">{visits} visit {visits === 1 ? 'request' : 'requests'} to confirm <Icon name="arrow" size={17} /></a></li>}
+      </ul> : <p>Member harvest allocations and visit requests will appear here.</p>}
+    </section>
   </>
 }
 
@@ -110,7 +81,7 @@ export function FarmAnalytics({ demo, farm, view }: { demo: Demo; farm: string; 
         <p><strong>{weight(completedDonations.reduce((sum, item) => sum + item.donation.supportGrams, 0))}</strong> directed to demo food support · <strong>{weight(completedDonations.reduce((sum, item) => sum + item.donation.saleGrams, 0))}</strong> routed through the demo marketplace.</p>
         <p>Completed donations are recorded only in the simulation. Distribution can be planned as direct food support or potential marketplace sales, subject to approved operational agreements.</p>
       </section>}
-      {view === 'revenue' && <p className="tile member-section">Donated produce is tracked separately. <a className="text-link" href="#/farmer/impact">View community impact →</a></p>}
+      {view === 'revenue' && <p className="tile member-section">Donated produce is tracked separately. <a className="text-link" href="#/farmer/harvest/giving">Review giving →</a></p>}
     </div>
   </>
 }

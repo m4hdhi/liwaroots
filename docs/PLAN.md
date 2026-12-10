@@ -58,3 +58,7 @@ Store weight in integer grams and keep allocation, fulfilment and lifecycle on t
 ## Farmer Portal v2
 
 Use the shared in-memory project, listing, booking and harvest records as the source for farmer operations and member-facing views. Manage donation distribution separately from family fulfilment. Only confirmed simulated distribution contributes to the member’s distributed total. Keep illustrated revenue separate from the donated-produce totals.
+
+## Farmer submission interface
+
+Use the Farmer Portal Lite routes for the hackathon journey. The underlying shared state and advanced farmer views remain available. The key reviewer flow is Member harvest allocation, Farmer Harvest & Giving, then Member orders and impact. Family fulfilment and donation distribution are tracked independently.

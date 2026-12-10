@@ -14,6 +14,31 @@ const photos: Record<string, [string, string]> = {
   tasting: ['community-tasting.webp', 'Guests tasting local produce together'],
 }
 
+export function FarmerVisits({ demo, farm }: { demo: Demo; farm: string }) {
+  const schedule = experiences.filter(item => item.farm === farm)
+  const booked = schedule.filter(item => demo.bookings[item.id])
+  const upcoming = booked.filter(item => demo.visitStatuses[item.id] !== 'Completed')
+  const calendar = schedule.filter(item => !upcoming.includes(item))
+  return <><PageHeading title="Farm Visits" description="Review bookings for family visits, educational excursions and farm events." />
+    <section><h2>Upcoming bookings</h2>
+      {!upcoming.length && <p className="tile">No upcoming bookings for this demo farm yet.</p>}
+      <ul className="farmer-list">{upcoming.map(item => {
+        const status = demo.visitStatuses[item.id] ?? 'Requested'
+        return <li key={item.id}><div><p className="eyebrow accent">{item.date}</p><strong>{item.name}</strong>
+          <p>{demo.bookings[item.id]} guests · {status}</p></div>
+          <button className="button small" onClick={() => demo.setVisitStatuses(previous =>
+            (previous[item.id] ?? 'Requested') !== status ? previous : { ...previous, [item.id]: status === 'Requested' ? 'Confirmed' : 'Completed' }
+          )}>{status === 'Requested' ? 'Confirm booking' : 'Complete visit'}</button>
+        </li>
+      })}</ul>
+    </section>
+    {calendar.length > 0 && <section className="member-section"><h2>Farm calendar</h2>
+      <ul className="farmer-list">{calendar.map(item => <li key={item.id}><div><strong>{item.name}</strong>
+        <p>{item.date} · {item.detail}</p>{demo.visitStatuses[item.id] === 'Completed' && <p>Completed demo visit · {demo.bookings[item.id]} guests</p>}</div></li>)}</ul>
+    </section>}
+  </>
+}
+
 export function Experiences({ role, demo, view, farm }: { role: Role; demo: Demo; farm?: string; view?: 'events' | 'education' }) {
   const [event, setEvent] = useState<(typeof experiences)[number]>()
   const [guests, setGuests] = useState('1')

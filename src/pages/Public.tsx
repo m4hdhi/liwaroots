@@ -38,7 +38,7 @@ export function PublicMarketplace({ demo }: { demo: Demo }) {
     <section className="market-details">
       <h2>From the farm to your table</h2>
       <p>The marketplace concept includes seasonal farm boxes, gift collections and institutional orders for schools and local businesses. In a future service, farms could offer home delivery or collection at the farm.</p>
-      <div className="actions"><a className="button secondary" href="#/story/marketplace">Back to the marketplace story</a></div>
+      <div className="actions"><a className="button secondary" href="#/story/marketplace">Back to the marketplace story</a><a className="text-link" href="#/member/orders">Review demo orders →</a></div>
     </section>
   </main><PublicFooter /></>
 }

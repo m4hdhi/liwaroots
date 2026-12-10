@@ -43,3 +43,10 @@ The illustrated isometric map exposes individual plant IDs and updates the selec
 - Explore Farms links to a filtered catalogue. Date varieties, fruit trees, beehives, vegetable plots, herb gardens and planned plantings lead to project-specific farm passports. The grove map marks the member’s mapped projects.
 - Ready Family project harvests support personal use and community giving. Home delivery and farm collection are simulated. The farm or platform manages the proposed subsequent use of donated produce.
 - Separate visit, tasting and voting views cover family and educational activities, supervised demonstrations, and future crop and product votes. Settings controls the fictional greeting for the current session.
+
+## Member Portal v3 harvest flow
+
+- My Harvest displays separate batches for dates, honey, fruit, vegetables and herbs. Filter available, growing or allocated batches. Growing and harvesting weights are estimates.
+- Collect a ready batch once, with a family and community split and simulated delivery or farm collection where relevant. My Orders lists the harvest fulfilment history separately from marketplace orders.
+- The farmer can edit unallocated batches, add future batches to the same project and advance allocations from Allocated through Processing to Completed. My Impact counts personal receipt and simulated distribution only after completion.
+- The Member navigation links to the public marketplace. Legacy member marketplace hashes redirect there, with the shared cart and marketplace orders retained.

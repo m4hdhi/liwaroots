@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { Dialog, Select } from '../components/UI'
 import { Experiences } from '../components/Experiences'
+import { FarmHarvest } from '../components/FarmHarvest'
+import { canAllocate, weight } from '../data/harvest'
+import { projects } from '../data/projects'
 import { farms, plants, products, money } from '../data/demo'
 import type { Demo } from '../data/useDemo'
 import { PageHeading, Stats, Tile } from '../layouts/Portal'
@@ -26,33 +29,6 @@ function FarmUpdates({ demo, farm }: { demo: Demo; farm: string }) {
   </>
 }
 
-function FarmHarvest({ demo, farm }: { demo: Demo; farm: string }) {
-  const rows = plants.filter(plant => plant.farm === farm)
-  const [id, setId] = useState<string>()
-  const [weight, setWeight] = useState('')
-  const [status, setStatus] = useState('Growing')
-  return <><PageHeading title="Harvest management" description="Track simulated harvest weight, readiness and community allocation." />
-    <div className="card-grid">{rows.map(plant => {
-      const harvest = demo.harvests.find(item => item.plant === plant.id)
-      const allocation = demo.allocations[plant.id]
-      return <Tile title={plant.name} key={plant.id} icon={plant.icon} meta={plant.id}>
-        <p>{harvest ? `${harvest.status} · ${harvest.kilos} kg` : 'Growing · No weight recorded'}</p>
-        {allocation !== undefined && <p>{allocation}% allocated to community giving</p>}
-        <button className="button secondary small" onClick={() => { setId(plant.id); setWeight(String(harvest?.kilos ?? 0)); setStatus(harvest?.status ?? 'Growing') }}>Edit {plant.name} harvest</button>
-      </Tile>
-    })}</div>
-    {id && <Dialog title="Update simulated harvest" close={() => setId(undefined)}><form className="form-stack" onSubmit={event => {
-      event.preventDefault()
-      demo.setHarvests(previous => [...previous.filter(item => item.plant !== id), { plant: id, kilos: Number(weight), status }])
-      demo.setNotice('Demo harvest updated.'); setId(undefined)
-    }}>
-      <label className="field">Harvest weight (kg)<input type="number" min="0" max="500" step="0.1" required value={weight} onChange={event => setWeight(event.target.value)} /></label>
-      <Select label="Status" options={['Growing', 'Harvesting', 'Ready']} value={status} change={setStatus} />
-      <button className="button">Save demo harvest</button>
-    </form></Dialog>}
-  </>
-}
-
 export function Farmer({ page, demo }: { page: string; demo: Demo }) {
   const [farm, setFarm] = useState(farms[0])
   const farmPlants = plants.filter(plant => plant.farm === farm)
@@ -60,7 +36,7 @@ export function Farmer({ page, demo }: { page: string; demo: Demo }) {
     (item.planting?.farm === farm || item.plants.some(id => farmPlants.some(plant => plant.id === id))))
   const orders = demo.orders.filter(item => item.farm === farm)
   const revenue = orders.reduce((sum, order) => sum + order.total, 0)
-  const ready = demo.harvests.filter(item => item.status === 'Ready' && farmPlants.some(plant => plant.id === item.plant))
+  const ready = demo.harvests.filter(batch => canAllocate(batch) && projects.some(project => project.id === batch.projectId && project.farm === farm))
   let content
 
   switch (page) {
@@ -89,7 +65,7 @@ export function Farmer({ page, demo }: { page: string; demo: Demo }) {
     default:
       content = <><PageHeading title={farm} description="Review your crops, people and seasonal activity." />
         <div className="portal-banner"><p className="eyebrow">FARM OPERATIONS</p><h2>See what’s ready to share.</h2><p>Update harvest weights and review demo giving allocations.</p><a className="button light small" href="#/farmer/harvest">Manage harvest →</a></div>
-        <Stats values={[[farmPlants.length, 'Plants tracked'], [members.length, 'Demo plant memberships'], [`${ready.reduce((sum, item) => sum + item.kilos, 0)} kg`, 'Ready harvest']]} />
+        <Stats values={[[farmPlants.length, 'Plants tracked'], [members.length, 'Demo plant memberships'], [weight(ready.reduce((sum, batch) => sum + batch.grams, 0)), 'Ready harvest']]} />
         <div className="card-grid"><Tile title="Keep members in the loop" icon="leaf" detail="Share a growing note or a harvest update."><a className="text-link" href="#/farmer/updates">Open farm updates →</a></Tile><Tile title="Review marketplace orders" icon="basket" detail={`${orders.length} demo orders from the marketplace.`}><a className="text-link" href="#/farmer/orders">Open orders →</a></Tile></div></>
   }
 

@@ -61,3 +61,17 @@
 }
 .member-honey-photo { border-radius: 1rem; }
 .overview-projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+
+.member-portal .side-nav .public-market-link { font-size: .78rem; color: var(--sand); }
+.harvest-filters { margin-bottom: 1rem; }
+.harvest-card .harvest-weight { margin: .4rem 0 .1rem; font: 1.35rem var(--display); color: var(--oasis); }
+.harvest-weight span { font: .8rem system-ui, sans-serif; }
+.harvest-split-summary { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+.harvest-split-summary > div { border-radius: .65rem; padding: .75rem; background: var(--surface); border: 1px solid var(--line); }
+.harvest-split-summary span { display: block; font-size: .8rem; color: var(--muted); }
+.harvest-split-summary strong { font: 1.45rem var(--display); }
+.harvest-history { list-style: none; padding: 0; margin: .8rem 0; }
+.harvest-history-item { display: flex; flex-wrap: wrap; align-items: start; gap: .6rem 1.4rem; border-top: 1px solid var(--line); padding: .85rem 0; }
+.harvest-history-item > div { flex: 1 1 145px; min-width: 0; }
+.harvest-history-item p { color: var(--muted); font-size: .87rem; }
+.farm-harvest-batch { border-top: 1px solid var(--line); padding: .65rem 0; }

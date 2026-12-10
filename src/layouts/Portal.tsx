@@ -5,7 +5,7 @@ import type { Role } from '../data/demo'
 const memberGroups = [
   { title: 'My Oasis', links: [['overview', 'Overview', 'grid'], ['memberships', 'My Membership', 'palm'], ['projects', 'My Farm Projects', 'leaf']] },
   { title: 'My Harvest', links: [['harvest', 'My Harvest', 'basket'], ['impact', 'My Impact', 'heart']] },
-  { title: 'Explore', links: [['farms', 'Explore Farms', 'sun'], ['catalog', 'Project Catalog', 'leaf'], ['marketplace', 'Marketplace', 'basket']] },
+  { title: 'Explore', links: [['farms', 'Explore Farms', 'sun'], ['catalog', 'Project Catalog', 'leaf']] },
   { title: 'Community', links: [['experiences', 'Farm Visits', 'calendar'], ['events', 'Events and Tastings', 'sun'], ['club', 'Community Voting', 'group']] },
   { title: 'Account', links: [['orders', 'My Orders', 'basket'], ['settings', 'Settings', 'grid']] },
 ]
@@ -30,6 +30,7 @@ export function Portal({ role, page, notice, children }: { role: Role; page: str
         {role === 'member' ? memberGroups.map(group => <div className="side-group" key={group.title}>
           <p className="eyebrow">{group.title}</p>{group.links.map(navLink)}
         </div>) : <><p className="eyebrow">Farmer portal</p>{navigation.farmer.map(navLink)}</>}
+        {role === 'member' && <a className="public-market-link" href="#/marketplace">Public marketplace <Icon name="arrow" size={13} /></a>}
         <a className="switch-role" href="#/login">Switch demo role <Icon name="arrow" size={16} /></a>
       </nav>
     </aside>

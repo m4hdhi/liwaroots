@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { harvestForMember, harvestTotals, weight } from '../../data/harvest'
 import { experiences } from '../../data/demo'
 import { memberProjects, projectName } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
@@ -9,9 +10,7 @@ import { ProjectCard } from './Projects'
 
 export function Overview({ demo }: { demo: Demo }) {
   const owned = memberProjects(demo.memberships)
-  const projectIds = new Set(owned.map(item => item.project.id))
-  const ready = demo.harvests.filter(item => projectIds.has(item.plant) && item.status === 'Ready')
-  const donated = ready.reduce((sum, item) => sum + item.kilos * (demo.allocations[item.plant] ?? 0) / 100, 0)
+  const totals = harvestTotals(harvestForMember(demo.harvests, demo.memberships).map(({ batch }) => batch))
   const bookings = experiences.filter(item => demo.bookings[item.id])
   const updates = demo.updates.filter(item => owned.some(({ project }) => project.farm === item.farm))
   const active = demo.memberships.filter(item => !item.gift)
@@ -25,8 +24,8 @@ export function Overview({ demo }: { demo: Demo }) {
     </header>
     <div className="member-quick">
       <a href="#/member/memberships"><Icon name="palm" /><strong>{active.length} active</strong><span>{[...new Set(active.map(item => item.programme ?? 'Family'))].join(' & ')} Membership</span></a>
-      <a href="#/member/harvest"><Icon name="basket" /><strong>{ready.reduce((sum, item) => sum + item.kilos, 0)} kg</strong><span>Available harvest</span></a>
-      <a href="#/member/impact"><Icon name="heart" /><strong>{Number(donated.toFixed(2))} kg</strong><span>Allocated to giving</span></a>
+      <a href="#/member/harvest"><Icon name="basket" /><strong>{weight(totals.available)}</strong><span>Available harvest</span></a>
+      <a href="#/member/impact"><Icon name="heart" /><strong>{weight(totals.giving)}</strong><span>Allocated to giving</span></a>
       <a href="#/member/experiences"><Icon name="calendar" /><strong>{bookings.length}</strong><span>Upcoming bookings</span></a>
     </div>
     <section className="member-section">

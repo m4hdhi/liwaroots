@@ -17,6 +17,7 @@ function App() {
   const demo = useDemo()
   const { setNotice } = demo
   const [section, destination, id] = route.split('/')
+  const legacyMarketplace = destination === 'marketplace' && (section === 'member' || section === 'login')
   useEffect(() => {
     function changeRoute() {
       setRoute(currentRoute())
@@ -26,6 +27,10 @@ function App() {
     return () => window.removeEventListener('hashchange', changeRoute)
   }, [setNotice])
   useEffect(() => {
+    if (legacyMarketplace) {
+      window.location.replace('#/marketplace')
+      return
+    }
     const anchor = section === 'story' ? destination : section === 'explore' || section === 'about' ? section : undefined
     const target = anchor ? document.getElementById(anchor) : null
     if (target?.matches('.story > section')) {
@@ -39,15 +44,15 @@ function App() {
     const main = document.getElementById('main-content')
     main?.setAttribute('tabindex', '-1')
     main?.focus({ preventScroll: true })
-  }, [route, section, destination])
+  }, [route, section, destination, legacyMarketplace])
 
+  if (section === 'marketplace' || legacyMarketplace) return <PublicMarketplace demo={demo} />
   if (section === 'member' || section === 'farmer') {
     const page = navigation[section].some(([key]) => key === destination) ? destination : 'overview'
     return <Portal role={section} page={page} notice={demo.notice}>
       {section === 'member' ? <Member key={page} page={page} id={id} demo={demo} /> : <Farmer page={page} demo={demo} />}
     </Portal>
   }
-  if (section === 'marketplace') return <PublicMarketplace demo={demo} />
   if (section === 'login') return <Login destination={navigation.member.some(([key]) => key === destination) ? destination : undefined} />
   return <Landing />
 }

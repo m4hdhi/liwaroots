@@ -13,7 +13,6 @@ export type Membership = {
 }
 export type Order = { id: number; items: { name: string; quantity: number }[]; total: number; farm: string }
 export type FarmUpdate = { farm: string; title: string; message: string }
-export type Harvest = { plant: string; kilos: number; status: string }
 
 export const farms = ['Dune & Date Farm', 'Al Safa Growers', 'Sandstone Orchard']
 export const crops = ['Date palm', 'Pomegranate', 'Desert fig', 'Sidr', 'Citrus']
@@ -45,18 +44,13 @@ export const experiences = [
 export const initialMemberships: Membership[] = [
   { id: 1, name: 'Sunrise', plants: ['DD-017'], plan: 'Full plant', cycle: 'Annual', gift: false },
   { id: 2, name: 'Golden Hive', plants: ['AS-H01'], plan: 'Shared plant', cycle: 'Monthly', gift: false },
+  { id: 3, name: 'Oasis Garden', plants: ['AS-011', 'DD-V01', 'SO-G01'], plan: 'Multiple plants', cycle: 'Annual', gift: false,
+    projectNames: { 'AS-011': 'Ruby Orchard', 'DD-V01': 'Winter Tomatoes', 'SO-G01': 'Kitchen Garden' } },
 ]
 
 export const initialUpdates: FarmUpdate[] = [
   { farm: farms[0], title: 'Khalas harvest weighed', message: 'The first boxes are sorted. Members can now set their harvest allocation.' },
   { farm: farms[1], title: 'Winter planting beds prepared', message: 'The east orchard is ready for new seedlings ahead of the family planting morning.' },
-]
-
-export const initialHarvests: Harvest[] = [
-  { plant: 'DD-017', kilos: 12, status: 'Ready' },
-  { plant: 'DD-026', kilos: 9, status: 'Harvesting' },
-  { plant: 'AS-011', kilos: 6, status: 'Growing' },
-  { plant: 'AS-H01', kilos: 2, status: 'Ready' },
 ]
 
 export const initialOrders: Order[] = [

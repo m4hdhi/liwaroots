@@ -50,3 +50,7 @@ Liwa Roots connects communities with independent farms in Liwa Oasis. We will de
 The agricultural scope covers six date varieties (Khalas, Medjool, Barhi, Dabbas, Lulu and Khenaizi), orchard fruit, apiaries and honey, vegetable plots and greenhouses, herb gardens, seasonal crops and new plantings. The landing page adds a compact ecosystem introduction.
 
 Member routes are grouped by oasis, harvest, exploration, community and account. The project catalogue and Digital Farm Passport reuse the original plant IDs so existing routes, farmer crop updates and plant harvests remain connected. Additional project records use category-specific photos, care notes and production cycles.
+
+## Member Portal v3 harvest batches
+
+Store weight in integer grams and keep allocation, fulfilment and lifecycle on the same harvest batch. A ready batch can be allocated once. Each project can have multiple independent batches. The farmer marks simulated receipt and distribution by advancing the batch through processing to completion. The landing story and public marketplace routes remain compatible.

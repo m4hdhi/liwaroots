@@ -42,3 +42,10 @@ The team repository remains `origin` (`m4hdhi/liwaroots`). The private publicati
 - Separated Family project participation from Education excursions. Added project filters and passports, map highlights for mapped projects, simulated fulfilment, illustrated visits, event bookings, crop and product voting, and fictional account settings.
 - TypeScript, production build and Chromium validation passed. Checks covered all Member navigation routes, catalogue filters, family and education flows, mobile layout down to 320 px, public guest checkout and cross-role farm updates.
 - Member Portal v2 is prepared for publication to `preview/main`. Farm, harvest, booking and membership data are fictional and stored in memory.
+
+## Member Portal v3
+
+- Added the photo-led harvest catalogue, batch filters, exact family and community splits, fulfilment choices, order history and donation status.
+- Added the shared batch lifecycle and farmer controls for creating, editing and processing batches. Completion counts toward simulated family receipt and distribution. Earlier stages count only toward allocation.
+- Routed member marketplace bookmarks to the public marketplace while preserving the cart and orders. The approved landing page was preserved.
+- TypeScript, production build and Chromium checks passed, including 0%, 50% and 100% giving, growing restrictions, duplicate prevention, future batches, processing and completed impact totals, public checkout and 320 px layout.

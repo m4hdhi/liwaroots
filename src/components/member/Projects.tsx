@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { canAllocate, weight } from '../../data/harvest'
 import { farms } from '../../data/demo'
 import { categories, memberProjects, participationFor, projectName, projects, type Project } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
@@ -94,7 +95,9 @@ export function FarmPassport({ demo, id }: { demo: Demo; id: string }) {
   const owned = memberProjects(demo.memberships).find(item => item.project.id === id)
   const project = owned?.project ?? projects.find(item => item.id === id)
   if (!project) return <><PageHeading title="Farm passport unavailable" description="This project is unavailable in the current demo session." /><a className="button" href="#/member/catalog">Open project catalog</a></>
-  const harvest = demo.harvests.find(item => item.plant === id)
+  const batches = demo.harvests.filter(batch => batch.projectId === id)
+  const ready = batches.filter(canAllocate)
+  const latest = batches.at(-1)
   const updates = demo.updates.filter(item => item.farm === project.farm)
   return <><PageHeading title={projectName(project, owned?.membership)} description={`Digital Farm Passport · ${id}`} />
     <article className="member-passport">
@@ -104,12 +107,12 @@ export function FarmPassport({ demo, id }: { demo: Demo; id: string }) {
         <p>{project.description}</p>
         <dl className="story-facts">
           <div><dt>Farm and location</dt><dd>{project.farm} · {project.location}, Liwa Oasis</dd></div>
-          <div><dt>Current status</dt><dd>{harvest?.status ?? project.status}</dd></div>
+          <div><dt>Current status</dt><dd>{latest?.status ?? project.status}</dd></div>
           <div><dt>Seasonal production cycle</dt><dd>{project.season}</dd></div>
           <div><dt>Expected harvest</dt><dd>{project.expected}</dd></div>
-          {harvest?.status === 'Ready' && <div><dt>Available harvest</dt><dd>{harvest.kilos} kg in this demo</dd></div>}
+          {ready.length > 0 && <div><dt>Available harvest</dt><dd>{weight(ready.reduce((sum, batch) => sum + batch.grams, 0))} in this demo</dd></div>}
         </dl>
-        {owned && harvest?.status === 'Ready' && <a className="button small" href={`#/member/harvest/${id}`}>Go to my harvest</a>}
+        {owned && batches.length > 0 && <a className="button small" href={`#/member/harvest/${ready[0]?.id ?? latest?.id}`}>Go to my harvest</a>}
       </div>
     </article>
     <div className="member-columns member-section">

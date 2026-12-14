@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'icymust/tatweer-track2' && github.ref == 'refs/heads/main'
+    if: github.repository == 'm4hdhi/liwaroots' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -36,7 +36,7 @@ jobs:
           path: dist
 
   deploy:
-    if: github.repository == 'icymust/tatweer-track2' && github.ref == 'refs/heads/main'
+    if: github.repository == 'm4hdhi/liwaroots' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -44,9 +44,9 @@ export function FarmOrders({ demo, farm }: { demo: Demo; farm: string }) {
     {!orders.length && <p className="tile">No marketplace orders for this farm yet.</p>}
     <div className="card-grid">{orders.map(order => {
       const status = order.status ?? 'Pending'
-      return <Tile key={order.id} title={order.items.map(item => item.name).join(', ')} meta={`Order ${order.id} · ${status}`} icon="basket">
+      return <Tile key={order.id} title={order.items.map(item => item.name).join(', ')} meta={`Order ${order.id} · ${status}${order.fulfilment ? ` · ${order.fulfilment}` : ''}`} icon="basket">
         {order.items.map(item => <p key={item.name}>{item.quantity} × {item.name}</p>)}<strong>{money(order.total)}</strong>
-        {order.customer && <p className="hint">Customer · {order.customer}</p>}
+        {order.customer && <p className="hint">Customer · <span dir="auto">{order.customer}</span>{order.contact && <> · <span dir="auto">{order.contact}</span></>}</p>}
         {status !== 'Completed' && <div className="actions"><button className="button small" onClick={() => advance(order.id, status)}>
           {status === 'Pending' ? 'Process order' : 'Complete order'}</button></div>}
       </Tile>

@@ -30,7 +30,7 @@ function FarmUpdates({ demo, farm }: { demo: Demo; farm: string }) {
   return <><div className="farmer-section-heading"><h2>Care updates</h2>
       <button className="button secondary small" onClick={() => setOpen(true)}>Write update</button></div>
     {updates.length ? <ul className="farmer-list">{updates.map((item, index) => <li key={item.id ?? index}>
-      <div><strong>{item.title}</strong><p>{item.message}</p></div>
+      <div><strong dir="auto">{item.title}</strong><p dir="auto">{item.message}</p></div>
     </li>)}</ul> : <p>No care updates for this farm yet.</p>}
     {open && <Dialog title="Write a farm update" close={() => setOpen(false)}><form className="form-stack" onSubmit={async event => {
       event.preventDefault()

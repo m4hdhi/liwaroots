@@ -134,6 +134,17 @@ describe('marketplace, bookings and memberships', () => {
     expect((await call('POST', '/api/public/orders', { body: { items: [{ listingId: 'dates', quantity: 1 }], name: 'Aisha', contact: '+971500000000' } })).status).toBe(201)
   })
 
+  it('records collection or delivery and shows the farm who to contact', async () => {
+    const { member, farmer, workspace } = await sandbox()
+    const placed = await call('POST', '/api/orders', { token: member, body: { items: [{ listingId: 'dates', quantity: 1 }], fulfilment: 'Home delivery' } })
+    expect(placed.json.state.orders.find((order: Json) => order.id === placed.json.orderIds[0])).toMatchObject({ fulfilment: 'Home delivery' })
+    expect((await call('POST', '/api/orders', { token: member, body: { items: [{ listingId: 'dates', quantity: 1 }], fulfilment: 'Drone drop' } })).status).toBe(400)
+    const guest = await call('POST', '/api/public/orders', { body: { workspace, items: [{ listingId: 'dates', quantity: 1 }], name: 'Aisha', contact: '+971500000000' } })
+    const { json } = await call('GET', '/api/state', { token: farmer })
+    expect(json.state.orders.find((order: Json) => order.id === guest.json.orderIds[0]))
+      .toMatchObject({ fulfilment: 'Farm collection', customer: 'Aisha', contact: '+971500000000' })
+  })
+
   it('enforces visit capacity and farmer confirmation', async () => {
     const { member, farmer } = await sandbox()
     expect((await call('PUT', '/api/bookings/grove', { token: member, body: { seats: 5 } })).status).toBe(400)

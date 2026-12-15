@@ -1,13 +1,17 @@
+import { useState } from 'react'
 import { AccountPanel } from '../components/Account'
 import { Brand, Icon } from '../components/UI'
 import { Marketplace } from '../components/Marketplace'
+import type { OrderFulfilment } from '../data/demo'
 import type { Demo } from '../data/useDemo'
 
-export function Header({ showDemoLink = true }: { showDemoLink?: boolean }) {
+/** Public header. With a portal link (someone is signed in) it offers the way back instead of "Open demo". */
+export function Header({ showDemoLink = true, portal }: { showDemoLink?: boolean; portal?: string }) {
   return <header className="public-header"><div className="public-nav">
     <Brand />
     <nav aria-label="Main navigation"><a href="#/explore">Explore</a><a href="#/about">Our mission</a><a href="#/marketplace">Marketplace</a></nav>
-    {showDemoLink && <a className="button small" href="#/login">Open demo <Icon name="arrow" size={16} /></a>}
+    {portal ? <a className="button small" href={portal}>Back to my portal <Icon name="arrow" size={16} /></a>
+      : showDemoLink && <a className="button small" href="#/login">Open demo <Icon name="arrow" size={16} /></a>}
   </div></header>
 }
 
@@ -19,12 +23,20 @@ export function Login({ demo, destination }: { demo: Demo; destination?: string 
 }
 
 export function PublicMarketplace({ demo }: { demo: Demo }) {
-  return <><Header /><main id="main-content" className="wrap section public-market">
-    <Marketplace demo={demo} onOrder={() => demo.setNotice('Order sent to the farm. You pay at collection or delivery; no online payment was taken.')}
+  const role = demo.session?.user.role
+  const [placed, setPlaced] = useState<{ orderIds: number[]; fulfilment: OrderFulfilment }>()
+  const orderNumbers = placed?.orderIds.map(id => `#${id}`).join(', ')
+  return <><Header portal={role ? `#/${role}` : undefined} /><main id="main-content" className="wrap section public-market">
+    <Marketplace demo={demo} onOrder={(orderIds, fulfilment) => { demo.setNotice(''); setPlaced({ orderIds, fulfilment }) }}
       heading={cart => <>
         <p className="eyebrow accent">{demo.session?.workspace.kind === 'demo' ? 'DEMO SANDBOX CATALOGUE' : 'LIWA FARM CATALOGUE'}</p>
         <div className="market-heading"><h1>Public marketplace</h1>{cart}</div>
         <p>Order directly from independent Liwa farms. No membership or login required. Farms marked as illustrative in this pilot are fictional.</p>
+        {placed && <p className="notice" role="status">
+          {placed.orderIds.length === 1 ? 'Order' : 'Orders'} {orderNumbers} sent to the farm for {placed.fulfilment === 'Home delivery' ? 'home delivery' : 'collection at the farm'}.
+          {' '}Keep the number for any questions. You pay at {placed.fulfilment === 'Home delivery' ? 'delivery' : 'collection'}; no online payment was taken.
+          {role === 'member' && <> <a className="text-link" href="#/member/orders">See my orders →</a></>}
+        </p>}
         {demo.notice && <p className="notice" role="status">{demo.notice}</p>}
       </>} />
     <section className="market-details">

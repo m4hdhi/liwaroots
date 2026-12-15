@@ -36,7 +36,7 @@ export function Overview({ demo }: { demo: Demo }) {
     </section>
     <div className="member-columns member-section">
       <section><h2>Recent farm updates</h2><ul className="member-timeline">{updates.slice(0, 3).map((item, index) =>
-        <li key={index}><p className="eyebrow accent">{item.farm}</p><b>{item.title}</b><p>{item.message}</p></li>)}</ul></section>
+        <li key={index}><p className="eyebrow accent">{item.farm}</p><b dir="auto">{item.title}</b><p dir="auto">{item.message}</p></li>)}</ul></section>
       <section className="member-agenda">
         <h2>Upcoming visits</h2>
         {bookings.length ? <ul className="member-timeline">{bookings.map(item => <li key={item.id}><b>{item.name}</b><p>{item.date} · {demo.bookings[item.id]} guests · {demo.visitStatuses[item.id] ?? 'Requested'}</p></li>)}</ul> : <p>No bookings yet. Guided visits can be reserved in advance.</p>}

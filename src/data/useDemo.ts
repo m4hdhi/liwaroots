@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError, api, loadSession, saveSession, subscribe, swapRole, type Role, type Session, type Snapshot } from '../api/client'
-import type { Product } from './demo'
+import type { OrderFulfilment, Product } from './demo'
 import type { Fulfilment } from './harvest'
 import { memberProjects, type Project } from './projects'
 
@@ -152,18 +152,29 @@ export function useDemo() {
       run(() => id ? api.editListing(id, input) : api.createListing(input), 'Marketplace listing saved.'),
     advanceOrder: (id: number, from: 'Pending' | 'Processing') => run(() => api.advanceOrder(id, from), from === 'Pending' ? 'Order in progress.' : 'Order completed.'),
     advanceVisit: (id: string, from: 'Requested' | 'Confirmed') => run(() => api.advanceVisit(id, from), from === 'Requested' ? 'Booking confirmed.' : 'Visit completed.'),
-    /** Checks out the cart: as the signed-in member, or as a guest of the current or live workspace. */
-    checkout: async (guest: { name?: string; contact?: string }) => {
+    /**
+     * Checks out the cart: as the signed-in member, or as a guest of the current or live workspace.
+     * Resolves to the new order numbers (one per farm), or undefined when the order failed.
+     */
+    checkout: async (guest: { name?: string; contact?: string }, fulfilment: OrderFulfilment): Promise<number[] | undefined> => {
       const listed = new Set((snapshot ? data.listings : publicListings).map(item => item.id))
       const items = Object.entries(cart).filter(([id, quantity]) => quantity > 0 && listed.has(id)).map(([listingId, quantity]) => ({ listingId, quantity }))
-      if (session?.user.role === 'member') return run(() => api.order(items))
+      if (session?.user.role === 'member') {
+        let orderIds: number[] = []
+        const ok = await run(async () => {
+          const result = await api.order(items, fulfilment)
+          orderIds = result.orderIds
+          return result
+        })
+        return ok ? orderIds : undefined
+      }
       try {
-        await api.guestOrder({ workspace: session?.workspace.id ?? 'live', items, ...guest })
+        const { orderIds } = await api.guestOrder({ workspace: session?.workspace.id ?? 'live', items, fulfilment, ...guest })
         if (token) void refresh()
-        return true
+        return orderIds
       } catch (failure) {
         setNotice(messageOf(failure))
-        return false
+        return undefined
       }
     },
   }

@@ -1,5 +1,6 @@
 import type { DB } from './db.js'
 import { badRequest, conflict } from './errors.js'
+import type { Fulfilment } from './rules.js'
 
 export type OrderLine = { listingId: string; quantity: number }
 
@@ -7,7 +8,8 @@ export type OrderLine = { listingId: string; quantity: number }
  * Creates one order per farm from a cart. Prices come from the current listings, never from the
  * client, and the whole checkout fails if any listing is missing or unavailable.
  */
-export function placeOrders(db: DB, workspace: string, lines: OrderLine[], buyer: { userId: number | null; guestName?: string; guestContact?: string }) {
+export function placeOrders(db: DB, workspace: string, lines: OrderLine[], buyer: { userId: number | null; guestName?: string; guestContact?: string },
+  fulfilment: Fulfilment = 'Farm collection') {
   const merged = new Map<string, number>()
   for (const line of lines) merged.set(line.listingId, (merged.get(line.listingId) ?? 0) + line.quantity)
   if (!merged.size) throw badRequest('Your cart is empty.', 'empty_cart')
@@ -24,8 +26,8 @@ export function placeOrders(db: DB, workspace: string, lines: OrderLine[], buyer
     const ids: number[] = []
     for (const [farmId, items] of byFarm) {
       const total = items.reduce((sum, item) => sum + item.price_fils * item.quantity, 0)
-      const id = Number(db.prepare('INSERT INTO orders (workspace_id, farm_id, user_id, guest_name, guest_contact, total_fils) VALUES (?, ?, ?, ?, ?, ?)')
-        .run(workspace, farmId, buyer.userId, buyer.guestName ?? null, buyer.guestContact ?? null, total).lastInsertRowid)
+      const id = Number(db.prepare('INSERT INTO orders (workspace_id, farm_id, user_id, guest_name, guest_contact, total_fils, fulfilment) VALUES (?, ?, ?, ?, ?, ?, ?)')
+        .run(workspace, farmId, buyer.userId, buyer.guestName ?? null, buyer.guestContact ?? null, total, fulfilment).lastInsertRowid)
       for (const item of items) db.prepare('INSERT INTO order_items (order_id, listing_id, name, quantity, unit_fils) VALUES (?, ?, ?, ?, ?)')
         .run(id, item.id, item.name, item.quantity, item.price_fils)
       ids.push(id)

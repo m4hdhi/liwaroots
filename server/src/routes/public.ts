@@ -4,6 +4,7 @@ import { optionalUser, userForToken } from '../auth.js'
 import { badRequest, body, notFound, unauthorized } from '../errors.js'
 import { record } from '../events.js'
 import { placeOrders } from '../orders.js'
+import { fulfilments } from '../rules.js'
 import { farms, listingsFor } from '../state.js'
 import type { App, Deps } from '../deps.js'
 
@@ -36,6 +37,7 @@ export function publicRoutes(app: App, deps: Deps) {
       items: z.array(z.object({ listingId: z.string().max(60), quantity: z.number().int().min(1).max(50) })).min(1).max(30),
       name: z.string().trim().max(60).optional(),
       contact: z.string().trim().max(120).optional(),
+      fulfilment: z.enum(fulfilments).default('Farm collection'),
     }))
     const user = optionalUser(c, db)
     const workspace = user ? { id: user.workspace_id, kind: user.workspace_kind } : workspaceFor(input.workspace)
@@ -45,7 +47,7 @@ export function publicRoutes(app: App, deps: Deps) {
     }
     const ids = placeOrders(db, workspace.id, input.items, asMember
       ? { userId: user!.id }
-      : { userId: null, guestName: input.name || 'Guest', guestContact: input.contact })
+      : { userId: null, guestName: input.name || 'Guest', guestContact: input.contact }, input.fulfilment)
     record(db, events, workspace.id, 'order.placed', user?.id ?? null, { orders: ids.length, guest: !asMember })
     return c.json({ orderIds: ids, workspace }, 201)
   })

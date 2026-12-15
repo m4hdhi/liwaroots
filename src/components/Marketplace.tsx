@@ -1,17 +1,19 @@
 import { useState, type ReactNode } from 'react'
-import { money } from '../data/demo'
+import { money, type OrderFulfilment } from '../data/demo'
+import { fulfilments } from '../data/harvest'
 import type { Demo } from '../data/useDemo'
 import { ProductCatalog } from './ProductCatalog'
-import { Dialog } from './UI'
+import { Dialog, Select } from './UI'
 
 export function Marketplace({ demo, heading, onOrder }: {
   demo: Demo
   heading: (cart: ReactNode) => ReactNode
-  onOrder: () => void
+  onOrder: (orderIds: number[], fulfilment: OrderFulfilment) => void
 }) {
   const [showCart, setShowCart] = useState(false)
   const [placing, setPlacing] = useState(false)
   const [guest, setGuest] = useState({ name: '', contact: '' })
+  const [fulfilment, setFulfilment] = useState<OrderFulfilment>('Farm collection')
   const asMember = demo.session?.user.role === 'member'
   const needsContact = !asMember && demo.session?.workspace.kind !== 'demo'
   const items = demo.listings.filter(item => demo.cart[item.id] > 0)
@@ -28,6 +30,8 @@ export function Marketplace({ demo, heading, onOrder }: {
       {items.length === 0 && <p>Your cart is empty.</p>}
       <ul className="cart-list">{items.map(item => <li key={item.id}><span>{item.name} × {demo.cart[item.id]}{item.available === false ? ' · Unavailable' : ''}</span><div className="actions"><button className="icon-button" aria-label={`Remove one ${item.name}`} onClick={() => changeQuantity(item.id, -1)}>−</button><button className="icon-button" disabled={item.available === false} aria-label={`Add one ${item.name}`} onClick={() => changeQuantity(item.id, 1)}>+</button></div></li>)}</ul>
       <p><strong>Total {money(total)}</strong></p>
+      {items.length > 0 && <Select label="Collection or delivery" value={fulfilment} options={fulfilments} change={value => setFulfilment(value as OrderFulfilment)} />}
+      {items.length > 0 && asMember && <p className="hint">Ordering as {demo.session?.user.name}. The farm sees your name and the order appears in My orders.</p>}
       {items.length > 0 && !asMember && <div className="form-stack">
         <label className="field">Your name{needsContact ? '' : ' (optional)'}<input value={guest.name} maxLength={60} required={needsContact} autoComplete="name"
           onChange={event => setGuest({ ...guest, name: event.target.value })} /></label>
@@ -38,12 +42,12 @@ export function Marketplace({ demo, heading, onOrder }: {
       <button className="button" disabled={!items.length || unavailable || placing || (needsContact && (!guest.name.trim() || guest.contact.trim().length < 5))} onClick={async () => {
         if (unavailable || !items.length) return
         setPlacing(true)
-        const ok = await demo.act.checkout({ name: guest.name.trim() || undefined, contact: guest.contact.trim() || undefined })
+        const orderIds = await demo.act.checkout({ name: guest.name.trim() || undefined, contact: guest.contact.trim() || undefined }, fulfilment)
         setPlacing(false)
-        if (!ok) return
+        if (!orderIds) return
         demo.setCart({})
         setShowCart(false)
-        onOrder()
+        onOrder(orderIds, fulfilment)
       }}>{placing ? 'Placing order…' : 'Place order'}</button>
     </Dialog>}
   </>

@@ -121,7 +121,7 @@ export function FarmPassport({ demo, id }: { demo: Demo; id: string }) {
     <div className="member-columns member-section">
       <section><h2>{project.careLabel}</h2><ol className="member-timeline">{project.care.map(care => <li key={care.note}><b>{care.date}</b><p>{care.note}</p></li>)}</ol></section>
       <section><h2>Latest farm updates</h2>
-        {updates.length ? <ul className="member-timeline">{updates.map((item, index) => <li key={index}><b>{item.title}</b><p>{item.message}</p></li>)}</ul> :
+        {updates.length ? <ul className="member-timeline">{updates.map((item, index) => <li key={index}><b dir="auto">{item.title}</b><p dir="auto">{item.message}</p></li>)}</ul> :
           <p>{project.farm} has no new demo updates. The project’s latest care notes are shown here.</p>}
       </section>
     </div>

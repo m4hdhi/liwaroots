@@ -12,6 +12,7 @@ export function FarmOverview({ demo, farm }: { demo: Demo; farm: string }) {
   const pending = data.pending.filter(batch => batch.allocation.familyGrams > 0).length
   const donations = data.donations.filter(item => item.donation.status !== 'Completed').length
   const visits = data.upcoming.filter(visit => (demo.visitStatuses[visit.id] ?? 'Requested') === 'Requested').length
+  const orders = data.orders.filter(order => (order.status ?? 'Pending') === 'Pending').length
   return <>
     <header className="farmer-intro">
       <div><p className="eyebrow accent">FARM OVERVIEW · LIWA OASIS</p><h1>{farm}</h1>
@@ -24,11 +25,12 @@ export function FarmOverview({ demo, farm }: { demo: Demo; farm: string }) {
       [data.available, 'Available harvest'], [weight(data.donationGrams('Allocated') + data.donationGrams('Processing')), 'Donated produce to distribute']]} />
     <section className="farmer-attention">
       <h2>Needs attention</h2>
-      {pending + donations + visits ? <ul className="farmer-list">
+      {pending + donations + visits + orders ? <ul className="farmer-list">
+        {orders > 0 && <li><a href="#/farmer/orders">{orders} marketplace {orders === 1 ? 'order' : 'orders'} to process <Icon name="arrow" size={17} /></a></li>}
         {pending > 0 && <li><a href="#/farmer/harvest">{pending} family fulfilment {pending === 1 ? 'request' : 'requests'} <Icon name="arrow" size={17} /></a></li>}
         {donations > 0 && <li><a href="#/farmer/harvest/giving">{donations} donation {donations === 1 ? 'batch' : 'batches'} to coordinate <Icon name="arrow" size={17} /></a></li>}
         {visits > 0 && <li><a href="#/farmer/experiences">{visits} visit {visits === 1 ? 'request' : 'requests'} to confirm <Icon name="arrow" size={17} /></a></li>}
-      </ul> : <p>Member harvest allocations and visit requests will appear here.</p>}
+      </ul> : <p>Marketplace orders, member harvest allocations and visit requests will appear here.</p>}
     </section>
   </>
 }

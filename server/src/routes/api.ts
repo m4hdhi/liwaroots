@@ -135,8 +135,11 @@ export function apiRoutes(app: App, deps: Deps) {
 
   app.post('/api/orders', async c => {
     const user = requireUser(c, db, 'member')
-    const input = await body(c, z.object({ items: z.array(z.object({ listingId: z.string().max(60), quantity: z.number().int().min(1).max(50) })).min(1).max(30) }))
-    const ids = placeOrders(db, user.workspace_id, input.items, { userId: user.id })
+    const input = await body(c, z.object({
+      items: z.array(z.object({ listingId: z.string().max(60), quantity: z.number().int().min(1).max(50) })).min(1).max(30),
+      fulfilment: z.enum(fulfilments).default('Farm collection'),
+    }))
+    const ids = placeOrders(db, user.workspace_id, input.items, { userId: user.id }, input.fulfilment)
     touch(user, 'order.placed', { orders: ids.length })
     return c.json({ ...respond(user), orderIds: ids }, 201)
   })

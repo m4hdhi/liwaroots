@@ -15,6 +15,7 @@ const memberGroups = [
 const farmerLinks = [
   ['overview', 'Overview', 'grid'], ['farm', 'My Farm', 'building'], ['members', 'Members', 'group'],
   ['harvest', 'Harvest & Giving', 'basket'], ['experiences', 'Farm Visits', 'calendar'],
+  ['products', 'Products', 'fruit'], ['orders', 'Orders', 'receipt'],
 ]
 
 export const navigation = {

@@ -14,6 +14,7 @@ export function Orders({ demo, farm }: { demo: Demo; farm?: string }) {
   return <><PageHeading title={farm ? 'Orders' : 'My orders'} description={farm ? `Marketplace orders for ${farm}.` : 'Review your marketplace orders and track harvest fulfilment. Payment is arranged with the farm at collection or delivery.'} />
     <div className="card-grid">{orders.map(order => <Tile key={order.id} title={order.farm} meta={`Order ${order.id} · ${order.status ?? 'Pending'}${order.fulfilment ? ` · ${order.fulfilment}` : ''}`} icon="basket">
       {order.items.map(item => <p key={item.name}>{item.quantity} × {item.name}</p>)}<strong>{money(order.total)}</strong>
+      {order.address && <p className="hint">Deliver to · <bdi>{order.address}</bdi></p>}
     </Tile>)}</div>{!orders.length && <p className="tile">No marketplace orders yet. <a className="text-link" href="#/marketplace">Browse the marketplace →</a></p>}
     {!farm && <HarvestHistory demo={demo} />}
   </>

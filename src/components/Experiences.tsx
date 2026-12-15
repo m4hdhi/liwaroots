@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Role } from '../data/demo'
+import { guestCount, type Role } from '../data/demo'
 import type { Demo } from '../data/useDemo'
 import { PageHeading, Tile } from '../layouts/Portal'
 import { Dialog, Select } from './UI'
@@ -27,7 +27,7 @@ export function FarmerVisits({ demo, farm }: { demo: Demo; farm: string }) {
       <ul className="farmer-list">{upcoming.map(item => {
         const status = demo.visitStatuses[item.id] ?? 'Requested'
         return <li key={item.id}><div><p className="eyebrow accent">{item.date}</p><strong>{item.name}</strong>
-          <p>{demo.bookings[item.id]} guests · {status}</p></div>
+          <p>{guestCount(demo.bookings[item.id])} · {status}</p></div>
           <button className="button small" onClick={() => void demo.act.advanceVisit(item.id, status === 'Requested' ? 'Requested' : 'Confirmed')}>
             {status === 'Requested' ? 'Confirm booking' : 'Complete visit'}</button>
         </li>
@@ -35,7 +35,7 @@ export function FarmerVisits({ demo, farm }: { demo: Demo; farm: string }) {
     </section>
     {calendar.length > 0 && <section className="member-section"><h2>Farm calendar</h2>
       <ul className="farmer-list">{calendar.map(item => <li key={item.id}><div><strong>{item.name}</strong>
-        <p>{item.date} · {item.detail}</p>{demo.visitStatuses[item.id] === 'Completed' && <p>Completed demo visit · {demo.bookings[item.id]} guests</p>}</div></li>)}</ul>
+        <p>{item.date} · {item.detail}</p>{demo.visitStatuses[item.id] === 'Completed' && <p>Completed demo visit · {guestCount(demo.bookings[item.id])}</p>}</div></li>)}</ul>
     </section>}
   </>
 }
@@ -66,12 +66,12 @@ export function Experiences({ role, demo, view, farm }: { role: Role; demo: Demo
       <div className="project-card-copy"><p className="eyebrow accent">{item.date}</p><h2>{item.name}</h2>
         <p>{item.farm} · {item.detail}</p>
         <p className="hint">{item.capacity - item.booked} of {item.capacity} places available</p>
-        {demo.bookings[item.id] > 0 && <p>Your booking · {demo.bookings[item.id]} {demo.bookings[item.id] === 1 ? 'guest' : 'guests'} · {demo.visitStatuses[item.id] ?? 'Requested'}</p>}
+        {demo.bookings[item.id] > 0 && <p>Your booking · {guestCount(demo.bookings[item.id])} · {demo.visitStatuses[item.id] ?? 'Requested'}</p>}
         {demo.visitStatuses[item.id] !== 'Completed' && (demo.bookings[item.id] > 0 || item.booked < item.capacity) &&
           <button className="button small secondary" onClick={() => book(item)}>{demo.bookings[item.id] ? 'Manage booking' : 'Book a visit'}</button>}
       </div>
     </article>)}</div> : <div className="card-grid">{entries.map(item => <Tile key={item.id} title={item.name} meta={`${item.date} · ${item.farm}`} detail={item.detail} icon="calendar">
-      <p>{demo.bookings[item.id] || 0} booked guests · {item.capacity} places</p>
+      <p>{guestCount(demo.bookings[item.id] || 0)} booked · {item.capacity} places</p>
       {demo.bookings[item.id] > 0 && (() => {
         const status = demo.visitStatuses[item.id] ?? 'Requested'
         return <><p>Booking · {status}</p>{status !== 'Completed' && <button className="button small" onClick={() =>

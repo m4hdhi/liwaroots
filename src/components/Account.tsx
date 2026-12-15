@@ -86,8 +86,9 @@ function Waiting({ title, children }: { title: string; children?: ReactNode }) {
  * sandbox so the one-click demo links keep working; a demo session switches role in place.
  */
 export function RoleGate({ demo, role, children }: { demo: Demo; role: Role; children: ReactNode }) {
-  const started = useRef(false)
   const { session, status } = demo
+  // Only someone who arrives without a session gets a demo. Signing out here must not start a new one.
+  const started = useRef(Boolean(session))
   useEffect(() => {
     if (session && session.user.role !== role && session.counterpart?.role === role) demo.switchRole()
     if (!session && status !== 'expired' && status !== 'error' && !started.current) {
@@ -106,7 +107,7 @@ export function RoleGate({ demo, role, children }: { demo: Demo; role: Role; chi
   </Waiting>
   if (session && session.user.role !== role && session.counterpart?.role !== role) return <Waiting title={`This page is for ${role}s`}>
     <p>You are signed in as a {session.user.role}. Sign in with a {role} account to continue.</p>
-    <div className="actions"><a className="button" href={`#/${session.user.role}`}>Go to my portal</a><button className="button secondary" onClick={() => void demo.signOut()}>Sign out</button></div>
+    <div className="actions"><a className="button" href={`#/${session.user.role}`}>Go to my portal</a><button className="button secondary" onClick={() => { void demo.signOut().then(() => { window.location.hash = '#/login' }) }}>Sign out</button></div>
   </Waiting>
   if (status === 'error') return <Waiting title="We could not load your farm data">
     <p>{demo.error}</p><button className="button" onClick={() => void demo.refresh()}>Try again</button>

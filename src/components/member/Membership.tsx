@@ -74,13 +74,13 @@ export function JoinProject({ demo, close, startPlan = 'Full plant', projectId, 
           change={value => setIds(choices.filter(project => project.name === value).map(project => project.id))} />}
       </>}
       {!education && multiple && selected.map(project => <label className="field" key={project.id}>Personal name for {project.name}
-        <input value={projectNames[project.id] ?? ''} maxLength={45} onChange={event => {
+        <input value={projectNames[project.id] ?? ''} maxLength={45} dir="auto" onChange={event => {
           const value = event.target.value
           setProjectNames(previous => ({ ...previous, [project.id]: value }))
         }} />
       </label>)}
       <label className="field">{education ? 'Group name' : 'Custom project or group name'}
-        <input value={name} maxLength={45} onChange={event => setName(event.target.value)} placeholder="Optional" />
+        <input value={name} maxLength={45} dir="auto" onChange={event => setName(event.target.value)} placeholder="Optional" />
       </label>
       {!education && <label className="check"><input type="checkbox" checked={gift} onChange={event => setGift(event.target.checked)} /> Make this a gift membership</label>}
       <button className="button" disabled={saving || (!education && !planting && selected.length < (multiple ? 2 : 1))}>Create membership</button>

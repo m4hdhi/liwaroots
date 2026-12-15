@@ -12,15 +12,19 @@ export function Marketplace({ demo, heading, onOrder }: {
 }) {
   const [showCart, setShowCart] = useState(false)
   const [placing, setPlacing] = useState(false)
-  const [guest, setGuest] = useState({ name: '', contact: '' })
+  const [failed, setFailed] = useState(false)
+  const [buyer, setBuyer] = useState({ name: '', contact: '', address: '' })
   const [fulfilment, setFulfilment] = useState<OrderFulfilment>('Farm collection')
   const asMember = demo.session?.user.role === 'member'
-  const needsContact = !asMember && demo.session?.workspace.kind !== 'demo'
+  const inDemo = demo.session?.workspace.kind === 'demo'
+  const delivery = fulfilment === 'Home delivery'
+  const needsName = !asMember && !inDemo
+  const needsContact = delivery || needsName
   const items = demo.listings.filter(item => demo.cart[item.id] > 0)
   const changeQuantity = (id: string, by: number) => demo.setCart(previous => ({ ...previous, [id]: Math.max(0, (previous[id] || 0) + by) }))
   const unavailable = items.some(item => item.available === false)
   const total = items.reduce((sum, item) => sum + item.price * demo.cart[item.id], 0)
-  const cart = <button className="button" onClick={() => setShowCart(true)}>Cart ({items.reduce((sum, item) => sum + demo.cart[item.id], 0)})</button>
+  const cart = <button className="button" onClick={() => { setFailed(false); setShowCart(true) }}>Cart ({items.reduce((sum, item) => sum + demo.cart[item.id], 0)})</button>
   return <>{heading(cart)}
     <ProductCatalog products={demo.listings} action={item => <button className="button small secondary" onClick={() => {
       changeQuantity(item.id, 1)
@@ -30,25 +34,34 @@ export function Marketplace({ demo, heading, onOrder }: {
       {items.length === 0 && <p>Your cart is empty.</p>}
       <ul className="cart-list">{items.map(item => <li key={item.id}><span>{item.name} × {demo.cart[item.id]}{item.available === false ? ' · Unavailable' : ''}</span><div className="actions"><button className="icon-button" aria-label={`Remove one ${item.name}`} onClick={() => changeQuantity(item.id, -1)}>−</button><button className="icon-button" disabled={item.available === false} aria-label={`Add one ${item.name}`} onClick={() => changeQuantity(item.id, 1)}>+</button></div></li>)}</ul>
       <p><strong>Total {money(total)}</strong></p>
-      {items.length > 0 && <Select label="Collection or delivery" value={fulfilment} options={fulfilments} change={value => setFulfilment(value as OrderFulfilment)} />}
-      {items.length > 0 && asMember && <p className="hint">Ordering as {demo.session?.user.name}. The farm sees your name and the order appears in My orders.</p>}
-      {items.length > 0 && !asMember && <div className="form-stack">
-        <label className="field">Your name{needsContact ? '' : ' (optional)'}<input value={guest.name} maxLength={60} required={needsContact} autoComplete="name"
-          onChange={event => setGuest({ ...guest, name: event.target.value })} /></label>
-        <label className="field">Phone or email{needsContact ? '' : ' (optional)'}<input value={guest.contact} maxLength={120} required={needsContact} autoComplete="tel"
-          onChange={event => setGuest({ ...guest, contact: event.target.value })} /></label>
-      </div>}
-      <p className="hint">No online payment. The farm confirms your order and you pay at collection or delivery.</p>
-      <button className="button" disabled={!items.length || unavailable || placing || (needsContact && (!guest.name.trim() || guest.contact.trim().length < 5))} onClick={async () => {
-        if (unavailable || !items.length) return
+      {items.length > 0 && <form className="form-stack" onSubmit={async event => {
+        event.preventDefault()
+        if (unavailable || placing) return
         setPlacing(true)
-        const orderIds = await demo.act.checkout({ name: guest.name.trim() || undefined, contact: guest.contact.trim() || undefined }, fulfilment)
+        const orderIds = await demo.act.checkout({
+          fulfilment, name: buyer.name.trim() || undefined, contact: buyer.contact.trim() || undefined,
+          address: delivery ? buyer.address.trim() : undefined,
+        })
         setPlacing(false)
+        setFailed(!orderIds)
         if (!orderIds) return
         demo.setCart({})
         setShowCart(false)
         onOrder(orderIds, fulfilment)
-      }}>{placing ? 'Placing order…' : 'Place order'}</button>
+      }}>
+        <Select label="Collection or delivery" value={fulfilment} options={fulfilments} change={value => setFulfilment(value as OrderFulfilment)} />
+        {delivery && <label className="field">Delivery address<textarea rows={3} value={buyer.address} minLength={8} maxLength={300} required dir="auto" autoComplete="street-address"
+          placeholder="Villa or building, street, area and city" onChange={event => setBuyer({ ...buyer, address: event.target.value })} /></label>}
+        {!asMember && <label className="field">Your name{needsName ? '' : ' (optional)'}<input value={buyer.name} maxLength={60} required={needsName} dir="auto" autoComplete="name"
+          onChange={event => setBuyer({ ...buyer, name: event.target.value })} /></label>}
+        {(delivery || !asMember) && <label className="field">Phone or email{needsContact ? '' : ' (optional)'}<input value={buyer.contact} minLength={5} maxLength={120} required={needsContact} autoComplete="tel"
+          onChange={event => setBuyer({ ...buyer, contact: event.target.value })} /></label>}
+        {delivery && inDemo && <p className="hint">This is a demo, so use a made-up address and number.</p>}
+        {asMember && <p className="hint">Ordering as <bdi>{demo.session?.user.name}</bdi>. The farm sees your name{delivery ? ', address and contact' : ''}, and the order appears in My orders.</p>}
+        <p className="hint">No online payment. The farm confirms your order and you pay at collection or delivery.</p>
+        {failed && demo.notice && <p className="notice" role="alert">{demo.notice}</p>}
+        <div className="actions"><button className="button" disabled={unavailable || placing}>{placing ? 'Placing order…' : 'Place order'}</button></div>
+      </form>}
     </Dialog>}
   </>
 }

@@ -24,7 +24,7 @@ export function HarvestRequests({ demo, farm }: { demo: Demo; farm: string }) {
         <StoryImage file={photo} alt={alt} className="farmer-request-photo" />
         <div className="farmer-request-copy">
           <p className="eyebrow accent">Batch {batch.id} · {weight(batch.grams)}</p>
-          <h2>{projectName(project, membership)}</h2><p>{project.variety}{project.category === 'Date palm' ? ' dates' : ''}</p>
+          <h2><bdi>{projectName(project, membership)}</bdi></h2><p>{project.variety}{project.category === 'Date palm' ? ' dates' : ''}</p>
           <dl className="farmer-request-split">
             <div><dt>For the family</dt><dd><strong>{weight(familyGrams)}</strong>{familyGrams > 0 && <span>{fulfilment} · {batch.status}</span>}</dd></div>
             <div><dt>For the community</dt><dd><strong>{weight(givingGrams)}</strong>{donation && <span>{donation.status === 'Completed' ? 'Distributed' : donation.status}</span>}</dd></div>

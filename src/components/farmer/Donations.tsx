@@ -20,7 +20,7 @@ export function Donations({ demo, farm }: { demo: Demo; farm: string }) {
     {!donations.length && <p className="farmer-empty">No donated batches for this farm yet. Member harvest allocations appear here.</p>}
     <div className="card-grid">{donations.map(({ batch, donation, project }) => <article className="tile" key={batch.id}>
       <p className="eyebrow accent">{batch.id} · {donation.status}</p>
-      <h2>{project.name}</h2><p>{weight(batch.allocation.givingGrams)} donated</p>
+      <h2><bdi>{project.name}</bdi></h2><p>{weight(batch.allocation.givingGrams)} donated</p>
       <div className="donation-bar" aria-hidden="true"><span style={{ width: `${donation.supportGrams / batch.allocation.givingGrams * 100}%` }} /></div>
       <p>{weight(donation.supportGrams)} direct food support</p><p>{weight(donation.saleGrams)} proposed marketplace sales</p>
       <div className="actions">

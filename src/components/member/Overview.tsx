@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { guestCount } from '../../data/demo'
 import { harvestForMember, harvestTotals, weight } from '../../data/harvest'
 import { memberProjects, projectName } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
@@ -39,7 +40,7 @@ export function Overview({ demo }: { demo: Demo }) {
         <li key={index}><p className="eyebrow accent">{item.farm}</p><b dir="auto">{item.title}</b><p dir="auto">{item.message}</p></li>)}</ul></section>
       <section className="member-agenda">
         <h2>Upcoming visits</h2>
-        {bookings.length ? <ul className="member-timeline">{bookings.map(item => <li key={item.id}><b>{item.name}</b><p>{item.date} · {demo.bookings[item.id]} guests · {demo.visitStatuses[item.id] ?? 'Requested'}</p></li>)}</ul> : <p>No bookings yet. Guided visits can be reserved in advance.</p>}
+        {bookings.length ? <ul className="member-timeline">{bookings.map(item => <li key={item.id}><b>{item.name}</b><p>{item.date} · {guestCount(demo.bookings[item.id])} · {demo.visitStatuses[item.id] ?? 'Requested'}</p></li>)}</ul> : <p>No bookings yet. Guided visits can be reserved in advance.</p>}
         <a className="text-link" href="#/member/experiences">Browse farm visits →</a>
         <h3>Community invitation</h3><p>Winter orchard tasting · 9 Jan 2027</p>
         <a className="text-link" href="#/member/events">Explore events and tastings →</a>

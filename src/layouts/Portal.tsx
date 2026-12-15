@@ -48,7 +48,7 @@ export function Portal({ role, page, demo, children }: { role: Role; page: strin
       </nav>
     </aside>
     <main className="portal-main" id="main-content">
-      <div className="portal-top"><span>LIWA OASIS · {session?.user.name}</span>
+      <div className="portal-top"><span>LIWA OASIS · <bdi>{session?.user.name}</bdi></span>
         <div className="portal-session">
           <span className={`badge ${sandbox ? '' : 'live'}`} title={sandbox ? 'A private sandbox with fictional farms. Changes are saved on the server.' : 'Real accounts on the Liwa Roots network.'}>
             {sandbox ? `Demo sandbox${expires ? ` · until ${expires}` : ''}` : 'Live network'}</span>
@@ -62,8 +62,9 @@ export function Portal({ role, page, demo, children }: { role: Role; page: strin
   </div>
 }
 
+/** Titles can be names people wrote themselves, so they are isolated: Arabic with a Latin ID keeps its own order. */
 export function PageHeading({ title, description, action }: { title: string; description: string; action?: ReactNode }) {
-  return <header className="page-heading"><div><h1>{title}</h1><p>{description}</p></div>{action}</header>
+  return <header className="page-heading"><div><h1><bdi>{title}</bdi></h1><p>{description}</p></div>{action}</header>
 }
 
 export function Stats({ values }: { values: [string | number, string][] }) {
@@ -74,6 +75,6 @@ export function Tile({ title, meta, detail, icon, children }: { title: string; m
   return <article className="tile">
     {icon && <span className="feature-icon"><Icon name={icon} size={21} /></span>}
     {meta && <p className="tile-meta">{meta}</p>}
-    <h2>{title}</h2>{detail && <p>{detail}</p>}{children}
+    <h2><bdi>{title}</bdi></h2>{detail && <p>{detail}</p>}{children}
   </article>
 }

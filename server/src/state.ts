@@ -60,14 +60,15 @@ export function listingsFor(db: DB, workspace: string, farmNames: Map<number, st
 }
 
 function ordersFor(db: DB, where: string, params: unknown[], farmNames: Map<number, string>, includeCustomer: boolean) {
-  const rows = db.prepare(`SELECT o.id, o.farm_id, o.status, o.total_fils, o.created_at, o.fulfilment, o.guest_name, o.guest_contact, u.name AS user_name
+  const rows = db.prepare(`SELECT o.id, o.farm_id, o.status, o.total_fils, o.created_at, o.fulfilment, o.delivery_address, o.guest_name, o.guest_contact, u.name AS user_name
     FROM orders o LEFT JOIN users u ON u.id = o.user_id WHERE ${where} ORDER BY o.id DESC`).all(...params) as
-    { id: number; farm_id: number; status: string; total_fils: number; created_at: string; fulfilment: string; guest_name: string | null; guest_contact: string | null; user_name: string | null }[]
+    { id: number; farm_id: number; status: string; total_fils: number; created_at: string; fulfilment: string; delivery_address: string | null; guest_name: string | null; guest_contact: string | null; user_name: string | null }[]
   const items = db.prepare('SELECT name, quantity FROM order_items WHERE order_id = ? ORDER BY rowid')
   return rows.map(row => ({
     id: row.id, farm: farmNames.get(row.farm_id) ?? '', status: row.status, total: toAed(row.total_fils), createdAt: row.created_at, fulfilment: row.fulfilment,
     items: items.all(row.id) as { name: string; quantity: number }[],
-    // The farm sees who ordered and, for guests, the contact they gave for arranging collection or delivery.
+    ...(row.delivery_address ? { address: row.delivery_address } : {}),
+    // The farm sees who ordered and the contact they gave for arranging collection or delivery.
     ...(includeCustomer ? { customer: row.user_name ?? row.guest_name ?? 'Guest', ...(row.guest_contact ? { contact: row.guest_contact } : {}) } : {}),
   }))
 }

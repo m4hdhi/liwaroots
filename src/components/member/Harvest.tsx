@@ -21,7 +21,7 @@ function Allocation({ entry, close, demo }: { entry: MemberHarvest; close: () =>
   const [percent, setPercent] = useState(0)
   const [fulfilment, setFulfilment] = useState<Fulfilment>('Farm collection')
   const { familyGrams, givingGrams } = splitHarvest(batch.grams, percent)
-  return <Dialog title={`Collect harvest · ${projectName(project, membership)}`} close={close}>
+  return <Dialog title={<>Collect harvest · <bdi>{projectName(project, membership)}</bdi></>} close={close}>
     <form className="form-stack" onSubmit={async event => {
       event.preventDefault()
       if (await demo.act.allocate(batch.id, percent, fulfilment)) close()
@@ -55,7 +55,7 @@ function HarvestCard({ entry, open }: { entry: MemberHarvest; open: () => void }
       alt={project.category === 'Beehive' ? 'A jar of honey and honeycomb in a farm apiary' : project.alt} className="project-photo" />
     <div className="project-card-copy">
       <span className="badge">{batch.status}</span>
-      <h2>{name}</h2>
+      <h2><bdi>{name}</bdi></h2>
       <p>{harvestProduct(project)} · {project.farm}</p>
       <p className="harvest-weight">{weight(batch.grams)} <span>{isUpcoming(batch) ? 'estimated' : isAllocated(batch) ? 'in batch' : 'available'}</span></p>
       <p className="hint">Batch {batch.id}</p>
@@ -105,7 +105,7 @@ function HistoryItem({ entry, donationOnly }: {
   const { batch, project, membership } = entry
   const { allocation, status } = batch
   return <li className="harvest-history-item">
-    <div><strong>{projectName(project, membership)}</strong><p>{harvestProduct(project)} · {project.farm} · {batch.id}</p></div>
+    <div><strong><bdi>{projectName(project, membership)}</bdi></strong><p>{harvestProduct(project)} · {project.farm} · {batch.id}</p></div>
     {!donationOnly && <div>
       <strong>{allocation.fulfilment ?? 'Community giving only'}</strong>
       {!!allocation.familyGrams && <p>{weight(allocation.familyGrams)} for your family{status === 'Completed' ? ' · Received' : ''}</p>}

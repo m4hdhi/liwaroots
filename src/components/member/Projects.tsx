@@ -15,7 +15,7 @@ export function ProjectCard({ project, name, children }: { project: Project; nam
     <StoryImage file={project.photo} alt={project.alt} className="project-photo" />
     <div className="project-card-copy">
       <p className="eyebrow accent">{project.category} · {project.id}</p>
-      <h2>{name ?? project.name}</h2>
+      <h2><bdi>{name ?? project.name}</bdi></h2>
       <p>{project.farm} · {project.status}</p>
       {children}
     </div>
@@ -105,7 +105,7 @@ export function FarmPassport({ demo, id }: { demo: Demo; id: string }) {
     <article className="member-passport">
       <StoryImage file={project.photo} alt={project.alt} caption="Illustrative photograph" className="member-passport-photo" />
       <div className="member-passport-copy">
-        <p className="eyebrow accent">{project.category} · {project.variety}</p><h2>{project.name}</h2>
+        <p className="eyebrow accent">{project.category} · {project.variety}</p><h2><bdi>{project.name}</bdi></h2>
         <p>{project.description}</p>
         <dl className="story-facts">
           <div><dt>Farm and location</dt><dd>{project.farm} · {project.location}, Liwa Oasis</dd></div>

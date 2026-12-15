@@ -136,13 +136,36 @@ describe('marketplace, bookings and memberships', () => {
 
   it('records collection or delivery and shows the farm who to contact', async () => {
     const { member, farmer, workspace } = await sandbox()
-    const placed = await call('POST', '/api/orders', { token: member, body: { items: [{ listingId: 'dates', quantity: 1 }], fulfilment: 'Home delivery' } })
-    expect(placed.json.state.orders.find((order: Json) => order.id === placed.json.orderIds[0])).toMatchObject({ fulfilment: 'Home delivery' })
+    const placed = await call('POST', '/api/orders', { token: member, body: { items: [{ listingId: 'dates', quantity: 1 }], fulfilment: 'Home delivery', address: 'Villa 12, Madinat Zayed', contact: '+971500000001' } })
+    expect(placed.json.state.orders.find((order: Json) => order.id === placed.json.orderIds[0])).toMatchObject({ fulfilment: 'Home delivery', address: 'Villa 12, Madinat Zayed' })
     expect((await call('POST', '/api/orders', { token: member, body: { items: [{ listingId: 'dates', quantity: 1 }], fulfilment: 'Drone drop' } })).status).toBe(400)
     const guest = await call('POST', '/api/public/orders', { body: { workspace, items: [{ listingId: 'dates', quantity: 1 }], name: 'Aisha', contact: '+971500000000' } })
     const { json } = await call('GET', '/api/state', { token: farmer })
     expect(json.state.orders.find((order: Json) => order.id === guest.json.orderIds[0]))
       .toMatchObject({ fulfilment: 'Farm collection', customer: 'Aisha', contact: '+971500000000' })
+    expect(json.state.orders.find((order: Json) => order.id === placed.json.orderIds[0]))
+      .toMatchObject({ fulfilment: 'Home delivery', customer: 'Noor', address: 'Villa 12, Madinat Zayed', contact: '+971500000001' })
+  })
+
+  it('refuses a home delivery without an address or contact, for members and guests', async () => {
+    const { member, workspace } = await sandbox()
+    const order = { items: [{ listingId: 'dates', quantity: 1 }], fulfilment: 'Home delivery' }
+    const address = 'Villa 12, Madinat Zayed', contact = '+971500000001'
+    const code = async (path: string, body: Json, token?: string) => {
+      const { status, json } = await call('POST', path, { token, body })
+      return status === 400 ? json.error.code : status
+    }
+    expect(await code('/api/orders', { ...order, contact }, member)).toBe('delivery_address_required')
+    expect(await code('/api/orders', { ...order, address: '        ', contact }, member)).toBe('delivery_address_required')
+    expect(await code('/api/orders', { ...order, address }, member)).toBe('delivery_contact_required')
+    expect(await code('/api/public/orders', { ...order, workspace, name: 'Aisha', contact }, undefined)).toBe('delivery_address_required')
+    expect(await code('/api/public/orders', { ...order, workspace, name: 'Aisha', contact, address })).toBe(201)
+  })
+
+  it('does not store an address for collection at the farm', async () => {
+    const { member } = await sandbox()
+    const { json } = await call('POST', '/api/orders', { token: member, body: { items: [{ listingId: 'dates', quantity: 1 }], address: 'Villa 12, Madinat Zayed' } })
+    expect(json.state.orders.find((order: Json) => order.id === json.orderIds[0])).not.toHaveProperty('address')
   })
 
   it('enforces visit capacity and farmer confirmation', async () => {

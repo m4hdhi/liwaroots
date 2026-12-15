@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError, api, loadSession, saveSession, subscribe, swapRole, type Role, type Session, type Snapshot } from '../api/client'
-import type { OrderFulfilment, Product } from './demo'
+import type { Checkout, Product } from './demo'
 import type { Fulfilment } from './harvest'
 import { memberProjects, type Project } from './projects'
 
@@ -156,20 +156,20 @@ export function useDemo() {
      * Checks out the cart: as the signed-in member, or as a guest of the current or live workspace.
      * Resolves to the new order numbers (one per farm), or undefined when the order failed.
      */
-    checkout: async (guest: { name?: string; contact?: string }, fulfilment: OrderFulfilment): Promise<number[] | undefined> => {
+    checkout: async ({ name, ...handover }: Checkout): Promise<number[] | undefined> => {
       const listed = new Set((snapshot ? data.listings : publicListings).map(item => item.id))
       const items = Object.entries(cart).filter(([id, quantity]) => quantity > 0 && listed.has(id)).map(([listingId, quantity]) => ({ listingId, quantity }))
       if (session?.user.role === 'member') {
         let orderIds: number[] = []
         const ok = await run(async () => {
-          const result = await api.order(items, fulfilment)
+          const result = await api.order({ items, ...handover })
           orderIds = result.orderIds
           return result
         })
         return ok ? orderIds : undefined
       }
       try {
-        const { orderIds } = await api.guestOrder({ workspace: session?.workspace.id ?? 'live', items, fulfilment, ...guest })
+        const { orderIds } = await api.guestOrder({ workspace: session?.workspace.id ?? 'live', items, name, ...handover })
         if (token) void refresh()
         return orderIds
       } catch (failure) {

@@ -17,14 +17,14 @@ export function FarmProjects({ demo, farm }: { demo: Demo; farm: string }) {
   return <>
     {featured && <figure className="farmer-feature">
       <StoryImage file={featured.photo} alt={featured.alt} className="farmer-feature-photo" />
-      <figcaption><strong>{featured.name}</strong><span>{featured.location} · {featured.status}</span></figcaption>
+      <figcaption><strong><bdi>{featured.name}</bdi></strong><span>{featured.location} · {featured.status}</span></figcaption>
     </figure>}
     <div className="farmer-section-heading"><h2>Farm projects</h2>
       <button className="button small secondary" onClick={() => { setCategory('Date palm'); setEdit('new') }}>Create project</button></div>
     <ul className="farmer-list">{farmProjects.map(project => {
       const available = demo.harvests.filter(batch => batch.projectId === project.id && canAllocate(batch)).reduce((sum, batch) => sum + batch.grams, 0)
       return <li key={project.id}>
-        <div><strong>{project.name}</strong><p>{project.location} · {project.status}{available ? ` · ${weight(available)} available` : ''}</p>
+        <div><strong><bdi>{project.name}</bdi></strong><p>{project.location} · {project.status}{available ? ` · ${weight(available)} available` : ''}</p>
           {project.care.at(-1) && <p className="hint">{project.care.at(-1)?.note}</p>}</div>
         <button className="button small secondary" onClick={() => { setEdit(project); setCategory(project.category) }} aria-label={`Edit ${project.name}`}>Edit</button>
       </li>
@@ -41,7 +41,7 @@ export function FarmProjects({ demo, farm }: { demo: Demo; farm: string }) {
         if (ok) setEdit(undefined)
       }}>
         {!current && <Select label="Project type" value={category} options={categories} change={value => setCategory(value as Project['category'])} />}
-        <label className="field">Project name<input name="name" defaultValue={current?.name} required maxLength={45} /></label>
+        <label className="field">Project name<input name="name" defaultValue={current?.name} required maxLength={45} dir="auto" /></label>
         <label className="field">Variety or product<input name="variety" defaultValue={current?.variety} required maxLength={40} /></label>
         <label className="field">Farm location<input name="location" defaultValue={current?.location} required maxLength={45} /></label>
         <label className="field">Status<input name="status" defaultValue={current?.status ?? 'Growing'} required maxLength={30} /></label>
@@ -68,7 +68,7 @@ export function FarmerMap({ demo, farm }: { demo: Demo; farm: string }) {
     <div className="member-section">
       <Select label="Project location" value={location ?? 'All locations'} options={['All locations', ...locations]} change={setLocation} />
       <ul className="member-timeline">{projects.filter(project => !location || location === 'All locations' || project.location === location).map(project =>
-        <li key={project.id}><b>{project.name}</b><p>{project.location} · {project.category} · {project.id}</p></li>)}</ul>
+        <li key={project.id}><b><bdi>{project.name}</bdi></b><p>{project.location} · {project.category} · {project.id}</p></li>)}</ul>
     </div>
   </>
 }

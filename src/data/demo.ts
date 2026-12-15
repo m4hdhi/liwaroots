@@ -17,8 +17,12 @@ export type VisitStatus = 'Requested' | 'Confirmed' | 'Completed'
 export type OrderFulfilment = 'Farm collection' | 'Home delivery'
 export type Order = {
   id: number; status?: OrderStatus; items: { name: string; quantity: number }[]; total: number; farm: string
-  fulfilment?: OrderFulfilment; customer?: string; contact?: string; createdAt?: string
+  fulfilment?: OrderFulfilment; address?: string; customer?: string; contact?: string; createdAt?: string
 }
+/** How an order reaches the customer. A home delivery needs an address and a contact. */
+export type Checkout = { fulfilment: OrderFulfilment; address?: string; name?: string; contact?: string }
+
+export const guestCount = (count: number) => `${count} ${count === 1 ? 'guest' : 'guests'}`
 export type FarmUpdate = { id?: number; farm: string; title: string; message: string; createdAt?: string }
 
 export const farms = ['Dune & Date Farm', 'Al Safa Growers', 'Sandstone Orchard']

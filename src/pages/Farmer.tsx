@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Dialog, Select } from '../components/UI'
 import { FarmerVisits } from '../components/Experiences'
 import { FarmHarvest } from '../components/FarmHarvest'
@@ -40,8 +40,8 @@ function FarmUpdates({ demo, farm }: { demo: Demo; farm: string }) {
       if (!title || !message) return
       if (await demo.act.publishUpdate(farm, title, message)) setOpen(false)
     }}>
-      <label className="field">Title<input name="title" maxLength={70} required /></label>
-      <label className="field">Growing note<textarea name="message" maxLength={260} rows={4} required /></label>
+      <label className="field">Title<input name="title" maxLength={70} required dir="auto" /></label>
+      <label className="field">Growing note<textarea name="message" maxLength={260} rows={4} required dir="auto" /></label>
       <button className="button">Publish update</button>
     </form></Dialog>}
   </>
@@ -52,13 +52,14 @@ function FarmMembers({ demo, farm }: FarmView) {
   return <><PageHeading title="Members" description="Two ways to take part in the life of the farm." />
     <div className="member-columns">
       <section className="farmer-programme"><h2>Family Membership</h2><p>Households taking part in farm projects and sharing their harvest.</p>
-        {family.length ? <ul className="farmer-list">{family.map(item => <li key={item.id}><div><strong>{item.name} · {item.cycle}</strong>
-          <p>{projects.filter(project => item.plants.includes(project.id)).map(project => item.projectNames?.[project.id] ?? project.name).join(' · ') ||
-            (item.planting ? `${item.planting.crop} · Planting planned` : 'Family access included')}</p></div></li>)}</ul> :
+        {family.length ? <ul className="farmer-list">{family.map(item => <li key={item.id}><div><strong><bdi>{item.name}</bdi> · {item.cycle}</strong>
+          <p>{item.plants.length ? projects.filter(project => item.plants.includes(project.id)).map((project, index) =>
+            <Fragment key={project.id}>{index > 0 && ' · '}<bdi>{item.projectNames?.[project.id] ?? project.name}</bdi></Fragment>) :
+            item.planting ? `${item.planting.crop} · Planting planned` : 'Family access included'}</p></div></li>)}</ul> :
           <p className="hint">No Family memberships for this farm yet.</p>}
       </section>
       <section className="farmer-programme"><h2>Education Membership</h2><p>Groups taking part in guided visits and agricultural learning.</p>
-        {education.length ? <ul className="farmer-list">{education.map(item => <li key={item.id}><strong>{item.name}</strong></li>)}</ul> :
+        {education.length ? <ul className="farmer-list">{education.map(item => <li key={item.id}><strong><bdi>{item.name}</bdi></strong></li>)}</ul> :
           <p className="hint">No Education groups enrolled at this farm yet.</p>}
         <a className="text-link" href="#/farmer/experiences">Review farm visits →</a>
       </section>

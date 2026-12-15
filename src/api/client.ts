@@ -1,7 +1,7 @@
 // Typed client for the Liwa Roots API. The session lives in localStorage so a reload or a
 // second tab keeps the same account; demo sandboxes also keep the counterpart role's token.
 
-import type { Membership, Order, OrderFulfilment, Product, VisitStatus } from '../data/demo'
+import type { Checkout, Membership, Order, Product, VisitStatus } from '../data/demo'
 import type { Fulfilment, Harvest } from '../data/harvest'
 import type { Project } from '../data/projects'
 
@@ -107,7 +107,7 @@ export const api = {
   share: (role?: Role) => request<{ code: string; role: Role; url: string; expiresAt: string }>('POST', '/api/auth/demo/share', role ? { role } : {}),
   state: () => request<{ state: Snapshot }>('GET', '/api/state'),
   marketplace: (workspace = 'live') => request<{ workspace: Workspace; listings: Product[]; farms: { name: string; fictional: boolean }[] }>('GET', `/api/public/marketplace?workspace=${encodeURIComponent(workspace)}`, undefined, ''),
-  guestOrder: (input: { workspace?: string; items: { listingId: string; quantity: number }[]; name?: string; contact?: string; fulfilment?: OrderFulfilment }) =>
+  guestOrder: (input: { workspace?: string; items: { listingId: string; quantity: number }[] } & Checkout) =>
     request<{ orderIds: number[] }>('POST', '/api/public/orders', input),
   impact: () => request<Impact>('GET', '/api/public/impact', undefined, ''),
   feedback: (input: { rating: number; message: string; page: string }) => request<{ ok: true; message: string }>('POST', '/api/feedback', input),
@@ -116,8 +116,8 @@ export const api = {
   rename: (name: string) => request<{ state: Snapshot }>('PATCH', '/api/me', { name }),
   createMembership: (input: Record<string, unknown>) => request<{ state: Snapshot }>('POST', '/api/memberships', input),
   allocate: (id: string, percent: number, fulfilment: Fulfilment) => request<{ state: Snapshot }>('POST', `/api/harvests/${encodeURIComponent(id)}/allocate`, { percent, fulfilment }),
-  order: (items: { listingId: string; quantity: number }[], fulfilment?: OrderFulfilment) =>
-    request<{ state: Snapshot; orderIds: number[] }>('POST', '/api/orders', { items, fulfilment }),
+  order: (input: { items: { listingId: string; quantity: number }[] } & Omit<Checkout, 'name'>) =>
+    request<{ state: Snapshot; orderIds: number[] }>('POST', '/api/orders', input),
   book: (experienceId: string, seats: number) => request<{ state: Snapshot }>('PUT', `/api/bookings/${encodeURIComponent(experienceId)}`, { seats }),
   cancelBooking: (experienceId: string) => request<{ state: Snapshot }>('DELETE', `/api/bookings/${encodeURIComponent(experienceId)}`),
   vote: (topic: 'crop' | 'product', choice: string) => request<{ state: Snapshot }>('PUT', `/api/votes/${topic}`, { choice }),

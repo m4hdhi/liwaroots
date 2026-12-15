@@ -24,7 +24,7 @@ export function Brand() {
   return <a className="brand" href="#/" aria-label="Liwa Roots home"><img className="brand-mark" src={`${import.meta.env.BASE_URL}oasis-mark.svg`} width="37" height="37" alt="" /><span>Liwa Roots</span></a>
 }
 
-export function Dialog({ title, children, close }: { title: string; children: ReactNode; close: () => void }) {
+export function Dialog({ title, children, close }: { title: ReactNode; children: ReactNode; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   useEffect(() => { ref.current?.showModal() }, [])

@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
+import { Feedback, ShareDevice } from '../components/Account'
 import { Brand, Icon } from '../components/UI'
 import type { Role } from '../data/demo'
+import type { Demo } from '../data/useDemo'
 
 const memberGroups = [
   { title: 'My Oasis', links: [['overview', 'Overview', 'grid'], ['memberships', 'My Membership', 'palm'], ['projects', 'My Farm Projects', 'leaf']] },
@@ -20,8 +22,15 @@ export const navigation = {
   farmer: farmerLinks,
 }
 
-export function Portal({ role, page, notice, children }: { role: Role; page: string; notice: string; children: ReactNode }) {
+export function Portal({ role, page, demo, children }: { role: Role; page: string; demo: Demo; children: ReactNode }) {
   const [open, setOpen] = useState(false)
+  const { notice, session } = demo
+  const sandbox = session?.workspace.kind === 'demo'
+  const expires = session?.workspace.expiresAt ? new Date(session.workspace.expiresAt).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' }) : undefined
+  function switchRole() {
+    const next = demo.switchRole()
+    if (next) window.location.hash = `#/${next}`
+  }
   const navLink = ([id, label, icon]: string[]) => <a key={id} href={`#/${role}/${id}`}
     aria-current={id === page || role === 'member' && page === 'passport' && id === 'projects' ? 'page' : undefined} onClick={() => setOpen(false)}><Icon name={icon} size={18} /> {label}</a>
   return <div className={`portal ${role}-portal`}>
@@ -32,13 +41,22 @@ export function Portal({ role, page, notice, children }: { role: Role; page: str
           <p className="eyebrow">{group.title}</p>{group.links.map(navLink)}
         </div>)}
         {role === 'member' && <a className="public-market-link" href="#/marketplace">Public marketplace <Icon name="arrow" size={13} /></a>}
-        <a className="switch-role" href="#/login">Switch demo role <Icon name="arrow" size={16} /></a>
+        {sandbox && session?.counterpart ? <button type="button" className="switch-role" onClick={switchRole}>Switch to {session.counterpart.role} <Icon name="arrow" size={16} /></button>
+          : <a className="switch-role" href="#/login">Account <Icon name="arrow" size={16} /></a>}
+        <button type="button" className="sign-out" onClick={() => { void demo.signOut().then(() => { window.location.hash = '#/login' }) }}>Sign out</button>
       </nav>
     </aside>
     <main className="portal-main" id="main-content">
-      <div className="portal-top"><span>LIWA OASIS</span><span className="badge">Fictional demo</span></div>
+      <div className="portal-top"><span>LIWA OASIS · {session?.user.name}</span>
+        <div className="portal-session">
+          <span className={`badge ${sandbox ? '' : 'live'}`} title={sandbox ? 'A private sandbox with fictional farms. Changes are saved on the server.' : 'Real accounts on the Liwa Roots network.'}>
+            {sandbox ? `Demo sandbox${expires ? ` · until ${expires}` : ''}` : 'Live network'}</span>
+          <ShareDevice demo={demo} />
+        </div>
+      </div>
       {notice && <p className="notice" role="status">{notice}</p>}
       {children}
+      <Feedback demo={demo} page={page} />
     </main>
   </div>
 }

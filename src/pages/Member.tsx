@@ -11,10 +11,10 @@ import '../styles/member.css'
 
 export function Orders({ demo, farm }: { demo: Demo; farm?: string }) {
   const orders = demo.orders.filter(order => !farm || order.farm === farm)
-  return <><PageHeading title={farm ? 'Orders' : 'My orders'} description={farm ? `Simulated marketplace orders for ${farm}.` : 'Review simulated marketplace orders and track harvest fulfilment.'} />
-    <div className="card-grid">{orders.map(order => <Tile key={order.id} title={order.farm} meta={`Simulated order · ${order.status ?? "Pending"}`} icon="basket">
+  return <><PageHeading title={farm ? 'Orders' : 'My orders'} description={farm ? `Marketplace orders for ${farm}.` : 'Review your marketplace orders and track harvest fulfilment. Payment is arranged with the farm at collection or delivery.'} />
+    <div className="card-grid">{orders.map(order => <Tile key={order.id} title={order.farm} meta={`Order ${order.id} · ${order.status ?? "Pending"}`} icon="basket">
       {order.items.map(item => <p key={item.name}>{item.quantity} × {item.name}</p>)}<strong>{money(order.total)}</strong>
-    </Tile>)}</div>{!orders.length && <p className="tile">No simulated marketplace orders yet.</p>}
+    </Tile>)}</div>{!orders.length && <p className="tile">No marketplace orders yet. <a className="text-link" href="#/marketplace">Browse the marketplace →</a></p>}
     {!farm && <HarvestHistory demo={demo} />}
   </>
 }
@@ -27,10 +27,9 @@ function Club({ demo }: { demo: Demo }) {
   return <><PageHeading title="Community Voting" description="Events, tastings and voting are included with Family Membership." /><div className="card-grid">
     {ballots.map(ballot => <Tile key={ballot.key} title={ballot.title} icon={ballot.key === 'crop' ? 'leaf' : 'basket'}>
       <div className="actions">{ballot.options.map(item => <button key={item} className={`button small ${demo.votes[ballot.key] === item ? '' : 'secondary'}`}
-        aria-pressed={demo.votes[ballot.key] === item} onClick={() => {
-          demo.setVotes(previous => ({ ...previous, [ballot.key]: item }))
-          demo.setNotice(`Demo vote saved for ${item}.`)
-        }}>{item}</button>)}</div>
+        aria-pressed={demo.votes[ballot.key] === item} onClick={() => void demo.act.vote(ballot.key, item)}>
+        {item} · {demo.tallies[ballot.key]?.[item] ?? 0}</button>)}</div>
+      <p className="hint">Vote counts from members of this {demo.isDemo ? 'demo sandbox' : 'network'}.</p>
     </Tile>)}
     <Tile title="Meet at the orchard" detail="Browse the next tasting and community events." icon="calendar"><a className="text-link" href="#/member/events">View events and tastings →</a></Tile>
   </div></>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { farmData } from '../../data/farm'
-import { splitHarvest, weight, type Donation } from '../../data/harvest'
+import { splitHarvest, weight } from '../../data/harvest'
 import type { Demo } from '../../data/useDemo'
 import { Stats } from '../../layouts/Portal'
 import { Dialog } from '../UI'
@@ -12,19 +12,11 @@ export function Donations({ demo, farm }: { demo: Demo; farm: string }) {
   const entry = donations.find(item => item.batch.id === editing && item.donation.status === 'Allocated')
   const split = entry ? splitHarvest(entry.batch.allocation.givingGrams, sale) : undefined
 
-  function update(id: string, status: Donation['status'], change: (donation: Donation) => Donation) {
-    demo.setHarvests(previous => previous.map(batch => {
-      if (batch.id !== id || !batch.allocation?.donation || batch.allocation.donation.status !== status) return batch
-      const donation = change(batch.allocation.donation)
-      return { ...batch, status: batch.allocation.familyGrams > 0 ? batch.status : donation.status,
-        allocation: { ...batch.allocation, donation } }
-    }))
-  }
 
   return <><h2>Donation coordination</h2>
     <Stats values={[[weight(donationGrams('Allocated')), 'Allocated · awaiting processing'],
-      [weight(donationGrams('Processing')), 'Processing'], [weight(donationGrams('Completed')), 'Distributed in demo']]} />
-    <p className="farmer-giving-note">In this demo, the farm coordinates direct food support through authorised organisations or proposed marketplace sales for farm sustainability and authorised charitable programmes. Members receive no financial returns.</p>
+      [weight(donationGrams('Processing')), 'Processing'], [weight(donationGrams('Completed')), 'Distributed']]} />
+    <p className="farmer-giving-note">The farm coordinates direct food support through authorised organisations or proposed marketplace sales for farm sustainability and authorised charitable programmes. Members receive no financial returns.</p>
     {!donations.length && <p className="farmer-empty">No donated batches for this farm yet. Member harvest allocations appear here.</p>}
     <div className="card-grid">{donations.map(({ batch, donation, project }) => <article className="tile" key={batch.id}>
       <p className="eyebrow accent">{batch.id} · {donation.status}</p>
@@ -34,16 +26,15 @@ export function Donations({ demo, farm }: { demo: Demo; farm: string }) {
       <div className="actions">
         {donation.status === 'Allocated' && <>
           <button className="button small secondary" onClick={() => { setEditing(batch.id); setSale(Math.round(100 * donation.saleGrams / batch.allocation.givingGrams)) }}>Plan distribution</button>
-          <button className="button small" onClick={() => update(batch.id, 'Allocated', previous => ({ ...previous, status: 'Processing' }))}>Start distribution</button>
+          <button className="button small" onClick={() => void demo.act.advanceDonation(batch.id, 'Allocated')}>Start distribution</button>
         </>}
-        {donation.status === 'Processing' && <button className="button small" onClick={() => update(batch.id, 'Processing', previous => ({ ...previous, status: 'Completed' }))}>Confirm simulated distribution</button>}
+        {donation.status === 'Processing' && <button className="button small" onClick={() => void demo.act.advanceDonation(batch.id, 'Processing')}>{demo.isDemo ? 'Confirm simulated distribution' : 'Confirm distribution'}</button>}
       </div>
     </article>)}</div>
     {entry && split && <Dialog title={`Plan distribution · ${entry.batch.id}`} close={() => setEditing(undefined)}>
-      <form className="form-stack" onSubmit={event => {
+      <form className="form-stack" onSubmit={async event => {
         event.preventDefault()
-        update(entry.batch.id, 'Allocated', previous => ({ ...previous, supportGrams: split.familyGrams, saleGrams: split.givingGrams }))
-        setEditing(undefined)
+        if (await demo.act.planDonation(entry.batch.id, sale)) setEditing(undefined)
       }}>
         <p>{weight(split.familyGrams)} direct food support · {weight(split.givingGrams)} proposed marketplace sales</p>
         <label className="field">Marketplace share · {sale}%<input type="range" min="0" max="100" value={sale} onChange={event => setSale(Number(event.target.value))} /></label>

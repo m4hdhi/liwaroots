@@ -132,6 +132,32 @@ dialog > .field, dialog > .actions, dialog > .button { margin-top: .75rem; }
 .cart-list { list-style: none; padding: 0; }
 .cart-list li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
 @keyframes appear { from { opacity: .45; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Accounts, live sessions and feedback */
+.account-tabs { display: inline-flex; gap: .25rem; padding: .25rem; margin-bottom: 1.4rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.account-tabs button { border: 0; background: none; padding: .45rem .9rem; border-radius: 999px; font: inherit; font-size: .86rem; font-weight: 700; color: var(--muted); cursor: pointer; }
+.account-tabs button.active { background: var(--oasis); color: var(--ivory); }
+.text-button { border: 0; background: none; padding: 0; font: inherit; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; color: inherit; cursor: pointer; }
+.form-error { margin-top: .8rem; background: #f6e3d8; border: 1px solid #e0b9a2; color: #6e3519; padding: .55rem .8rem; border-radius: 8px; }
+.portal-state { min-height: 70svh; display: grid; align-content: center; justify-items: start; gap: .8rem; }
+.portal-state h1 { margin: 0; }
+.portal-session { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: end; }
+.badge.live { background: #dfe8d6; color: var(--oasis); }
+.side-nav .switch-role, .side-nav .sign-out { display: flex; align-items: center; gap: .65rem; width: 100%; border: 0; background: none; color: inherit; font: inherit; font-size: .88rem; text-align: left; border-radius: 9px; padding: .53rem .65rem; cursor: pointer; }
+.side-nav .switch-role { border-top: 1px solid #ffffff33; margin-top: .9rem; padding-top: 1rem; border-radius: 0; }
+.side-nav .switch-role:hover, .side-nav .sign-out:hover { background: #ffffff20; }
+.side-nav .sign-out { color: #e8dcc6; }
+.share-device { display: grid; gap: .8rem; justify-items: start; }
+.share-device img { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .4rem; width: min(220px, 70vw); height: auto; }
+.feedback { margin-top: 3rem; max-width: 640px; }
+.feedback h2 { font-size: 1.15rem; }
+.live-impact { margin-top: clamp(1.5rem, 4vw, 3rem); }
+.impact-band .live-impact .hint { color: inherit; opacity: .8; }
+.impact-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 1.4rem; }
+.impact-strip div { background: var(--surface); padding: 1.1rem; display: grid; gap: .2rem; }
+.impact-strip strong { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; color: var(--oasis); }
+.impact-strip span { font-size: .84rem; color: var(--muted); }
+
 @media (max-width: 1050px) {
   .portal .card-grid, .public-market .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

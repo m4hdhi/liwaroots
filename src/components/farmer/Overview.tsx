@@ -1,4 +1,4 @@
-import { farmData, farmProfiles } from '../../data/farm'
+import { farmData, farmProfile } from '../../data/farm'
 import { money } from '../../data/demo'
 import { weight } from '../../data/harvest'
 import type { Demo } from '../../data/useDemo'
@@ -8,7 +8,7 @@ import { StoryImage } from '../story/StoryImage'
 
 export function FarmOverview({ demo, farm }: { demo: Demo; farm: string }) {
   const data = farmData(demo, farm)
-  const { photo, alt, description } = farmProfiles[farm]
+  const { photo, alt, description } = farmProfile(demo, farm)
   const pending = data.pending.filter(batch => batch.allocation.familyGrams > 0).length
   const donations = data.donations.filter(item => item.donation.status !== 'Completed').length
   const visits = data.upcoming.filter(visit => (demo.visitStatuses[visit.id] ?? 'Requested') === 'Requested').length
@@ -34,18 +34,15 @@ export function FarmOverview({ demo, farm }: { demo: Demo; farm: string }) {
 }
 
 export function FarmSettings({ demo, farm }: { demo: Demo; farm: string }) {
-  return <><PageHeading title="Settings" description={`Update the fictional operating profile for ${farm}.`} />
+  return <><PageHeading title="Settings" description={`Update the public profile for ${farm}.`} />
     <form className="tile form-stack member-settings" onSubmit={event => {
       event.preventDefault()
       const fields = new FormData(event.currentTarget)
-      demo.setFarmSettings(previous => ({ ...previous, [farm]: {
-        description: String(fields.get('description') ?? '').trim(), contact: String(fields.get('note') ?? '').trim(),
-      } }))
-      demo.setNotice('Demo farm profile saved.')
+      void demo.act.saveFarmSettings(farm, String(fields.get('description') ?? '').trim(), String(fields.get('note') ?? '').trim())
     }}>
       <label className="field">Farm description<textarea name="description" maxLength={230} rows={4}
-        defaultValue={demo.farmSettings[farm]?.description ?? farmProfiles[farm].description} /></label>
-      <label className="field">Fictional operations note<textarea name="note" maxLength={140} rows={2} defaultValue={demo.farmSettings[farm]?.contact} /></label>
+        defaultValue={demo.farmSettings[farm]?.description ?? farmProfile(demo, farm).description} /></label>
+      <label className="field">Contact or operations note<textarea name="note" maxLength={140} rows={2} defaultValue={demo.farmSettings[farm]?.contact} /></label>
       <button className="button">Save farm profile</button>
     </form>
   </>
@@ -57,7 +54,7 @@ export function FarmAnalytics({ demo, farm, view }: { demo: Demo; farm: string; 
     ['Membership revenue', data.revenue.memberships], ['Product sales', data.revenue.sales], ['Experience revenue', data.revenue.experiences],
   ]
   const giving: [string, number][] = [
-    ['Allocated · awaiting processing', data.donationGrams('Allocated')], ['Processing', data.donationGrams('Processing')], ['Distributed in demo', data.donationGrams('Completed')],
+    ['Allocated · awaiting processing', data.donationGrams('Allocated')], ['Processing', data.donationGrams('Processing')], ['Distributed', data.donationGrams('Completed')],
   ]
   const completedDonations = data.donations.filter(item => item.donation.status === 'Completed')
   const title = view === 'revenue' ? 'Revenue' : view === 'impact' ? 'Community Impact' : 'Reports'
@@ -79,7 +76,7 @@ export function FarmAnalytics({ demo, farm, view }: { demo: Demo; farm: string; 
       {view !== 'revenue' && <section className="tile"><h2>Donated produce by stage</h2>
         {drawChart(giving, weight)}
         <p><strong>{weight(completedDonations.reduce((sum, item) => sum + item.donation.supportGrams, 0))}</strong> directed to demo food support · <strong>{weight(completedDonations.reduce((sum, item) => sum + item.donation.saleGrams, 0))}</strong> routed through the demo marketplace.</p>
-        <p>Completed donations are recorded only in the simulation. Distribution can be planned as direct food support or potential marketplace sales, subject to approved operational agreements.</p>
+        <p>Completed donations are confirmed by the farm. In demo sandboxes they are simulated. Distribution can be planned as direct food support or potential marketplace sales, subject to approved operational agreements.</p>
       </section>}
       {view === 'revenue' && <p className="tile member-section">Donated produce is tracked separately. <a className="text-link" href="#/farmer/harvest/giving">Review giving →</a></p>}
     </div>

@@ -22,11 +22,9 @@ function Allocation({ entry, close, demo }: { entry: MemberHarvest; close: () =>
   const [fulfilment, setFulfilment] = useState<Fulfilment>('Farm collection')
   const { familyGrams, givingGrams } = splitHarvest(batch.grams, percent)
   return <Dialog title={`Collect harvest · ${projectName(project, membership)}`} close={close}>
-    <form className="form-stack" onSubmit={event => {
+    <form className="form-stack" onSubmit={async event => {
       event.preventDefault()
-      demo.allocateHarvest(batch.id, percent, fulfilment)
-      demo.setNotice(`Batch ${batch.id} allocated. Follow its progress in My Orders.`)
-      close()
+      if (await demo.act.allocate(batch.id, percent, fulfilment)) close()
     }}>
       <p>{harvestProduct(project)} · Batch {batch.id} · {weight(batch.grams)} available</p>
       <div className="harvest-split-summary" aria-live="polite">
@@ -42,8 +40,8 @@ function Allocation({ entry, close, demo }: { entry: MemberHarvest; close: () =>
           <button key={value} type="button" className={`button small ${percent === value ? '' : 'secondary'}`}
             aria-pressed={percent === value} onClick={() => setPercent(value)}>{label}</button>)}
       </div>
-      {!!familyGrams && <Select label="Simulated fulfilment" value={fulfilment} options={fulfilments} change={value => setFulfilment(value as Fulfilment)} />}
-      <p className="hint">This demo records your choice for this batch. The farm manages any donated share.</p>
+      {!!familyGrams && <Select label="Fulfilment" value={fulfilment} options={fulfilments} change={value => setFulfilment(value as Fulfilment)} />}
+      <p className="hint">Your choice is saved for this batch and sent to the farm, which manages any donated share.</p>
       <button className="button">Confirm harvest allocation</button>
     </form>
   </Dialog>
@@ -88,7 +86,7 @@ export function MemberHarvestPage({ demo, selection }: { demo: Demo; selection?:
       {filters.map(item => <button className={`button small ${filter === item ? '' : 'secondary'}`} key={item}
         aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
     </div>
-    {visible.length === 0 && <p className="tile">No demo batches match this filter.</p>}
+    {visible.length === 0 && <p className="tile">No batches match this filter.</p>}
     <div className="project-grid">
       {visible.map(entry => <HarvestCard key={entry.batch.id} entry={entry} open={() => setSelectId(entry.batch.id)} />)}
     </div>
@@ -110,10 +108,10 @@ function HistoryItem({ entry, donationOnly }: {
     <div><strong>{projectName(project, membership)}</strong><p>{harvestProduct(project)} · {project.farm} · {batch.id}</p></div>
     {!donationOnly && <div>
       <strong>{allocation.fulfilment ?? 'Community giving only'}</strong>
-      {!!allocation.familyGrams && <p>{weight(allocation.familyGrams)} for your family{status === 'Completed' ? ' · Received in demo' : ''}</p>}
+      {!!allocation.familyGrams && <p>{weight(allocation.familyGrams)} for your family{status === 'Completed' ? ' · Received' : ''}</p>}
     </div>}
     {!!allocation.givingGrams && <div><strong>{weight(allocation.givingGrams)} for giving</strong>
-      <p>{allocation.donation?.status === 'Completed' ? 'Distributed in demo' : allocation.donation?.status === 'Processing' ? 'Distribution in progress' : 'Awaiting distribution'}</p>
+      <p>{allocation.donation?.status === 'Completed' ? 'Distributed' : allocation.donation?.status === 'Processing' ? 'Distribution in progress' : 'Awaiting distribution'}</p>
     </div>}
     <span className="badge">{donationOnly ? allocation.donation?.status ?? 'Allocated' : status}</span>
   </li>
@@ -134,9 +132,9 @@ export function Impact({ demo }: { demo: Demo }) {
   const donations = entries.filter(({ batch }) => batch.allocation.givingGrams > 0)
   const totals = harvestTotals(entries.map(({ batch }) => batch))
   const projects = new Set(memberProjects(demo.memberships, demo.catalogue).map(({ project }) => project.id))
-  return <><PageHeading title="My Impact" description="Track your participation and harvest outcomes in the simulation." />
+  return <><PageHeading title="My Impact" description="Track your participation and harvest outcomes, as confirmed by the farm." />
     <Stats values={[[weight(totals.received), 'Personal harvest received'], [weight(totals.giving), 'Allocated to giving'],
-      [weight(totals.distributed), 'Distributed in demo'], [Object.values(demo.bookings).filter(Boolean).length, 'Demo farm visits booked'],
+      [weight(totals.distributed), 'Distributed'], [Object.values(demo.bookings).filter(Boolean).length, 'Farm visits booked'],
       [projects.size, 'Supported projects']]} />
     <section className="member-section"><h2>Donation history</h2>
       <p>The farm or platform coordinates direct food support or potential marketplace sales for farm sustainability and authorised charitable programmes. Members receive no financial returns.</p>

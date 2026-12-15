@@ -16,15 +16,9 @@ export function FarmHarvest({ demo, farm }: { demo: Demo; farm: string }) {
     setDraft({ id: `${projectId}-${String(sequence).padStart(2, '0')}`, projectId, grams: 0, status: 'Growing' })
   }
 
-  function saveBatch(batch: PlannedHarvest) {
-    demo.setHarvests(previous => {
-      const existing = previous.find(item => item.id === batch.id)
-      if (!existing) return editing ? previous : [...previous, batch]
-      if (!editing || isAllocated(existing)) return previous
-      return previous.map(item => item.id === batch.id ? batch : item)
-    })
-    demo.setNotice('Demo harvest batch saved.')
-    setDraft(undefined)
+  async function saveBatch(batch: PlannedHarvest) {
+    const ok = await demo.act.saveBatch({ id: editing ? batch.id : undefined, projectId: batch.projectId, grams: batch.grams, status: batch.status })
+    if (ok) setDraft(undefined)
   }
 
   return <><h2>Farm batches</h2><p>Prepare available harvest before members allocate it.</p>
@@ -40,17 +34,17 @@ export function FarmHarvest({ demo, farm }: { demo: Demo; farm: string }) {
         <button className="button small secondary" aria-label={`Add batch for ${project.name}`} onClick={() => newBatch(project.id)}>Add batch</button>
       </Tile>
     )}</div>
-    {draft && <Dialog title={editing ? 'Edit simulated harvest batch' : 'Add simulated harvest batch'} close={() => setDraft(undefined)}>
+    {draft && <Dialog title={editing ? 'Edit harvest batch' : 'Add harvest batch'} close={() => setDraft(undefined)}>
       <form className="form-stack" onSubmit={event => {
         event.preventDefault()
         const form = new FormData(event.currentTarget)
-        saveBatch({ ...draft, grams: Math.round(Number(form.get('weight')) * 1000) })
+        void saveBatch({ ...draft, grams: Math.round(Number(form.get('weight')) * 1000) })
       }}>
         <p>{draft.id}</p>
         <label className="field">Harvest weight (kg)<input type="number" name="weight" min={draft.status === 'Ready to collect' ? '0.001' : '0'} max="500"
           step="0.001" required defaultValue={draft.grams / 1000} /></label>
         <Select label="Status" options={harvestStages} value={draft.status} change={status => setDraft({ ...draft, status: status as HarvestStage })} />
-        <button className="button">Save demo batch</button>
+        <button className="button">Save batch</button>
       </form>
     </Dialog>}
   </>

@@ -7,7 +7,6 @@ import { Donations } from '../components/farmer/Donations'
 import { FarmerMap, FarmProjects } from '../components/farmer/Projects'
 import { FarmOrders, FarmProducts } from '../components/farmer/Commerce'
 import { FarmAnalytics, FarmOverview, FarmSettings } from '../components/farmer/Overview'
-import { farms } from '../data/demo'
 import { farmData } from '../data/farm'
 import type { Demo } from '../data/useDemo'
 import { PageHeading } from '../layouts/Portal'
@@ -29,22 +28,21 @@ function FarmUpdates({ demo, farm }: { demo: Demo; farm: string }) {
   const [open, setOpen] = useState(false)
   const updates = demo.updates.filter(item => item.farm === farm)
   return <><div className="farmer-section-heading"><h2>Care updates</h2>
-      <button className="button secondary small" onClick={() => setOpen(true)}>Write demo update</button></div>
-    {updates.length ? <ul className="farmer-list">{updates.map((item, index) => <li key={index}>
+      <button className="button secondary small" onClick={() => setOpen(true)}>Write update</button></div>
+    {updates.length ? <ul className="farmer-list">{updates.map((item, index) => <li key={item.id ?? index}>
       <div><strong>{item.title}</strong><p>{item.message}</p></div>
-    </li>)}</ul> : <p>No care updates for this demo farm yet.</p>}
-    {open && <Dialog title="Write a demo farm update" close={() => setOpen(false)}><form className="form-stack" onSubmit={event => {
+    </li>)}</ul> : <p>No care updates for this farm yet.</p>}
+    {open && <Dialog title="Write a farm update" close={() => setOpen(false)}><form className="form-stack" onSubmit={async event => {
       event.preventDefault()
       const values = new FormData(event.currentTarget)
       const title = String(values.get('title')).trim()
       const message = String(values.get('message')).trim()
       if (!title || !message) return
-      demo.setUpdates(previous => [{ farm, title, message }, ...previous])
-      demo.setNotice('Demo farm update published.'); setOpen(false)
+      if (await demo.act.publishUpdate(farm, title, message)) setOpen(false)
     }}>
       <label className="field">Title<input name="title" maxLength={70} required /></label>
       <label className="field">Growing note<textarea name="message" maxLength={260} rows={4} required /></label>
-      <button className="button">Publish demo update</button>
+      <button className="button">Publish update</button>
     </form></Dialog>}
   </>
 }
@@ -57,11 +55,11 @@ function FarmMembers({ demo, farm }: FarmView) {
         {family.length ? <ul className="farmer-list">{family.map(item => <li key={item.id}><div><strong>{item.name} · {item.cycle}</strong>
           <p>{projects.filter(project => item.plants.includes(project.id)).map(project => item.projectNames?.[project.id] ?? project.name).join(' · ') ||
             (item.planting ? `${item.planting.crop} · Planting planned` : 'Family access included')}</p></div></li>)}</ul> :
-          <p className="hint">No Family memberships for this demo farm yet.</p>}
+          <p className="hint">No Family memberships for this farm yet.</p>}
       </section>
       <section className="farmer-programme"><h2>Education Membership</h2><p>Groups taking part in guided visits and agricultural learning.</p>
         {education.length ? <ul className="farmer-list">{education.map(item => <li key={item.id}><strong>{item.name}</strong></li>)}</ul> :
-          <p className="hint">No Education groups enrolled at this demo farm yet.</p>}
+          <p className="hint">No Education groups enrolled at this farm yet.</p>}
         <a className="text-link" href="#/farmer/experiences">Review farm visits →</a>
       </section>
     </div>
@@ -95,7 +93,10 @@ function HarvestAndGiving({ demo, farm, view }: FarmView & { view?: string }) {
 }
 
 export function Farmer({ page, view, demo }: { page: string; view?: string; demo: Demo }) {
-  const [farm, setFarm] = useState(farms[0])
+  const farms = demo.farms.filter(item => item.manageable).map(item => item.name)
+  const [selected, setFarm] = useState(farms[0])
+  const farm = farms.includes(selected) ? selected : farms[0]
+  if (!farm) return <PageHeading title="No farm yet" description="This account is not linked to a farm. Sign up as a farmer with the invite code to add your farm." />
   let content
   switch (page) {
     case 'farm': content = <MyFarm demo={demo} farm={farm} view={view} />; break
@@ -108,7 +109,7 @@ export function Farmer({ page, view, demo }: { page: string; view?: string; demo
     case 'settings': content = <FarmSettings demo={demo} farm={farm} />; break
     default: content = <FarmOverview demo={demo} farm={farm} />
   }
-  return <><div className="filters farm-filter"><Select label="Demo farm" value={farm} options={farms} change={setFarm} /></div>
+  return <>{farms.length > 1 && <div className="filters farm-filter"><Select label="Demo farm" value={farm} options={farms} change={setFarm} /></div>}
     <div key={`${farm}-${page}-${view ?? ''}`}>{content}</div>
   </>
 }

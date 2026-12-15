@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { harvestForMember, harvestTotals, weight } from '../../data/harvest'
-import { experiences } from '../../data/demo'
 import { memberProjects, projectName } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
 import { Icon } from '../UI'
@@ -11,7 +10,7 @@ import { ProjectCard } from './Projects'
 export function Overview({ demo }: { demo: Demo }) {
   const owned = memberProjects(demo.memberships, demo.catalogue)
   const totals = harvestTotals(harvestForMember(demo.harvests, demo.memberships, demo.catalogue).map(({ batch }) => batch))
-  const bookings = experiences.filter(item => demo.bookings[item.id] && demo.visitStatuses[item.id] !== 'Completed')
+  const bookings = demo.experiences.filter(item => demo.bookings[item.id] && demo.visitStatuses[item.id] !== 'Completed')
   const updates = demo.updates.filter(item => owned.some(({ project }) => project.farm === item.farm))
   const active = demo.memberships.filter(item => !item.gift)
   return <>
@@ -40,7 +39,7 @@ export function Overview({ demo }: { demo: Demo }) {
         <li key={index}><p className="eyebrow accent">{item.farm}</p><b>{item.title}</b><p>{item.message}</p></li>)}</ul></section>
       <section className="member-agenda">
         <h2>Upcoming visits</h2>
-        {bookings.length ? <ul className="member-timeline">{bookings.map(item => <li key={item.id}><b>{item.name}</b><p>{item.date} · {demo.bookings[item.id]} guests · {demo.visitStatuses[item.id] ?? 'Requested'}</p></li>)}</ul> : <p>No demo bookings yet. Guided visits can be reserved in advance.</p>}
+        {bookings.length ? <ul className="member-timeline">{bookings.map(item => <li key={item.id}><b>{item.name}</b><p>{item.date} · {demo.bookings[item.id]} guests · {demo.visitStatuses[item.id] ?? 'Requested'}</p></li>)}</ul> : <p>No bookings yet. Guided visits can be reserved in advance.</p>}
         <a className="text-link" href="#/member/experiences">Browse farm visits →</a>
         <h3>Community invitation</h3><p>Winter orchard tasting · 9 Jan 2027</p>
         <a className="text-link" href="#/member/events">Explore events and tastings →</a>
@@ -51,14 +50,13 @@ export function Overview({ demo }: { demo: Demo }) {
 
 export function Settings({ demo }: { demo: Demo }) {
   const [name, setName] = useState(demo.displayName)
-  return <><PageHeading title="Settings" description="Personalise the greeting in this fictional account. Changes last for this browser session until reload." />
+  return <><PageHeading title="Settings" description="Personalise the name shown on your account. Changes are saved to the server." />
     <form className="tile form-stack member-settings" onSubmit={event => {
       event.preventDefault()
-      demo.setDisplayName(name.trim() || 'Noor')
-      demo.setNotice('Demo settings saved.')
+      void demo.act.rename(name.trim() || demo.displayName)
     }}>
-      <label className="field">Fictional display name<input value={name} maxLength={32} onChange={event => setName(event.target.value)} /></label>
-      <button className="button">Save demo settings</button>
+      <label className="field">Display name<input value={name} maxLength={32} onChange={event => setName(event.target.value)} /></label>
+      <button className="button">Save settings</button>
     </form>
   </>
 }

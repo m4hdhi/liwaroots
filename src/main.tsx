@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Portal, navigation } from './layouts/Portal'
 import { useDemo } from './data/useDemo'
+import { JoinPage, RoleGate } from './components/Account'
 import { Login, PublicMarketplace } from './pages/Public'
 import { Landing } from './pages/Landing'
 import { Member } from './pages/Member'
@@ -52,18 +53,19 @@ function App() {
   }, [route, section, destination, legacyMarketplace, legacyFarmer])
 
   if (section === 'marketplace' || legacyMarketplace) return <PublicMarketplace demo={demo} />
+  if (section === 'join' && destination) return <JoinPage demo={demo} code={destination} />
   if (section === 'farmer') {
-    return <Portal role="farmer" page={destination || 'overview'} notice={demo.notice}>
+    return <RoleGate demo={demo} role="farmer"><Portal role="farmer" page={destination || 'overview'} demo={demo}>
       {!legacyFarmer && <Farmer page={destination || 'overview'} view={id} demo={demo} />}
-    </Portal>
+    </Portal></RoleGate>
   }
   if (section === 'member') {
     const page = navigation[section].some(([key]) => key === destination) ? destination : 'overview'
-    return <Portal role={section} page={page} notice={demo.notice}>
+    return <RoleGate demo={demo} role="member"><Portal role={section} page={page} demo={demo}>
       <Member key={page} page={page} id={id} demo={demo} />
-    </Portal>
+    </Portal></RoleGate>
   }
-  if (section === 'login') return <Login destination={navigation.member.some(([key]) => key === destination) ? destination : undefined} />
+  if (section === 'login') return <Login demo={demo} destination={navigation.member.some(([key]) => key === destination) ? destination : undefined} />
   return <Landing />
 }
 

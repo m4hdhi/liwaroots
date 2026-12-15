@@ -1,4 +1,4 @@
-import { experiences, farms } from './demo'
+import { farms } from './demo'
 import { canAllocate, isAllocated, weight } from './harvest'
 import type { Demo } from './useDemo'
 
@@ -6,6 +6,13 @@ export const farmProfiles: Record<string, { description: string; photo: string; 
   [farms[0]]: { description: 'A fictional Liwa grove growing date varieties and greenhouse crops along the dune edge.', photo: 'mission-farmer.webp', alt: 'A grower tending a date palm grove' },
   [farms[1]]: { description: 'An illustrative orchard and apiary linking seasonal fruit, beekeeping and guided activities.', photo: 'beehive.webp', alt: 'A beekeeper inspecting a honeycomb frame' },
   [farms[2]]: { description: 'A fictional orchard and garden growing figs, citrus and herbs in sandy beds.', photo: 'orchard.webp', alt: 'Fruit trees in a Liwa-inspired orchard' },
+}
+
+/** Profile photo and description for a farm: the fictional fixtures or a real farm from the server. */
+export function farmProfile(demo: Demo, farm: string) {
+  const info = demo.farms.find(item => item.name === farm)
+  const fallback = farmProfiles[farm] ?? { description: 'A Liwa farm on the Liwa Roots network.', photo: 'mission-farmer.webp', alt: 'A grower tending a date palm grove' }
+  return { description: info?.description || fallback.description, photo: info?.photo || fallback.photo, alt: info?.alt || fallback.alt }
 }
 
 export function farmData(demo: Demo, farm: string) {
@@ -16,7 +23,7 @@ export function farmData(demo: Demo, farm: string) {
     (item.planting?.farm === farm || item.plants.some(id => ids.has(id))))
   const education = demo.memberships.filter(item => item.programme === 'Education' && item.educationFarm === farm)
   const orders = demo.orders.filter(order => order.farm === farm)
-  const visits = experiences.filter(item => item.farm === farm && demo.bookings[item.id])
+  const visits = demo.experiences.filter(item => item.farm === farm && demo.bookings[item.id])
   const donations = batches.filter(isAllocated).flatMap(batch => batch.allocation.donation ? [{
     batch, donation: batch.allocation.donation,
     project: projects.find(project => project.id === batch.projectId)!,

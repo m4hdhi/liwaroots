@@ -14,8 +14,8 @@ export type Membership = {
 }
 export type OrderStatus = 'Pending' | 'Processing' | 'Completed'
 export type VisitStatus = 'Requested' | 'Confirmed' | 'Completed'
-export type Order = { id: number; status?: OrderStatus; items: { name: string; quantity: number }[]; total: number; farm: string }
-export type FarmUpdate = { farm: string; title: string; message: string }
+export type Order = { id: number; status?: OrderStatus; items: { name: string; quantity: number }[]; total: number; farm: string; customer?: string; createdAt?: string }
+export type FarmUpdate = { id?: number; farm: string; title: string; message: string; createdAt?: string }
 
 export const farms = ['Dune & Date Farm', 'Al Safa Growers', 'Sandstone Orchard']
 export const crops = ['Date palm', 'Pomegranate', 'Desert fig', 'Sidr', 'Citrus']

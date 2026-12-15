@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Dialog, Select } from '../UI'
 import { PageHeading, Tile } from '../../layouts/Portal'
-import { crops, farms, type Membership, type Plan } from '../../data/demo'
+import { crops, type Membership, type Plan } from '../../data/demo'
 import { participationFor } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
 
@@ -18,7 +18,9 @@ export function JoinProject({ demo, close, startPlan = 'Full plant', projectId, 
   const [plan, setPlan] = useState(startPlan)
   const [cycle, setCycle] = useState<Membership['cycle']>('Monthly')
   const [ids, setIds] = useState<string[]>([start?.id ?? demo.catalogue[0].id])
+  const farms = demo.farms.map(item => item.name)
   const [farm, setFarm] = useState(start?.farm ?? initialFarm ?? farms[0])
+  const [saving, setSaving] = useState(false)
   const [crop, setCrop] = useState(crops[0])
   const [name, setName] = useState('')
   const [gift, setGift] = useState(false)
@@ -30,21 +32,24 @@ export function JoinProject({ demo, close, startPlan = 'Full plant', projectId, 
   const selected = choices.filter(project => ids.includes(project.id))
 
   return <Dialog title={education ? 'Set up Education Membership' : 'Set up Family Membership'} close={close}>
-    <form className="form-stack" onSubmit={event => {
+    <form className="form-stack" onSubmit={async event => {
       event.preventDefault()
-      demo.setMemberships(previous => [...previous, {
-        id: Date.now(), name: name.trim() || (education ? 'Education Membership' : planting ? crop : selected[0]?.name ?? 'Family project'),
-        educationFarm: education ? farm : undefined, programme: education ? 'Education' : 'Family', plants: education || planting ? [] : selected.map(project => project.id),
-        projectNames: !education && multiple ? Object.fromEntries(selected.flatMap(project => {
-          const customName = projectNames[project.id]?.trim()
-          return customName ? [[project.id, customName]] : []
-        })) : undefined,
-        plan: education ? 'Education activities' : plan, cycle: education ? 'Annual' : cycle, gift: !education && gift,
-        planting: !education && planting ? { farm, crop } : undefined,
-      }])
-      demo.setNotice(education ? 'Demo Education Membership created. Group visits can be booked under Farm Visits.' :
-        gift ? 'Demo gift membership created.' : 'Demo Family Membership created.')
-      close()
+      setSaving(true)
+      const ok = await demo.act.createMembership({
+        programme: education ? 'Education' : 'Family', name: name.trim() || undefined,
+        ...(education ? { educationFarm: farm } : {
+          plan, cycle, gift,
+          projectIds: planting ? [] : selected.map(project => project.id),
+          ...(multiple ? { projectNames: Object.fromEntries(selected.flatMap(project => {
+            const customName = projectNames[project.id]?.trim()
+            return customName ? [[project.id, customName]] : []
+          })) } : {}),
+          ...(planting ? { planting: { farm, crop } } : {}),
+        }),
+      }, education ? 'Education Membership created. Group visits can be booked under Farm Visits.' :
+        gift ? 'Gift membership created.' : 'Family Membership created.')
+      setSaving(false)
+      if (ok) close()
     }}>
       {education ? <><p>For students and education groups. Includes practical learning, seasonal activities and group excursions by advance booking.</p><Select label="Education farm" value={farm} options={farms} change={setFarm} /></> : <>
         <Select label="Project participation" value={planLabels[plan]} options={options.map(option => planLabels[option])} change={label => {
@@ -74,18 +79,19 @@ export function JoinProject({ demo, close, startPlan = 'Full plant', projectId, 
           setProjectNames(previous => ({ ...previous, [project.id]: value }))
         }} />
       </label>)}
-      <label className="field">{education ? 'Fictional group name' : 'Custom project or group name'}
-        <input value={name} maxLength={45} onChange={event => setName(event.target.value)} placeholder="Optional fictional name" />
+      <label className="field">{education ? 'Group name' : 'Custom project or group name'}
+        <input value={name} maxLength={45} onChange={event => setName(event.target.value)} placeholder="Optional" />
       </label>
       {!education && <label className="check"><input type="checkbox" checked={gift} onChange={event => setGift(event.target.checked)} /> Make this a gift membership</label>}
-      <button className="button" disabled={!education && !planting && selected.length < (multiple ? 2 : 1)}>Create demo membership</button>
+      <button className="button" disabled={saving || (!education && !planting && selected.length < (multiple ? 2 : 1))}>Create membership</button>
+      <p className="hint">Membership is participation in a farm programme, not land ownership or an investment. No payment is collected in this pilot.</p>
     </form>
   </Dialog>
 }
 
 export function Memberships({ demo }: { demo: Demo }) {
   const [programme, setProgramme] = useState<'Family' | 'Education'>()
-  return <><PageHeading title="My Membership" description="Review your demo memberships and choose how to take part." />
+  return <><PageHeading title="My Membership" description="Review your memberships and choose how to take part." />
     <div className="membership-actions">
       <Tile title="Family Membership" detail="Monthly or annual project participation, harvest choices, guided family visits and community benefits." icon="palm">
         <button className="button small" onClick={() => setProgramme('Family')}>Add Family Membership</button>

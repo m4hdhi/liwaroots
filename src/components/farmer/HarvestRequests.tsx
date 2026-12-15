@@ -10,8 +10,7 @@ export function HarvestRequests({ demo, farm }: { demo: Demo; farm: string }) {
   const requests = batches.filter(isAllocated)
 
   function advance(id: string, from: 'Allocated' | 'Processing') {
-    demo.setHarvests(previous => previous.map(batch => batch.id === id && batch.status === from && batch.allocation.familyGrams > 0
-      ? { ...batch, status: from === 'Allocated' ? 'Processing' : 'Completed' } : batch))
+    void demo.act.advanceFulfilment(id, from)
   }
 
   return <section aria-label="Member harvest requests">
@@ -28,7 +27,7 @@ export function HarvestRequests({ demo, farm }: { demo: Demo; farm: string }) {
           <h2>{projectName(project, membership)}</h2><p>{project.variety}{project.category === 'Date palm' ? ' dates' : ''}</p>
           <dl className="farmer-request-split">
             <div><dt>For the family</dt><dd><strong>{weight(familyGrams)}</strong>{familyGrams > 0 && <span>{fulfilment} · {batch.status}</span>}</dd></div>
-            <div><dt>For the community</dt><dd><strong>{weight(givingGrams)}</strong>{donation && <span>{donation.status === 'Completed' ? 'Distributed in demo' : donation.status}</span>}</dd></div>
+            <div><dt>For the community</dt><dd><strong>{weight(givingGrams)}</strong>{donation && <span>{donation.status === 'Completed' ? 'Distributed' : donation.status}</span>}</dd></div>
           </dl>
           <div className="actions">
             {familyGrams > 0 && batch.status === 'Allocated' && <button className="button small" onClick={() => advance(batch.id, 'Allocated')}>Start family fulfilment</button>}

@@ -3,6 +3,7 @@ import { Icon } from '../components/UI'
 import { FarmMap, PlantPassport } from '../components/story/FarmStory'
 import { ClubPreview, GivingFlow, HarvestPreview } from '../components/story/Participation'
 import { StoryImage } from '../components/story/StoryImage'
+import { LiveImpact } from '../components/story/LiveImpact'
 import { storyPlants, type StoryPlant } from '../data/story'
 import { Header, PublicFooter } from './Public'
 import '../styles/story.css'
@@ -154,7 +155,7 @@ export function Landing() {
       <div className="wrap story-space story-split" data-reveal>
         <div><p className="eyebrow accent">PUBLIC MARKETPLACE</p><h2>Shop with the seasons.</h2></div>
         <div className="story-copy"><p>Explore dates, pantry goods and orchard produce from independent farms. A future marketplace could offer seasonal farm boxes, gift collections and institutional orders for schools and organisations.</p>
-          <p>Farms could offer home delivery or collection during a farm visit. Anyone can browse and try a simulated purchase without membership or login.</p>
+          <p>Farms offer home delivery or collection during a farm visit. Anyone can browse and order without membership or login, and pay the farm at collection or delivery.</p>
           <a className="button" href="#/marketplace">Browse the public marketplace <Icon name="arrow" size={18} /></a></div>
       </div>
     </section>
@@ -165,7 +166,7 @@ export function Landing() {
         <div className="story-copy"><p className="eyebrow accent">AGROTOURISM</p><h2>Spend a day in the grove.</h2>
           <p>Book guided farm visits in advance and use the family access included with membership. Join seasonal harvesting, help with planting or sit down for a tasting with a grower.</p>
           <p>Schools and education groups could arrange excursions around irrigation, crop cycles and farming in an arid climate.</p>
-          <a className="text-link" href="#/member/experiences">Explore the demo visits →</a></div>
+          <a className="text-link" href="#/member/experiences">Explore farm visits →</a></div>
       </div>
     </section>
 
@@ -189,12 +190,13 @@ export function Landing() {
           <div><dt>Community organisations</dt><dd>Explore ways to coordinate harvest giving through authorised partners.</dd></div>
         </dl>
       </div>
+      <div className="wrap"><LiveImpact /></div>
     </section>
 
     <section className="approach story-cta" id="start"><div className="wrap" data-reveal>
       <p className="eyebrow">TATWEER HACKATHON · TRACK 2</p><h2>See Liwa Roots in action.</h2>
-      <p>Explore either role or browse the public catalogue. The demo uses fictional farms, accounts and transactions. The photographs are generated illustrations of UAE farm life.</p>
-      <div className="actions"><a className="button light" href="#/member">Member demo <Icon name="arrow" size={17} /></a><a className="button light" href="#/farmer">Farmer demo <Icon name="arrow" size={17} /></a><a className="button glass" href="#/marketplace">Public marketplace <Icon name="arrow" size={17} /></a></div>
+      <p>Each demo opens a private sandbox with fictional farms, saved on our server for seven days, and you can open the other role on your phone. Growers and families can also create live accounts. The photographs are generated illustrations of UAE farm life.</p>
+      <div className="actions"><a className="button light" href="#/member">Member demo <Icon name="arrow" size={17} /></a><a className="button light" href="#/farmer">Farmer demo <Icon name="arrow" size={17} /></a><a className="button glass" href="#/marketplace">Public marketplace <Icon name="arrow" size={17} /></a><a className="button glass" href="#/login">Sign in or join <Icon name="arrow" size={17} /></a></div>
     </div></section>
   </main><PublicFooter /></>
 }

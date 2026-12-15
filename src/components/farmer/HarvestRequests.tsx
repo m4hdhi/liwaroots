@@ -17,7 +17,7 @@ export function HarvestRequests({ demo, farm }: { demo: Demo; farm: string }) {
     {requests.length ? <div className="farmer-requests">{requests.map(batch => {
       const project = projects.find(item => item.id === batch.projectId)!
       const membership = owned.find(item => item.project.id === project.id)?.membership
-      const { familyGrams, givingGrams, fulfilment, donation } = batch.allocation
+      const { familyGrams, givingGrams, fulfilment, donation, address, member, contact } = batch.allocation
       const photo = project.category === 'Beehive' ? 'honey.webp' : project.photo
       const alt = project.category === 'Beehive' ? 'A jar of Sidr honey and honeycomb' : project.alt
       return <article key={batch.id} className="farmer-request">
@@ -29,6 +29,8 @@ export function HarvestRequests({ demo, farm }: { demo: Demo; farm: string }) {
             <div><dt>For the family</dt><dd><strong>{weight(familyGrams)}</strong>{familyGrams > 0 && <span>{fulfilment} · {batch.status}</span>}</dd></div>
             <div><dt>For the community</dt><dd><strong>{weight(givingGrams)}</strong>{donation && <span>{donation.status === 'Completed' ? 'Distributed' : donation.status}</span>}</dd></div>
           </dl>
+          {member && <p className="hint">Member · <bdi>{member}</bdi>{contact && <> · <bdi>{contact}</bdi></>}</p>}
+          {fulfilment === 'Home delivery' && <p className="hint">Deliver to · {address ? <bdi>{address}</bdi> : 'No address was given with this request'}</p>}
           <div className="actions">
             {familyGrams > 0 && batch.status === 'Allocated' && <button className="button small" onClick={() => advance(batch.id, 'Allocated')}>Start family fulfilment</button>}
             {familyGrams > 0 && batch.status === 'Processing' && <button className="button small" onClick={() => advance(batch.id, 'Processing')}>Complete family fulfilment</button>}

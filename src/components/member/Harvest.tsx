@@ -6,6 +6,7 @@ import {
 } from '../../data/harvest'
 import { memberProjects, projectName } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
+import { AddressField, ContactField, demoDeliveryHint } from '../DeliveryFields'
 import { StoryImage } from '../story/StoryImage'
 import { Dialog, Select } from '../UI'
 
@@ -20,11 +21,21 @@ function Allocation({ entry, close, demo }: { entry: MemberHarvest; close: () =>
   const { batch, project, membership } = entry
   const [percent, setPercent] = useState(0)
   const [fulfilment, setFulfilment] = useState<Fulfilment>('Farm collection')
+  const [address, setAddress] = useState('')
+  const [contact, setContact] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [failed, setFailed] = useState(false)
   const { familyGrams, givingGrams } = splitHarvest(batch.grams, percent)
+  const delivery = familyGrams > 0 && fulfilment === 'Home delivery'
   return <Dialog title={<>Collect harvest · <bdi>{projectName(project, membership)}</bdi></>} close={close}>
     <form className="form-stack" onSubmit={async event => {
       event.preventDefault()
-      if (await demo.act.allocate(batch.id, percent, fulfilment)) close()
+      if (saving) return
+      setSaving(true)
+      const saved = await demo.act.allocate(batch.id, percent, { fulfilment, ...(delivery ? { address: address.trim(), contact: contact.trim() } : {}) })
+      setSaving(false)
+      if (saved) close()
+      else setFailed(true)
     }}>
       <p>{harvestProduct(project)} · Batch {batch.id} · {weight(batch.grams)} available</p>
       <div className="harvest-split-summary" aria-live="polite">
@@ -41,8 +52,14 @@ function Allocation({ entry, close, demo }: { entry: MemberHarvest; close: () =>
             aria-pressed={percent === value} onClick={() => setPercent(value)}>{label}</button>)}
       </div>
       {!!familyGrams && <Select label="Fulfilment" value={fulfilment} options={fulfilments} change={value => setFulfilment(value as Fulfilment)} />}
-      <p className="hint">Your choice is saved for this batch and sent to the farm, which manages any donated share.</p>
-      <button className="button">Confirm harvest allocation</button>
+      {delivery && <>
+        <AddressField value={address} change={setAddress} />
+        <ContactField value={contact} change={setContact} required />
+        {demo.session?.workspace.kind === 'demo' && <p className="hint">{demoDeliveryHint}</p>}
+      </>}
+      <p className="hint">Your choice is saved for this batch and sent to the farm, which manages any donated share.{delivery && ' The farm sees your name, address and contact.'}</p>
+      {failed && demo.notice && <p className="notice" role="alert">{demo.notice}</p>}
+      <button className="button" disabled={saving}>{saving ? 'Saving…' : 'Confirm harvest allocation'}</button>
     </form>
   </Dialog>
 }
@@ -109,6 +126,7 @@ function HistoryItem({ entry, donationOnly }: {
     {!donationOnly && <div>
       <strong>{allocation.fulfilment ?? 'Community giving only'}</strong>
       {!!allocation.familyGrams && <p>{weight(allocation.familyGrams)} for your family{status === 'Completed' ? ' · Received' : ''}</p>}
+      {allocation.address && <p>Deliver to · <bdi>{allocation.address}</bdi></p>}
     </div>}
     {!!allocation.givingGrams && <div><strong>{weight(allocation.givingGrams)} for giving</strong>
       <p>{allocation.donation?.status === 'Completed' ? 'Distributed' : allocation.donation?.status === 'Processing' ? 'Distribution in progress' : 'Awaiting distribution'}</p>

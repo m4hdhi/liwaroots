@@ -64,7 +64,7 @@ describe('demo sandbox walkthrough', () => {
 
   it('runs allocation, fulfilment and distribution across roles', async () => {
     const { member, farmer } = await sandbox()
-    const allocated = await call('POST', '/api/harvests/DD-017-01/allocate', { token: member, body: { percent: 50, fulfilment: 'Home delivery' } })
+    const allocated = await call('POST', '/api/harvests/DD-017-01/allocate', { token: member, body: { percent: 50, fulfilment: 'Home delivery', address: 'Villa 12, Madinat Zayed', contact: '+971500000001' } })
     expect(allocated.status).toBe(200)
     expect(batchOf(allocated.json.state, 'DD-017-01').allocation).toMatchObject({ familyGrams: 6000, givingGrams: 6000, fulfilment: 'Home delivery' })
 
@@ -91,6 +91,37 @@ describe('demo sandbox walkthrough', () => {
     expect((await call('POST', '/api/harvests/DD-026-01/allocate', { token: member, body: { percent: 0 } })).status).toBe(403)
     expect((await call('POST', '/api/harvests/AS-011-01/allocate', { token: member, body: { percent: 0 } })).status).toBe(409)
     expect((await call('POST', '/api/harvests/AS-H01-01/allocate', { token: member, body: { percent: 101 } })).status).toBe(400)
+  })
+
+  it('needs an address and contact to deliver a harvest share, and shows both to the farm', async () => {
+    const { member, farmer } = await sandbox()
+    const path = '/api/harvests/DD-017-01/allocate'
+    const address = 'Villa 12, Madinat Zayed', contact = '+971500000001'
+    const refused = async (body: Json) => {
+      const { status, json } = await call('POST', path, { token: member, body: { percent: 50, fulfilment: 'Home delivery', ...body } })
+      expect(status).toBe(400)
+      return json.error.code
+    }
+    expect(await refused({ contact })).toBe('delivery_address_required')
+    expect(await refused({ address: '          ', contact })).toBe('delivery_address_required')
+    expect(await refused({ address })).toBe('delivery_contact_required')
+    expect(batchOf((await call('GET', '/api/state', { token: member })).json.state, 'DD-017-01').status).toBe('Ready to collect')
+
+    const saved = await call('POST', path, { token: member, body: { percent: 50, fulfilment: 'Home delivery', address, contact } })
+    expect(saved.status).toBe(200)
+    expect(batchOf(saved.json.state, 'DD-017-01').allocation).toMatchObject({ fulfilment: 'Home delivery', address })
+    const farm = await call('GET', '/api/state', { token: farmer })
+    expect(batchOf(farm.json.state, 'DD-017-01').allocation).toMatchObject({ fulfilment: 'Home delivery', address, contact, member: 'Noor' })
+  })
+
+  it('stores no address for a harvest share that is collected or fully donated', async () => {
+    const details = { address: 'Villa 12, Madinat Zayed', contact: '+971500000001' }
+    for (const body of [{ percent: 0, fulfilment: 'Farm collection', ...details }, { percent: 100, fulfilment: 'Home delivery', ...details }, { percent: 100, fulfilment: 'Home delivery' }]) {
+      const { member, farmer } = await sandbox()
+      expect((await call('POST', '/api/harvests/DD-017-01/allocate', { token: member, body })).status).toBe(200)
+      const { allocation } = batchOf((await call('GET', '/api/state', { token: farmer })).json.state, 'DD-017-01')
+      for (const key of ['address', 'contact', 'member']) expect(allocation).not.toHaveProperty(key)
+    }
   })
 
   it('keeps sandboxes isolated', async () => {

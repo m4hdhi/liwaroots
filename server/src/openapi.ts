@@ -4,6 +4,7 @@ type Op = { summary: string; tag: string; auth?: 'member' | 'farmer' | 'any'; bo
 
 const obj = (properties: Record<string, unknown>, required: string[] = Object.keys(properties)) => ({ type: 'object', properties, required })
 const str = { type: 'string' }, int = { type: 'integer' }, num = { type: 'number' }, bool = { type: 'boolean' }
+const handover = { fulfilment: { type: 'string', enum: ['Home delivery', 'Farm collection'] }, address: { ...str, description: 'Required for home delivery' }, contact: { ...str, description: 'Phone or email. Required for home delivery' } }
 const from = (values: string[]) => obj({ from: { type: 'string', enum: values } })
 
 const operations: Record<string, Record<string, Op>> = {
@@ -18,8 +19,8 @@ const operations: Record<string, Record<string, Op>> = {
   '/api/state': { get: { summary: 'Workspace snapshot for the current role', tag: 'State', auth: 'any' } },
   '/api/events': { get: { summary: 'Server-Sent Events stream of workspace changes (?token=)', tag: 'State' } },
   '/api/memberships': { post: { summary: 'Join a Family or Education programme', tag: 'Member', auth: 'member', body: obj({ programme: { type: 'string', enum: ['Family', 'Education'] }, plan: str, cycle: str, gift: bool, name: str, projectIds: { type: 'array', items: str }, educationFarm: str, planting: obj({ farm: str, crop: str }) }, ['programme']) } },
-  '/api/harvests/{id}/allocate': { post: { summary: 'Split a ready batch between family use and community giving', tag: 'Member', auth: 'member', params: ['id'], body: obj({ percent: int, fulfilment: { type: 'string', enum: ['Home delivery', 'Farm collection'] } }) } },
-  '/api/orders': { post: { summary: 'Member checkout (one order per farm, server-priced)', tag: 'Member', auth: 'member', body: obj({ items: { type: 'array', items: obj({ listingId: str, quantity: int }) } }) } },
+  '/api/harvests/{id}/allocate': { post: { summary: 'Split a ready batch between family use and community giving', tag: 'Member', auth: 'member', params: ['id'], body: obj({ percent: int, ...handover }, ['percent']) } },
+  '/api/orders': { post: { summary: 'Member checkout (one order per farm, server-priced)', tag: 'Member', auth: 'member', body: obj({ items: { type: 'array', items: obj({ listingId: str, quantity: int }) }, ...handover }, ['items']) } },
   '/api/bookings/{experienceId}': {
     put: { summary: 'Book or change a farm visit (capacity enforced)', tag: 'Member', auth: 'member', params: ['experienceId'], body: obj({ seats: int }) },
     delete: { summary: 'Cancel an open booking', tag: 'Member', auth: 'member', params: ['experienceId'] },
@@ -39,7 +40,7 @@ const operations: Record<string, Record<string, Op>> = {
   '/api/orders/{id}/advance': { post: { summary: 'Advance an order', tag: 'Farmer', auth: 'farmer', params: ['id'], body: from(['Pending', 'Processing']) } },
   '/api/experiences/{id}/advance': { post: { summary: 'Confirm or complete bookings for an activity', tag: 'Farmer', auth: 'farmer', params: ['id'], body: from(['Requested', 'Confirmed']) } },
   '/api/public/marketplace': { get: { summary: 'Public catalogue (?workspace=live or a demo sandbox id)', tag: 'Public' } },
-  '/api/public/orders': { post: { summary: 'Guest checkout', tag: 'Public', body: obj({ workspace: str, items: { type: 'array', items: obj({ listingId: str, quantity: int }) }, name: str, contact: str }, ['items']) } },
+  '/api/public/orders': { post: { summary: 'Guest checkout', tag: 'Public', body: obj({ workspace: str, items: { type: 'array', items: obj({ listingId: str, quantity: int }) }, name: str, ...handover }, ['items']) } },
   '/api/public/impact': { get: { summary: 'Real activity figures for the live network and demo sandboxes', tag: 'Public' } },
   '/api/feedback': { post: { summary: 'Send tester feedback (rating 1–5)', tag: 'Public', body: obj({ rating: int, message: str, page: str }, ['rating']) } },
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ApiError, api, loadSession, saveSession, subscribe, swapRole, type Role, type Session, type Snapshot } from '../api/client'
 import type { Checkout, Product } from './demo'
-import type { Fulfilment } from './harvest'
+import type { Handover } from './harvest'
 import { memberProjects, type Project } from './projects'
 
 export type LoadStatus = 'idle' | 'loading' | 'ready' | 'error' | 'expired'
@@ -133,7 +133,7 @@ export function useDemo() {
   const act = {
     rename: (name: string) => run(() => api.rename(name), 'Display name saved.'),
     createMembership: (input: Record<string, unknown>, success: string) => run(() => api.createMembership(input), success),
-    allocate: (id: string, percent: number, fulfilment: Fulfilment) => run(() => api.allocate(id, percent, fulfilment), `Batch ${id} allocated. Follow its progress in My Orders.`),
+    allocate: (id: string, percent: number, handover: Handover) => run(() => api.allocate(id, percent, handover), `Batch ${id} allocated. Follow its progress in My Orders.`),
     book: (id: string, seats: number) => run(() => api.book(id, seats), 'Booking request sent to the farm.'),
     cancelBooking: (id: string) => run(() => api.cancelBooking(id), 'Booking cancelled.'),
     vote: (topic: 'crop' | 'product', choice: string) => run(() => api.vote(topic, choice), `Vote saved for ${choice}.`),

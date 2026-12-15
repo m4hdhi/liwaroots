@@ -13,7 +13,13 @@ type Allocation = {
   givingGrams: number
   donation?: Donation
   fulfilment?: Fulfilment
+  /** Home delivery only. The farm also sees who the share is for and how to reach them. */
+  address?: string
+  member?: string
+  contact?: string
 }
+/** How a family share is handed over. A home delivery needs an address and a contact. */
+export type Handover = { fulfilment: Fulfilment; address?: string; contact?: string }
 
 export type PlannedHarvest = Batch & { status: HarvestStage; allocation?: never }
 export type AllocatedHarvest = Batch & { status: 'Allocated' | 'Processing' | 'Completed'; allocation: Allocation }

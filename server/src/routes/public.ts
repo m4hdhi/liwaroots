@@ -43,8 +43,8 @@ export function publicRoutes(app: App, deps: Deps) {
       throw badRequest('Add your name and a phone number or email so the farm can arrange collection or delivery.')
     }
     const ids = placeOrders(db, workspace.id, input.items, asMember
-      ? { userId: user!.id, contact: input.contact }
-      : { userId: null, guestName: input.name || 'Guest', contact: input.contact }, input)
+      ? { userId: user!.id }
+      : { userId: null, guestName: input.name || 'Guest' }, input)
     record(db, events, workspace.id, 'order.placed', user?.id ?? null, { orders: ids.length, guest: !asMember })
     return c.json({ orderIds: ids, workspace }, 201)
   })

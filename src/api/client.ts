@@ -2,7 +2,7 @@
 // second tab keeps the same account; demo sandboxes also keep the counterpart role's token.
 
 import type { Checkout, Membership, Order, Product, VisitStatus } from '../data/demo'
-import type { Fulfilment, Harvest } from '../data/harvest'
+import type { Handover, Harvest } from '../data/harvest'
 import type { Project } from '../data/projects'
 
 const configured = (import.meta.env.VITE_API_URL as string | undefined)?.trim()
@@ -115,7 +115,7 @@ export const api = {
   // Mutations return the caller's fresh workspace snapshot.
   rename: (name: string) => request<{ state: Snapshot }>('PATCH', '/api/me', { name }),
   createMembership: (input: Record<string, unknown>) => request<{ state: Snapshot }>('POST', '/api/memberships', input),
-  allocate: (id: string, percent: number, fulfilment: Fulfilment) => request<{ state: Snapshot }>('POST', `/api/harvests/${encodeURIComponent(id)}/allocate`, { percent, fulfilment }),
+  allocate: (id: string, percent: number, handover: Handover) => request<{ state: Snapshot }>('POST', `/api/harvests/${encodeURIComponent(id)}/allocate`, { percent, ...handover }),
   order: (input: { items: { listingId: string; quantity: number }[] } & Omit<Checkout, 'name'>) =>
     request<{ state: Snapshot; orderIds: number[] }>('POST', '/api/orders', input),
   book: (experienceId: string, seats: number) => request<{ state: Snapshot }>('PUT', `/api/bookings/${encodeURIComponent(experienceId)}`, { seats }),

@@ -3,9 +3,9 @@ import { requireUser, type User } from '../auth.js'
 import { badRequest, body, conflict, forbidden, notFound } from '../errors.js'
 import { record } from '../events.js'
 import { ballots, categories, plantingCrops, projects as projectFixtures, projectTemplates } from '../fixtures.js'
-import { orderFields, placeOrders } from '../orders.js'
+import { handoverFields, orderFields, placeOrders, requireDeliveryDetails } from '../orders.js'
 import {
-  batchStatusAfterDonation, batchWeightError, canAllocate, fulfilments, harvestStages, maxSeats, nextBatchId, nextLifecycle,
+  batchStatusAfterDonation, batchWeightError, canAllocate, harvestStages, maxSeats, nextBatchId, nextLifecycle,
   nextOrderStatus, nextVisitStatus, participationFor, plans, splitHarvest, toFils,
 } from '../rules.js'
 import { manageableFarmIds, stateFor, type BatchRow } from '../state.js'
@@ -114,7 +114,7 @@ export function apiRoutes(app: App, deps: Deps) {
 
   app.post('/api/harvests/:id/allocate', async c => {
     const user = requireUser(c, db, 'member')
-    const input = await body(c, z.object({ percent: z.number().int().min(0).max(100), fulfilment: z.enum(fulfilments).default('Farm collection') }))
+    const input = await body(c, z.object({ percent: z.number().int().min(0).max(100), ...handoverFields }))
     const id = c.req.param('id')
     const row = batch(user, id)
     const owns = db.prepare(`SELECT 1 FROM memberships m JOIN membership_projects mp ON mp.membership_id = m.id
@@ -122,10 +122,13 @@ export function apiRoutes(app: App, deps: Deps) {
     if (!owns) throw forbidden('This batch is not part of your Family membership projects.')
     if (!canAllocate(row) || row.family_grams !== null) throw conflict('This batch is not ready to collect or was already allocated.', 'not_allocatable')
     const split = splitHarvest(row.grams, input.percent)
-    const changes = db.prepare(`UPDATE harvest_batches SET status = 'Allocated', family_grams = ?, giving_grams = ?, fulfilment = ?,
+    // A fully donated batch has no family share to hand over, so it needs no delivery details.
+    if (split.familyGrams > 0) requireDeliveryDetails(input)
+    const delivery = split.familyGrams > 0 && input.fulfilment === 'Home delivery'
+    const changes = db.prepare(`UPDATE harvest_batches SET status = 'Allocated', family_grams = ?, giving_grams = ?, fulfilment = ?, delivery_address = ?, delivery_contact = ?,
       donation_support_grams = ?, donation_sale_grams = ?, donation_status = ?, allocated_by = ?, allocated_at = ?, updated_at = ?
       WHERE workspace_id = ? AND id = ? AND status = 'Ready to collect' AND family_grams IS NULL`).run(
-      split.familyGrams, split.givingGrams, split.familyGrams > 0 ? input.fulfilment : null,
+      split.familyGrams, split.givingGrams, split.familyGrams > 0 ? input.fulfilment : null, delivery ? input.address : null, delivery ? input.contact : null,
       split.givingGrams ? split.givingGrams : null, split.givingGrams ? 0 : null, split.givingGrams ? 'Allocated' : null,
       user.id, new Date().toISOString(), new Date().toISOString(), user.workspace_id, id).changes
     if (changes !== 1) throw conflict('This batch was allocated a moment ago.', 'not_allocatable')
@@ -136,7 +139,7 @@ export function apiRoutes(app: App, deps: Deps) {
   app.post('/api/orders', async c => {
     const user = requireUser(c, db, 'member')
     const input = await body(c, z.object(orderFields))
-    const ids = placeOrders(db, user.workspace_id, input.items, { userId: user.id, contact: input.contact }, input)
+    const ids = placeOrders(db, user.workspace_id, input.items, { userId: user.id }, input)
     touch(user, 'order.placed', { orders: ids.length })
     return c.json({ ...respond(user), orderIds: ids }, 201)
   })

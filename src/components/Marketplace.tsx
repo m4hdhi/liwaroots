@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { money, type OrderFulfilment } from '../data/demo'
 import { fulfilments } from '../data/harvest'
 import type { Demo } from '../data/useDemo'
+import { AddressField, ContactField, demoDeliveryHint } from './DeliveryFields'
 import { ProductCatalog } from './ProductCatalog'
 import { Dialog, Select } from './UI'
 
@@ -50,13 +51,11 @@ export function Marketplace({ demo, heading, onOrder }: {
         onOrder(orderIds, fulfilment)
       }}>
         <Select label="Collection or delivery" value={fulfilment} options={fulfilments} change={value => setFulfilment(value as OrderFulfilment)} />
-        {delivery && <label className="field">Delivery address<textarea rows={3} value={buyer.address} minLength={8} maxLength={300} required dir="auto" autoComplete="street-address"
-          placeholder="Villa or building, street, area and city" onChange={event => setBuyer({ ...buyer, address: event.target.value })} /></label>}
+        {delivery && <AddressField value={buyer.address} change={address => setBuyer({ ...buyer, address })} />}
         {!asMember && <label className="field">Your name{needsName ? '' : ' (optional)'}<input value={buyer.name} maxLength={60} required={needsName} dir="auto" autoComplete="name"
           onChange={event => setBuyer({ ...buyer, name: event.target.value })} /></label>}
-        {(delivery || !asMember) && <label className="field">Phone or email{needsContact ? '' : ' (optional)'}<input value={buyer.contact} minLength={5} maxLength={120} required={needsContact} autoComplete="tel"
-          onChange={event => setBuyer({ ...buyer, contact: event.target.value })} /></label>}
-        {delivery && inDemo && <p className="hint">This is a demo, so use a made-up address and number.</p>}
+        {(delivery || !asMember) && <ContactField value={buyer.contact} required={needsContact} change={contact => setBuyer({ ...buyer, contact })} />}
+        {delivery && inDemo && <p className="hint">{demoDeliveryHint}</p>}
         {asMember && <p className="hint">Ordering as <bdi>{demo.session?.user.name}</bdi>. The farm sees your name{delivery ? ', address and contact' : ''}, and the order appears in My orders.</p>}
         <p className="hint">No online payment. The farm confirms your order and you pay at collection or delivery.</p>
         {failed && demo.notice && <p className="notice" role="alert">{demo.notice}</p>}

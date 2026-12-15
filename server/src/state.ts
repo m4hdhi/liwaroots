@@ -13,6 +13,7 @@ export type BatchRow = {
   id: string; project_id: string; grams: number; status: BatchStatus; family_grams: number | null; giving_grams: number | null
   fulfilment: string | null; donation_support_grams: number | null; donation_sale_grams: number | null
   donation_status: 'Allocated' | 'Processing' | 'Completed' | null; allocated_by: number | null
+  delivery_address: string | null; delivery_contact: string | null
 }
 
 /** Farms this farmer can operate. A demo farmer (farm_id NULL) runs every farm in the sandbox. */
@@ -38,7 +39,8 @@ export function projectsFor(db: DB, workspace: string, farmNames: Map<number, st
   }))
 }
 
-export function harvestView(row: BatchRow) {
+/** `memberName` is passed for the farm only: it sees who a delivery is for and how to reach them. */
+export function harvestView(row: BatchRow, memberName?: string) {
   const base = { id: row.id, projectId: row.project_id, grams: row.grams, status: row.status }
   if (row.family_grams === null || row.giving_grams === null) return base
   return {
@@ -48,6 +50,8 @@ export function harvestView(row: BatchRow) {
       givingGrams: row.giving_grams,
       ...(row.donation_status ? { donation: { supportGrams: row.donation_support_grams ?? 0, saleGrams: row.donation_sale_grams ?? 0, status: row.donation_status } } : {}),
       ...(row.fulfilment ? { fulfilment: row.fulfilment } : {}),
+      ...(row.delivery_address ? { address: row.delivery_address } : {}),
+      ...(row.delivery_address && memberName ? { member: memberName, contact: row.delivery_contact ?? undefined } : {}),
     },
   }
 }
@@ -105,11 +109,12 @@ export function stateFor(db: DB, user: User) {
 
   const allMemberships = db.prepare('SELECT * FROM memberships WHERE workspace_id = ? ORDER BY id').all(ws) as MembershipRow[]
   let memberships
-  let harvestRows: BatchRow[]
+  let harvests: ReturnType<typeof harvestView>[]
   let orders
   if (user.role === 'member') {
     memberships = allMemberships.filter(row => row.user_id === user.id).map(row => membershipView(db, row, farmNames))
-    harvestRows = db.prepare('SELECT * FROM harvest_batches WHERE workspace_id = ? AND (allocated_by IS NULL OR allocated_by = ?) ORDER BY position, rowid').all(ws, user.id) as BatchRow[]
+    harvests = (db.prepare('SELECT * FROM harvest_batches WHERE workspace_id = ? AND (allocated_by IS NULL OR allocated_by = ?) ORDER BY position, rowid').all(ws, user.id) as BatchRow[])
+      .map(row => harvestView(row))
     orders = ordersFor(db, 'o.workspace_id = ? AND o.user_id = ?', [ws, user.id], farmNames, false)
   } else {
     memberships = allMemberships.map(row => membershipView(db, row, farmNames)).filter(item => {
@@ -117,8 +122,10 @@ export function stateFor(db: DB, user: User) {
       return (row.education_farm_id && manageableSet.has(row.education_farm_id)) || (row.planting_farm_id && manageableSet.has(row.planting_farm_id)) ||
         item.plants.some(id => manageableSet.has(projectFarm.get(id) ?? -1))
     })
-    harvestRows = (db.prepare('SELECT * FROM harvest_batches WHERE workspace_id = ? ORDER BY position, rowid').all(ws) as BatchRow[])
+    const nameOf = db.prepare('SELECT name FROM users WHERE id = ?').pluck()
+    harvests = (db.prepare('SELECT * FROM harvest_batches WHERE workspace_id = ? ORDER BY position, rowid').all(ws) as BatchRow[])
       .filter(batch => manageableSet.has(projectFarm.get(batch.project_id) ?? -1))
+      .map(row => harvestView(row, row.delivery_address ? nameOf.get(row.allocated_by) as string | undefined : undefined))
     orders = manageable.length
       ? ordersFor(db, `o.workspace_id = ? AND o.farm_id IN (${manageable.map(() => '?').join(',')})`, [ws, ...manageable], farmNames, true)
       : []
@@ -162,7 +169,7 @@ export function stateFor(db: DB, user: User) {
     farmSettings: Object.fromEntries(farmRows.map(farm => [farm.name, { description: farm.description, contact: farm.contact }])),
     catalogue,
     memberships,
-    harvests: harvestRows.map(harvestView),
+    harvests,
     listings: listingsFor(db, ws, farmNames),
     orders,
     experiences,

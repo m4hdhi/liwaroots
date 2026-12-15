@@ -20,6 +20,12 @@ Record decisions with date, status, rationale and relevant changes. Proposed ite
 | 2026-12-10 | Farmer Portal Lite uses five primary destinations and preserves advanced screens and existing demo state | Approved |
 
 | 2026-12-10 | Release candidate feature freeze and approved Oasis mark for shared branding and favicon | Approved |
+| 2026-12-15 | Add a real backend at the user's request, superseding the frontend-only scope: Hono API, SQLite, bearer sessions and server-sent events in `server/` | Approved by the user |
+| 2026-12-15 | One-click demo sandboxes (7 days, fictional farms) alongside a permanent live network; farmer sign-up needs an invite code | Implemented |
+| 2026-12-15 | Writes are intent endpoints that check role, farm and current status; stale changes return 409 instead of overwriting | Implemented |
+| 2026-12-15 | No online payment: orders are paid at collection or delivery, membership fees are not charged; simulated steps stay labelled | Implemented |
+| 2026-12-15 | Farms keep name-based identifiers in the API for compatibility with existing screens; names are unique per workspace | Implemented |
+| 2026-12-15 | Shared projects are first-come per harvest batch; bookings are aggregated per visit and the farmer confirms all requests for a visit together | Implemented, revisit for pilot |
 
 ## Open items
-GitHub Pages and the live custom domain serve HTTPS. The Pages setting to enforce HTTPS is off. Production services and additional localization are outside the release scope.
+GitHub Pages and the live custom domain serve HTTPS. The Pages setting to enforce HTTPS is off. The production API URL must be set as the repository variable `VITE_API_URL`, and `FARMER_INVITE_CODE` must be set on the API host. Additional localization remains outside the release scope.

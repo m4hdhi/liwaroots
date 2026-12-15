@@ -3,7 +3,7 @@
 ## Project context
 - Tatweer Hackathon, Track 2: Community. Working product name: Liwa Roots.
 - Target preview: https://tatweer.pagik.eu (deployment not yet verified).
-- Build an interactive, static frontend prototype for community participation in Liwa's agriculture.
+- Build a working community platform for participation in Liwa's agriculture: a static React frontend (GitHub Pages) backed by the Liwa Roots API in `server/`.
 - Use `docs/PLAN.md` as the main implementation specification. Read `docs/PROGRESS.md` at the start of each new session and consult only relevant documents.
 - Product rationale: `docs/CONCEPT.md`; features: `docs/FEATURES.md`; visual direction: `docs/DESIGN.md`; decisions: `docs/DECISIONS.md`.
 
@@ -14,7 +14,7 @@
 - Use hash-based routing for static hosting; preserve direct navigation and refresh behavior.
 - Keep public landing, member portal and farmer portal separate while sharing common components.
 - Make relevant demo controls interactive using local state; localStorage is optional for non-sensitive demo preferences only.
-- Do not create backend services, real authentication, payments, bookings, donation processing, databases or live API integrations.
+- The API in `server/` (Hono, SQLite, bearer-token accounts, demo sandboxes, Server-Sent Events) is approved; see README. Do not add real payments, money transfers, donation processing or new external services without approval.
 - Do not build features outside the current task without approval.
 
 ## Resource efficiency

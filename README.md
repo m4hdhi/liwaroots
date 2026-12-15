@@ -9,7 +9,7 @@ Liwa Oasis, Al Dhafra, Abu Dhabi, UAE
 
 [**Open the live demo**](https://tatweer.pagik.eu) · [Try the public marketplace](https://tatweer.pagik.eu/#/marketplace) · [Follow the judge walkthrough](#demonstration-guide)
 
-Liwa Roots is a frontend prototype for an agricultural community in Liwa. Families can follow the progress of a farm project, receive or donate a share of available produce, and visit the farm. Growers can share updates and coordinate the simulated harvest from allocation to fulfilment.
+Liwa Roots is a working web app for an agricultural community in Liwa. Families can follow the progress of a farm project, receive or donate a share of available produce, order from farms and book visits. Growers share updates and move each harvest from allocation to fulfilment. A Node.js API stores everything and pushes changes live to every open screen, so a member on one phone and a grower on another see the same harvest move in real time.
 
 ![Illustrative view of date palm groves and golden dunes at Liwa Oasis](public/images/liwa-oasis.webp)
 
@@ -25,6 +25,9 @@ Liwa Roots is a frontend prototype for an agricultural community in Liwa. Famili
 - [Community impact](#community-impact)
 - [Screenshots](#screenshots)
 - [Technology stack](#technology-stack)
+- [Architecture](#architecture)
+- [API overview](#api-overview)
+- [Demo sandboxes and the live network](#demo-sandboxes-and-the-live-network)
 - [Running locally](#running-locally)
 - [Demonstration guide](#demonstration-guide)
 - [Prototype limitations](#prototype-limitations)
@@ -60,7 +63,7 @@ Date palms are the primary demonstration because of Liwa’s agricultural herita
 2. Choose a farm project that fits your interests.
 3. Follow its digital passport and the grower’s updates.
 4. When a seasonal batch is ready, claim the available share.
-5. Choose family use or community giving, or split the batch between the two. Select simulated home delivery or farm collection for any family share.
+5. Choose family use or community giving, or split the batch between the two. Select home delivery or farm collection for any family share; the farm sees the request at once.
 6. Explore guided visits, tastings and community voting.
 
 ```mermaid
@@ -96,19 +99,22 @@ flowchart TD
     Sale --> Support["Possible support for farms and authorised charitable programmes"]
 ```
 
-Family fulfilment and donation distribution progress independently in the demo. **My Impact** records a donation as distributed only after simulated distribution is confirmed.
+Family fulfilment and donation distribution progress independently. **My Impact** records a donation as distributed only after the farm confirms distribution (simulated in demo sandboxes).
 
 ## Platform features
 
-| Area | What works in the demo |
+| Area | What works |
 | --- | --- |
-| Public experience | Editorial landing page, interactive farm map, sample passport, harvest split preview and community poll |
+| Accounts | One-click private demo sandbox, member sign-up, farmer sign-up with an invite code, sign-in and sign-out |
+| Live collaboration | Server-sent events update every open screen; a QR code opens the other role of a sandbox on a second device |
+| Public experience | Editorial landing page, interactive farm map, sample passport, harvest split preview, community poll and live impact figures from the server |
 | Digital Farm Passports | Project identity, crop or production type, location, care notes, seasonal cycle and farm updates |
-| Public marketplace | Product filtering, shared cart and simulated guest checkout |
+| Public marketplace | Product filtering, cart, server-priced orders split per farm, guest orders with contact details (no online payment) |
 | Member Portal | Personal overview, project catalogue, Family and Education enrolment, harvest allocation, fulfilment history and impact totals |
 | Farmer Portal Lite | Overview, My Farm, Members, Harvest & Giving, and Farm Visits |
 | Farm operations | Project and care edits, harvest batch preparation, independent family fulfilment and donation coordination |
-| Visits and community | Simulated booking requests and confirmations, guided activities, tastings, and crop and product voting |
+| Visits and community | Booking requests with capacity limits, farm confirmations, guided activities, tastings, crop and product voting with live tallies |
+| Feedback | Rating and comment form in both portals, stored for pilot evidence |
 
 ## Community impact
 
@@ -121,7 +127,7 @@ Family fulfilment and donation distribution progress independently in the demo. 
 | Community organisations | Explore ways to coordinate donated produce with food support priorities. |
 | Liwa and the wider Al Dhafra region | Strengthen connections around agricultural heritage, local food and farm visits. |
 
-The impact view reports activity performed in the simulation. These benefits remain intended outcomes.
+The landing page shows counts recorded by the server (people who tried the app, harvests shared, produce allocated to giving, tester ratings). Demo figures come from sandboxes with fictional farms. The benefits above remain intended outcomes.
 
 ## Screenshots
 
@@ -139,61 +145,136 @@ Captured from the production build of the working prototype. The harvest request
 
 ## Technology stack
 
-- **React and TypeScript** for typed interface components and demo state.
-- **Vite** for development and the static production build. Relative asset paths and hash routing support GitHub Pages and direct links.
-- **CSS, SVG and local WebP assets** for the responsive interface, Oasis mark, farm map and imagery.
-- **GitHub Actions and GitHub Pages** for building and publishing the static site.
-
-The app is frontend-only. Both portals and the public marketplace share simulated data in the current browser tab. Farm edits, orders, booking confirmations and harvest outcomes can be seen across roles during the same session.
+- **React and TypeScript** for typed interface components. **Vite** for development and the static build. Relative asset paths and hash routing support GitHub Pages and direct links.
+- **Node.js 22, Hono and TypeScript** for the API in `server/`, with **zod** validation on every request.
+- **SQLite** (better-sqlite3, WAL mode) with numbered SQL migrations.
+- **Server-sent events** for live updates, **Vitest** for business-rule and flow tests, and a **Docker** image for deployment.
+- **GitHub Actions and GitHub Pages** for building and publishing the frontend.
 
 | Path | Purpose |
 | --- | --- |
 | `src/pages/` | Public, Member and Farmer route views |
-| `src/components/` | Shared UI and demo workflows |
-| `src/data/` | Fictional records, shared state and harvest lifecycle |
+| `src/components/` | Shared UI, workflows and account screens (`Account.tsx`) |
+| `src/api/` | Typed API client and session storage |
+| `src/data/` | Server-backed store (`useDemo.ts`), fixtures and harvest lifecycle helpers |
 | `src/styles/` | Design tokens and responsive layouts |
+| `server/src/` | API routes, business rules, auth, events and seeding |
+| `server/migrations/` | Database schema |
+| `server/test/` | API and rule tests |
 | `public/` | Local images, Oasis mark and `CNAME` |
 | `docs/` | Project decisions, image provenance and screenshots |
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser["React app (GitHub Pages)"] -->|"HTTPS JSON + bearer token"| API["Hono API (Docker)"]
+    API -->|"Server-sent events: change"| Browser
+    API --> DB[("SQLite /data/liwaroots.db")]
+```
+
+- Every write goes through an intent endpoint (allocate a harvest, advance an order, book a visit). The server checks the role, the farm and the current status, then returns the new state. The browser never edits shared data directly.
+- Status changes carry the status the user saw. If someone else moved it first, the server answers 409 and the screen refreshes instead of overwriting their change.
+- Each workspace has its own event channel. After a change, every open screen in that workspace refetches its state within a fraction of a second.
+- Passwords are hashed with scrypt. Sessions are random 32-byte tokens; only their SHA-256 hash is stored, and they expire after 30 days. Sign-in, sign-up and demo creation are rate limited.
+- Money is stored as integer fils and weights as integer grams. Prices always come from the server.
+
+## API overview
+
+Full schema at `/openapi.json`, interactive docs at `/docs`. All mutations return `{ state }`; errors are `{ error: { code, message } }`.
+
+| Area | Endpoints |
+| --- | --- |
+| Health | `GET /health` |
+| Sessions | `POST /api/auth/demo`, `POST /api/auth/demo/share`, `POST /api/auth/join`, `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/me`, `PATCH /api/me` |
+| State and live updates | `GET /api/state`, `GET /api/events?token=` (SSE) |
+| Member | `POST /api/memberships`, `POST /api/harvests/:id/allocate`, `POST /api/orders`, `PUT`/`DELETE /api/bookings/:experienceId`, `PUT /api/votes/:topic` |
+| Farmer | `PATCH /api/farm/settings`, `POST /api/farm/updates`, `POST`/`PATCH /api/projects`, `POST`/`PATCH /api/harvests`, `POST /api/harvests/:id/fulfilment/advance`, `PATCH /api/harvests/:id/donation`, `POST /api/harvests/:id/donation/advance`, `POST`/`PATCH /api/listings`, `POST /api/orders/:id/advance`, `POST /api/experiences/:id/advance` |
+| Public | `GET /api/public/marketplace`, `POST /api/public/orders`, `GET /api/public/impact`, `POST /api/feedback` |
+
+## Demo sandboxes and the live network
+
+| | Demo sandbox | Live network |
+| --- | --- | --- |
+| How to start | **Quick demo**, or open `#/member` or `#/farmer` | **Create account** or **Sign in** on `#/login` |
+| Data | A private copy of the three fictional farms, projects, harvests and orders | Real accounts; three illustrative farms are seeded and labelled as fictional |
+| Roles | One member and one grower who manages all sandbox farms; switch in place or scan the QR code on another device | Members join freely; growers need the farmer invite code and manage only their own farm |
+| Lifetime | Saved on the server for 7 days, then deleted | Permanent |
+| Badge | “Demo sandbox · until …” | “Live network” |
+
+Aggregate counts (sandboxes created, harvests shared, feedback ratings) are kept after a sandbox is deleted so the impact figures stay honest.
+
 ## Running locally
 
-Use Node.js 22.12 or newer.
+Use Node.js 22.12 or newer. Start the API first:
+
+```sh
+cd server
+cp .env.example .env   # then set FARMER_INVITE_CODE
+npm ci
+npm run dev            # http://localhost:8787, docs at /docs
+```
+
+In a second terminal, start the frontend. In development it calls `http://localhost:8787` unless `VITE_API_URL` is set.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Validate and preview the production build.
+Validate both parts:
 
 ```sh
-npm run typecheck
-npm run build
-npm run preview
+npm run typecheck && npm run build
+cd server && npm test && npm run typecheck && npm run build
 ```
 
-The build output is `dist/`. For contributors, `origin` is the team repository and `preview` is the deployment repository. The Pages jobs publish only from the preview repository’s `main` branch. The configured custom domain is `tatweer.pagik.eu`.
+Build and run the API container (the filesystem can be read-only apart from `/data` and `/tmp`):
+
+```sh
+cd server
+docker build -t liwaroots-api .
+docker run -p 8787:8787 -v liwaroots-data:/data -e FARMER_INVITE_CODE=change-me liwaroots-api
+```
+
+### Environment variables (API)
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `8787` | HTTP port |
+| `DATABASE_PATH` | `./data/liwaroots.db` (`/data/liwaroots.db` in Docker) | SQLite file |
+| `CORS_ORIGINS` | `https://tatweer.pagik.eu,http://localhost:5173,http://localhost:4173` | Allowed browser origins, comma-separated |
+| `FARMER_INVITE_CODE` | none | Required for farmer sign-up; farmer sign-up is closed when unset |
+| `PUBLIC_APP_URL` | `https://tatweer.pagik.eu` | Base for the QR and share links |
+| `TRUST_PROXY` | `0` | Set to `1` behind a load balancer so rate limits use the first `X-Forwarded-For` address |
+
+The frontend reads `VITE_API_URL` at build time. The Pages workflow passes the repository variable `vars.VITE_API_URL`.
+
+The frontend build output is `dist/`. For contributors, `origin` is the team repository and `preview` is the deployment repository. The Pages jobs publish only from the preview repository’s `main` branch. The configured custom domain is `tatweer.pagik.eu`.
 
 ## Demonstration guide
 
-No real credentials are required. Keep the journey in one browser tab so the Member and Farmer roles share the same demo state.
+No credentials are required. Best with a laptop and a phone.
 
-1. On the [landing page](https://tatweer.pagik.eu), explore the ecosystem and select **Sunrise** on the farm map. Open its passport.
-2. Choose **Open demo → Member → My Harvest**. Collect the ready Khalas date batch, choose **50/50**, select delivery or collection, and confirm.
-3. Choose **Switch demo role → Farmer → Harvest & Giving**. At **Dune & Date Farm**, start and complete the family fulfilment for Sunrise.
-4. In **Donation coordination**, choose the route for the donated share, start distribution and confirm simulated distribution.
-5. Switch back to Member. **My Orders** shows fulfilment. **My Impact** shows the personal harvest received and separates produce allocated to giving from produce distributed in the simulation.
+1. On the [landing page](https://tatweer.pagik.eu), explore the ecosystem and select **Sunrise** on the farm map. Open its passport. The **Community impact** section shows live figures from the server.
+2. Choose **Member demo**. A private sandbox is created in a second. Open **My Harvest**, collect the ready Khalas date batch, choose **50/50**, select delivery or collection, and confirm.
+3. Choose **Open on another device** at the top of the portal and scan the QR code with a phone. The phone opens the **Farmer** side of the same sandbox. (Or use **Switch to farmer** in the sidebar.)
+4. On the phone, open **Harvest & Giving** and start the family fulfilment for Sunrise. The laptop updates by itself.
+5. In **Donation coordination**, choose the route for the donated share, start distribution and confirm it.
+6. Back on the laptop, **My Orders** shows fulfilment and **My Impact** separates produce allocated to giving from produce distributed. Reload the page: everything is still there.
+7. Try the **Public marketplace**, a **Farm visit** booking (the farmer confirms it) and **Community voting**, then leave a rating in the feedback box.
 
 ## Prototype limitations
 
-- Farms, accounts, memberships, orders, bookings and donations are fictional or simulated. Farm photography is generated illustration. Screenshots show the actual prototype.
-- The demo does not collect payments, transfer funds, provide financial returns or perform real logistics. It has no production authentication or backend.
-- Reloading the page restores the sample data. There is no persistence across tabs, devices or sessions.
-- An operational pilot would require farmer validation, permissions, operational agreements and authorised community partnerships.
+- The three seeded farms and their records are fictional and labelled as such. Farm photography is generated illustration.
+- No online payment is collected: marketplace orders are paid to the farm at collection or delivery, membership fees are shown but not charged, and no financial returns are offered.
+- Delivery and donation distribution are recorded when the farm confirms them; in demo sandboxes they are simulated. No real logistics or charity partner is integrated yet.
+- There is no email verification or password reset yet. Farmer sign-up is gated by an invite code.
+- An operational pilot would require farmer validation, operational agreements and authorised community partnerships.
 
 ## Future roadmap
 
-Subject to pilot validation, potential next steps are farmer onboarding, a backend and secure authentication, live agricultural project tracking, payments, and delivery logistics. Further work could include authorised charitable and educational partnerships, Arabic and English localisation, and a pilot programme in Liwa.
+Subject to pilot validation, potential next steps are farmer onboarding, email verification and password reset, photo uploads for care notes, payments, and delivery logistics. Further work could include authorised charitable and educational partnerships, Arabic and English localisation, and a pilot programme in Liwa.
 
 ## Team and acknowledgements
 

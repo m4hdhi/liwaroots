@@ -181,6 +181,9 @@ dialog > .field, dialog > .actions, dialog > .button { margin-top: .75rem; }
   .portal-main { padding: .85rem 1rem 2rem; }
 }
 @media (max-width: 480px) {
+  .portal-top { flex-wrap: wrap; row-gap: .6rem; }
+  .portal-top > span { flex: 1 1 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .portal-session { flex: 1 1 100%; justify-content: flex-start; gap: .5rem; }
   .public-grid, .portal .card-grid, .public-market .card-grid { grid-template-columns: 1fr; }
   .public-nav > .button { white-space: nowrap; }
   .public-nav .brand { font-size: 1.35rem; }

@@ -20,8 +20,9 @@ export function Icon({ name, size = 24 }: { name: string; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
 
-export function Brand() {
-  return <a className="brand" href="#/" aria-label="Liwa Roots home"><img className="brand-mark" src={`${import.meta.env.BASE_URL}oasis-mark.svg`} width="37" height="37" alt="" /><span>Liwa Roots</span></a>
+/** `light` is the version for dark backgrounds. */
+export function Brand({ light = false }: { light?: boolean }) {
+  return <a className="brand" href="#/" aria-label="Liwa Roots home"><img className="brand-mark" src={`${import.meta.env.BASE_URL}oasis-mark${light ? '-light' : ''}.svg`} width="46" height="46" alt="" /><span>Liwa Roots</span></a>
 }
 
 export function Dialog({ title, children, close }: { title: ReactNode; children: ReactNode; close: () => void }) {

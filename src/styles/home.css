@@ -68,6 +68,15 @@
 .photo-band h2 { max-width: 14ch; font-size: clamp(2.4rem, 5.6vw, 4.9rem); }
 .photo-band p { margin-top: .9rem; max-width: 36ch; font-size: clamp(1.02rem, 1.6vw, 1.25rem); color: #f6ecd9; }
 .photo-band .button { margin-top: 1.3rem; }
+/* The film of one visit, right under the 3D story. */
+.film-band { min-height: clamp(480px, 56.25vw, min(88svh, 860px)); }
+.film-band > video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.film-band h2 { max-width: 13ch; text-wrap: balance; }
+.film-band p { max-width: 30ch; }
+.film-tools { position: absolute; right: 14px; bottom: 12px; display: flex; align-items: center; gap: .7rem; }
+.film-tools span { padding: .2rem .55rem; border-radius: 99px; font-size: .74rem; background: #17271cde; }
+.film-tools button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem 1.05rem; border-radius: 99px; border: 1px solid #fffaf080; background: #25382ce6; color: var(--ivory); font-size: .9rem; font-weight: 700; }
+.film-tools button:hover { background: var(--palm); }
 @keyframes band-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
 .crops-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: clamp(1.2rem, 2.6vw, 2rem); }
 .crop-window { overflow: hidden; }
@@ -93,6 +102,12 @@
   .photo-tiles { gap: .7rem; }
   .photo-tiles { grid-template-columns: minmax(0, 1fr); }
   .photo-band { min-height: 66vh; }
+  /* On phones the film sits above its message, so the text never covers the people. */
+  .film-band { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .film-band > video { position: static; height: auto; aspect-ratio: 1; object-position: 86% 50%; }
+  .film-band::after { display: none; }
+  .film-band .film-copy { order: 2; margin-inline: auto; padding-block: 1rem 2.6rem; }
+  .film-tools { position: static; order: 1; flex-direction: row-reverse; justify-content: space-between; margin: -56px 12px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .photo-band > img { animation: none; }

@@ -50,11 +50,20 @@ Common prompt prefix:
 
 > Photorealistic editorial landscape photograph, 3:2 crop, warm natural daylight, golden sand and olive greens, fictional Liwa Oasis UAE farm. No lettering, branding or watermarks.
 
-## Release candidate branding
+## Logo, banner and film
 
-`public/oasis-mark.svg` is an original vector drawn for Liwa Roots using the approved palm, sun and dunes concept. The same file is used for the header, portal sidebar, footer and SVG favicon.
+Added 16 December 2026. The team generated the picture, logo and film with AI tools, from prompts written for this project. They show a fictional farm and no real people or place.
 
-The eight WebP files in `docs/screenshots/` were captured from the working release candidate in Chromium at 1440 × 940 and optimised for the README. The Harvest & Giving screenshot records an allocation created in the demo browser session.
+| Asset | Source | Use |
+|---|---|---|
+| `public/oasis-mark.svg`, `public/oasis-mark-light.svg`, `public/favicon.svg` | AI-generated logo, traced to vector curves for this project. It replaces the earlier palm and dunes mark. | A date palm whose roots become people. The light version is for dark backgrounds, and the browser icon switches between both. |
+| `public/images/farm-visit.webp` | AI-generated picture, cropped to 16:9 | Still picture of the film. |
+| `public/video/farm-visit.mp4` | AI-generated film made from the same picture, 8 seconds, no sound | Plays once on the home page, labelled "AI-generated film". |
+| `public/images/share.jpg` | The same picture with the logo and headline | Preview picture for shared links. |
+
+## README screenshots
+
+The eight WebP files in `docs/screenshots/` were captured from the working app in Chromium at 1440 × 940 and optimised for the README. The Harvest & Giving screenshot records an allocation created in the demo browser session.
 
 ## 3D scene on the home page
 

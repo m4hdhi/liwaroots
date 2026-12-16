@@ -1,4 +1,4 @@
-<img src="public/oasis-mark.svg" alt="Liwa Roots Oasis mark" width="68" />
+<img src="public/favicon.svg" alt="Liwa Roots logo: a date palm whose roots become people" width="84" />
 
 # Liwa Roots
 
@@ -158,7 +158,7 @@ Captured from the production build of the working prototype. The harvest request
 | Member and farmer experience | |
 | --- | --- |
 | **Member Dashboard**<br>![Personalised Member overview with project and harvest summaries](docs/screenshots/member.webp) | **My Harvest**<br>![Ready Khalas dates and Sidr honey batches in the Member harvest catalogue](docs/screenshots/member-harvest.webp) |
-| **Farmer Dashboard**<br>![Farmer Portal Lite dashboard with photo, summary figures and five navigation destinations](docs/screenshots/farmer.webp) | **Harvest & Giving**<br>![Farmer harvest request showing separate family and community allocations](docs/screenshots/farmer-harvest.webp) |
+| **Farmer Dashboard**<br>![Farmer Portal Lite dashboard with photo, summary figures and the Farmer navigation](docs/screenshots/farmer.webp) | **Harvest & Giving**<br>![Farmer harvest request showing separate family and community allocations](docs/screenshots/farmer-harvest.webp) |
 
 ## Technology stack
 

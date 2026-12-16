@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/UI'
 import { FarmMap, PlantPassport } from '../components/story/FarmStory'
 import { ClubPreview, GivingFlow, HarvestPreview } from '../components/story/Participation'
+import { FilmBand } from '../components/story/FilmBand'
 import { RootsStory } from '../components/story/RootsStory'
 import { StoryImage } from '../components/story/StoryImage'
 import { LiveImpact } from '../components/story/LiveImpact'
@@ -82,6 +83,11 @@ export function Landing() {
   return <><Header /><main id="main-content" className="story" ref={main}>
     <RootsStory />
 
+    <FilmBand id="about" titleId="about-title" film="farm-visit.mp4" poster="farm-visit.webp"
+      label="Film: a farmer hands a basket of dates to a visiting family. They wave goodbye and walk home between rows of palms, past newly planted ones.">
+      <h2 id="about-title">Know who grows your dates.</h2><p>Liwa Roots brings farms, families and schools together all year.</p>
+    </FilmBand>
+
     <section className="wrap home-space" id="explore" aria-labelledby="explore-title">
       <h2 id="explore-title">What would you like to do?</h2>
       <div className="photo-tiles" data-reveal>{offerings.map(item => <a className="photo-tile" href={`#/story/${item.to}`} key={item.to}>
@@ -89,11 +95,6 @@ export function Landing() {
         <span><strong>{item.title}</strong><small>{item.text}</small></span>
         <i aria-hidden="true"><Icon name="arrow" size={19} /></i>
       </a>)}</div>
-    </section>
-
-    <section className="photo-band" id="about" aria-labelledby="about-title">
-      <img src={`${base}images/mission-farmer.webp`} alt="Illustration of a grower tending irrigation among date palms" width="1200" height="800" loading="lazy" decoding="async" />
-      <div className="wrap" data-reveal><h2 id="about-title">Know who grows your dates.</h2><p>Liwa Roots brings farms, families and schools together all year.</p></div>
     </section>
 
     <section className="home-space crops" id="crops" aria-labelledby="crops-title">
@@ -174,7 +175,7 @@ export function Landing() {
 
     <section className="approach story-cta" id="start"><div className="wrap" data-reveal>
       <h2>Try it yourself.</h2>
-      <p>Fictional farms, your own private demo. Photos are generated illustrations.</p>
+      <p>Fictional farms, your own private demo. Photos and film are AI-generated.</p>
       <div className="actions"><a className="button light" href="#/member">Member demo <Icon name="arrow" size={17} /></a><a className="button light" href="#/farmer">Farmer demo <Icon name="arrow" size={17} /></a><a className="button glass" href="#/login">Sign in or join <Icon name="arrow" size={17} /></a></div>
     </div></section>
   </main><PublicFooter /></>

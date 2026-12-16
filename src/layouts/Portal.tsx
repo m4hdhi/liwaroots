@@ -36,7 +36,7 @@ export function Portal({ role, page, demo, children }: { role: Role; page: strin
     aria-current={id === page || role === 'member' && page === 'passport' && id === 'projects' ? 'page' : undefined} onClick={() => setOpen(false)}><Icon name={icon} size={18} /> {label}</a>
   return <div className={`portal ${role}-portal`}>
     <aside className="sidebar">
-      <div className="sidebar-brand"><Brand /><button type="button" className="icon-button mobile-menu" aria-label="Toggle portal navigation" aria-expanded={open} aria-controls="portal-nav" onClick={() => setOpen(!open)}><Icon name="menu" /></button></div>
+      <div className="sidebar-brand"><Brand light /><button type="button" className="icon-button mobile-menu" aria-label="Toggle portal navigation" aria-expanded={open} aria-controls="portal-nav" onClick={() => setOpen(!open)}><Icon name="menu" /></button></div>
       <nav className={open ? 'side-nav expanded' : 'side-nav'} id="portal-nav" aria-label={`${role} navigation`}>
         {role === 'farmer' ? farmerLinks.map(navLink) : memberGroups.map(group => <div className="side-group" key={group.title}>
           <p className="eyebrow">{group.title}</p>{group.links.map(navLink)}

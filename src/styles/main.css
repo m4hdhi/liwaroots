@@ -53,24 +53,11 @@ svg { flex: 0 0 auto; vertical-align: middle; }
 .public-nav { width: min(1330px, calc(100% - 80px)); margin: auto; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .public-nav nav { display: flex; gap: clamp(1rem, 4vw, 2.7rem); font-size: .89rem; font-weight: 600; }
 .public-nav nav a:hover { text-decoration: underline; }
-.hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: clamp(540px, 68vh, 760px); color: #fffaf0; background-color: var(--oasis); background-image: linear-gradient(90deg, #182315e8, #24332476 59%, #28170e22), var(--oasis-photo); background-size: cover; background-position: center; }
-.hero::after { content: ''; position: absolute; z-index: -1; bottom: -1px; width: 100%; height: clamp(25px, 5vw, 66px); background: var(--ivory); clip-path: ellipse(68% 90% at 70% 100%); }
-.hero-content { width: min(1180px, calc(100% - 80px)); margin-inline: auto; padding-block: 76px clamp(110px, 13vh, 170px); animation: appear .65s ease-out both; }
-.hero h1 { font-size: clamp(3.6rem, 8vw, 7.1rem); line-height: .9; margin: 1.1rem 0 1.4rem; }
-.hero h1 em { color: var(--sand); font-weight: 400; }
-.hero p:not(.eyebrow) { max-width: 36rem; color: #fff9ed; font-size: clamp(1rem, 1.65vw, 1.15rem); }
-.hero .actions { margin-top: 1.6rem; }
 .section { padding-block: clamp(3.1rem, 7vw, 6.75rem); }
 .section > h2, .approach h2 { margin: .7rem 0 1.7rem; }
-.public-grid, .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.offer { position: relative; display: block; padding: 1.35rem 1.35rem 3rem; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); transition: transform .2s, background .2s; }
-.offer:hover { transform: translateY(-3px); background: #fff; }
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .feature-icon { display: inline-grid; place-items: center; border-radius: 50%; width: 46px; height: 46px; color: var(--oasis); background: #e8eadd; }
-.offer:nth-child(3n+2) .feature-icon { background: #f1e4cd; }
-.offer:nth-child(3n+3) .feature-icon { background: #f2e2d9; }
-.offer h3 { margin: .8rem 0 .5rem; }
-.offer p, .tile p { color: var(--muted); }
-.offer-arrow { position: absolute; bottom: 1rem; right: 1.3rem; }
+.tile p { color: var(--muted); }
 .approach { background: var(--oasis); color: var(--ivory); padding-block: clamp(3rem, 7vw, 6.5rem); border-radius: 35% 5% 0 0 / 12% 4% 0 0; }
 .approach h2 { max-width: 18ch; }
 .approach p:not(.eyebrow) { max-width: 52ch; color: #eee7d9; margin-bottom: 1.4rem; }
@@ -152,7 +139,6 @@ dialog > .field, dialog > .actions, dialog > .button { margin-top: .75rem; }
 .feedback { margin-top: 3rem; max-width: 640px; }
 .feedback h2 { font-size: 1.15rem; }
 .live-impact { margin-top: clamp(1.5rem, 4vw, 3rem); }
-.impact-band .live-impact .hint { color: inherit; opacity: .8; }
 .impact-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 1.4rem; }
 .impact-strip div { background: var(--surface); padding: 1.1rem; display: grid; gap: .2rem; }
 .impact-strip strong { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; color: var(--oasis); }
@@ -162,12 +148,9 @@ dialog > .field, dialog > .actions, dialog > .button { margin-top: .75rem; }
   .portal .card-grid, .public-market .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 740px) {
-  .wrap, .public-nav, .hero-content { width: calc(100% - 36px); }
+  .wrap, .public-nav { width: calc(100% - 36px); }
   .public-nav { min-height: 66px; }
   .public-nav nav { display: none; }
-  .hero { background-position: 60% center; }
-  .hero-content { padding-block: 54px 94px; }
-  .public-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .login { grid-template-columns: 1fr; }
   .login-photo { min-height: 220px; }
   .login-panel { padding: 1.5rem 1.15rem 3rem; }
@@ -184,7 +167,7 @@ dialog > .field, dialog > .actions, dialog > .button { margin-top: .75rem; }
   .portal-top { flex-wrap: wrap; row-gap: .6rem; }
   .portal-top > span { flex: 1 1 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .portal-session { flex: 1 1 100%; justify-content: flex-start; gap: .5rem; }
-  .public-grid, .portal .card-grid, .public-market .card-grid { grid-template-columns: 1fr; }
+  .portal .card-grid, .public-market .card-grid { grid-template-columns: 1fr; }
   .public-nav > .button { white-space: nowrap; }
   .public-nav .brand { font-size: 1.35rem; }
   .public-footer { align-items: start; justify-content: center; flex-direction: column; padding-block: 1rem; }

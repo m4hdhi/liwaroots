@@ -152,7 +152,7 @@ Captured from the production build of the working prototype. The harvest request
 
 | Public experience | |
 | --- | --- |
-| **Storytelling landing page**<br>![Liwa Roots landing page with the oasis hero](docs/screenshots/landing.webp) | **Interactive farm map**<br>![Isometric demo farm map with the Sunrise palm selected](docs/screenshots/map.webp) |
+| **Storytelling landing page**<br>![Liwa Roots landing page with the animated 3D farm](docs/screenshots/landing.webp) | **Interactive farm map**<br>![Isometric demo farm map with the Sunrise palm selected](docs/screenshots/map.webp) |
 | **Public marketplace**<br>![Browsable product catalogue and guest shopping cart](docs/screenshots/marketplace.webp) | **Digital Farm Passport**<br>![Sunrise passport with project details, seasonal cycle and care notes](docs/screenshots/passport.webp) |
 
 | Member and farmer experience | |

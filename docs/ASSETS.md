@@ -55,3 +55,10 @@ Common prompt prefix:
 `public/oasis-mark.svg` is an original vector drawn for Liwa Roots using the approved palm, sun and dunes concept. The same file is used for the header, portal sidebar, footer and SVG favicon.
 
 The eight WebP files in `docs/screenshots/` were captured from the working release candidate in Chromium at 1440 × 940 and optimised for the README. The Harvest & Giving screenshot records an allocation created in the demo browser session.
+
+## 3D scene on the home page
+
+| Asset | Source | Use |
+|---|---|---|
+| `src/three/roots-farm.ts`, `src/three/farm-kit.ts` | Original low-poly geometry built in code for Liwa Roots. No external model files are used. | Animated first screen showing a visit, a followed palm, a shared harvest and a return visit. The farm and people are fictional. |
+| `three` 0.187 | Bundled dependency under the MIT licence. | Draws the 3D scene. |

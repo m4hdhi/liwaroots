@@ -10,8 +10,6 @@ import { Farmer, farmerRedirects } from './pages/Farmer'
 import './styles/main.css'
 
 const currentRoute = () => window.location.hash.replace(/^#\/?/, '')
-const oasisPhoto = new URL(`${import.meta.env.BASE_URL}images/liwa-oasis.webp`, document.baseURI)
-document.documentElement.style.setProperty('--oasis-photo', `url("${oasisPhoto.href}")`)
 
 function App() {
   const [route, setRoute] = useState(currentRoute)
@@ -39,7 +37,8 @@ function App() {
     }
     const anchor = section === 'story' ? destination : section === 'explore' || section === 'about' ? section : undefined
     const target = anchor ? document.getElementById(anchor) : null
-    if (target?.matches('.story > section')) {
+    if (target?.matches('.story section, .story details')) {
+      if (target instanceof HTMLDetailsElement) target.open = true
       target.setAttribute('tabindex', '-1')
       target.focus({ preventScroll: true })
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches

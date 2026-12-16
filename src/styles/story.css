@@ -6,8 +6,6 @@
 }
 
 .story > section[id] { scroll-margin-top: 76px; }
-.story-space { padding-block: clamp(3.2rem, 8vw, 7.5rem); }
-.story-explore { padding-top: 0; }
 .story h2 { font-size: clamp(2.15rem, 4.7vw, 4.15rem); }
 .story .eyebrow + h2 { margin-top: .7rem; }
 .story-split {
@@ -16,8 +14,6 @@
   align-items: center;
   gap: clamp(1.5rem, 6.5vw, 6.75rem);
 }
-.mission .story-split { align-items: start; }
-.mission .story-copy > p:first-child { font-size: clamp(1.08rem, 2.2vw, 1.4rem); }
 .story-intro { max-width: 44rem; margin-bottom: clamp(1.4rem, 3vw, 2.5rem); }
 .story-intro > p:last-child, .story-copy > h2 + p { margin-top: 1rem; }
 .story-copy p + p { margin-top: .8rem; }
@@ -25,13 +21,9 @@
 .story-intro > p:last-child, .story-copy > p:not(.eyebrow), .editorial-list dd { color: var(--muted); }
 .story-copy > p:not(.eyebrow), .story-intro > p:last-child { max-width: 57ch; }
 .story-band { position: relative; }
-.dune-band { background: #f1e5cf; border-radius: 55% 14% 0 0 / 4% 2% 0 0; }
 .palm-band { background: var(--oasis); color: var(--ivory); border-radius: 18% 54% 0 0 / 2% 4% 0 0; }
 .palm-band .eyebrow { color: var(--sand); }
 .palm-band .story-intro > p:last-child { color: #eee7d9; }
-.harvest-band { background: #ebece1; border-radius: 50% 14% 0 0 / 4% 2% 0 0; }
-.visit-band { background: #f2e8d7; }
-.impact-band { background: #f0e3ce; border-radius: 38% 42% 0 0 / 4% 4% 0 0; }
 .story-cta h2 { max-width: none; }
 .story-cta { border-radius: 38% 0 0 0 / 8% 0 0 0; }
 
@@ -58,11 +50,6 @@
 .story-image { position: relative; margin: 0; overflow: hidden; background: var(--oasis); }
 .story-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .story-image figcaption { position: absolute; bottom: .65rem; left: .65rem; background: var(--oasis); color: var(--ivory); font-size: .72rem; padding: .35rem .65rem; border-radius: .4rem; }
-.story-panorama { height: clamp(225px, 35vw, 480px); }
-.story-panorama img { object-position: 50% 53%; }
-.mission-photo { height: clamp(240px, 36vw, 480px); margin-top: 2rem; border-radius: 1.4rem; }
-.mission-photo img { object-position: 50% 38%; }
-.membership-palm-photo, .club-photo { height: clamp(200px, 23vw, 300px); margin-top: 1.35rem; border-radius: 1.1rem; }
 .giving-photo { height: clamp(245px, 34vw, 430px); border-radius: 1.2rem; }
 .giving-flow .eyebrow { margin-bottom: .55rem; }
 .giving-steps { list-style: none; margin: 1.2rem 0 .75rem; padding: 0; }
@@ -71,8 +58,6 @@
 .giving-steps > li + li::before { position: absolute; content: '↓'; top: -1.5rem; left: 1.1rem; font-weight: 700; }
 .giving-steps ul { margin: .3rem 0 0; padding-left: 1.15rem; }
 .giving-steps p, .giving-steps li li { color: var(--muted); font-size: .9rem; }
-.visit-photo { height: clamp(280px, 34vw, 460px); border-radius: 48% 48% 1rem 1rem / 25% 25% 1rem 1rem; }
-.visit-photo img { object-position: 83% 65%; }
 
 .farm-map-layout {
   display: grid;
@@ -150,6 +135,8 @@
   min-width: 0;
 }
 .harvest-preview legend, .club-preview legend { font: clamp(1.3rem, 2.5vw, 1.8rem) var(--display); }
+.harvest-preview legend { float: left; width: 100%; margin-bottom: .3rem; }
+.harvest-preview legend + * { clear: both; }
 .harvest-chart { display: flex; border-radius: .4rem; overflow: hidden; height: .75rem; margin: .8rem 0 1.1rem; }
 .harvest-chart .receive { background: var(--palm); }
 .harvest-chart .donate { background: var(--clay); }
@@ -175,15 +162,9 @@
   .story-split, .farm-map-layout { grid-template-columns: minmax(0, 1fr); }
   .story-passport { grid-template-columns: 1fr; }
   .passport-photo { min-height: 190px; }
-  .visit-photo { height: clamp(230px, 58vw, 420px); }
   .farm-map-layout { gap: 0; }
 }
 @media (max-width: 480px) {
   .programme-cards { grid-template-columns: 1fr; }
   .editorial-list > div { grid-template-columns: 1fr; }
 }
-
-.ecosystem-section { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1rem, 4vw, 3rem); border-block: 1px solid var(--line); padding-block: clamp(1.2rem, 3vw, 2.2rem); margin-bottom: clamp(2rem, 6vw, 5rem); }
-.ecosystem-section h2 { font-size: clamp(1.65rem, 3vw, 2.6rem); }
-.ecosystem-section > p { color: var(--muted); }
-@media (max-width: 740px) { .ecosystem-section { grid-template-columns: 1fr; } }

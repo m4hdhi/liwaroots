@@ -23,6 +23,7 @@ Liwa Roots is a working web app for an agricultural community in Liwa. Families 
 - [Community giving model](#community-giving-model)
 - [Platform features](#platform-features)
 - [Community impact](#community-impact)
+- [Tested by real people](#tested-by-real-people)
 - [Screenshots](#screenshots)
 - [Technology stack](#technology-stack)
 - [Architecture](#architecture)
@@ -127,7 +128,23 @@ Family fulfilment and donation distribution progress independently. **My Impact*
 | Community organisations | Explore ways to coordinate donated produce with food support priorities. |
 | Liwa and the wider Al Dhafra region | Strengthen connections around agricultural heritage, local food and farm visits. |
 
-The landing page shows counts recorded by the server (people who tried the app, harvests shared, produce allocated to giving, tester ratings). Demo figures come from sandboxes with fictional farms. The benefits above remain intended outcomes.
+The landing page shows counts recorded by the server (demo sessions started, harvests shared, produce allocated to giving, tester ratings). Demo figures come from sandboxes with fictional farms. The benefits above remain intended outcomes.
+
+## Tested by real people
+
+Two friends of the team tested Liwa Roots in December 2026, in separate demo sessions on a desktop. Each completed all 6 tasks across the member and farmer sides.
+
+| | Tester 1 | Tester 2 |
+| --- | --- | --- |
+| Tasks completed | 6 of 6 | 6 of 6 |
+| Project followed | Desert fig, saved with an Arabic name | Medjool palm |
+| Demo order | AED 65 Sidr blossom honey, farm collection | AED 35 Khalas dates, home delivery |
+| Order updates seen by the member | Processing | Processing, then Completed |
+| Farm visit | One guest; the request reached the farm | Two guests; confirmed by the farm |
+
+**What we changed:** Arabic project names now display correctly, the label reads “1 guest”, and home delivery asks for an address and a contact. We then added the same address step to harvest shares.
+
+**Not tested yet:** a full run on a real phone, and use by a real farm. The orders were demos and no payment was taken.
 
 ## Screenshots
 
@@ -250,7 +267,7 @@ docker run -p 8787:8787 -v liwaroots-data:/data -e FARMER_INVITE_CODE=change-me 
 
 The frontend reads `VITE_API_URL` at build time. The Pages workflow passes the repository variable `vars.VITE_API_URL`.
 
-The frontend build output is `dist/`. For contributors, `origin` is the team repository and `preview` is the deployment repository. The Pages jobs publish only from the preview repository’s `main` branch. The configured custom domain is `tatweer.pagik.eu`.
+The frontend build output is `dist/`. A push to `main` in this repository builds and publishes the site through GitHub Pages. The configured custom domain is `tatweer.pagik.eu`.
 
 ## Demonstration guide
 

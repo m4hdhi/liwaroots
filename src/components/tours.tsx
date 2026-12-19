@@ -4,7 +4,7 @@ import { Tour, TourWelcome, rememberTour, tourSeen, type TourStep } from './Tour
 
 const homeSteps: TourStep[] = [
   { target: ['.roots-hero'], title: 'The idea', text: 'Visit a Liwa farm, follow your own palm, share the harvest and come back each season. Press a step to see it in 3D.', frame: { kind: 'sequence', arts: ['gate', 'palm', 'gift'] } },
-  { target: ['#about'], title: 'Meet the growers', text: 'A short film of one family visit. Press Play film to watch it.', frame: { kind: 'zoom', photo: 'farm-visit.webp' } },
+  { target: ['#about'], title: 'Meet the growers', text: 'A short film that shows what a family visit could look like. Press Play film to watch it.', frame: { kind: 'zoom', photo: 'farm-visit.webp' } },
   { target: ['#farm-map'], title: 'Follow a palm', text: 'Tap a plant on the 3D farm to meet it and read its diary.', frame: { kind: 'float', art: 'palm' }, corner: 'left' },
   { target: ['#harvest'], title: 'Share the harvest', text: 'Keep your share, give some to the community, or both. Try the slider.', frame: { kind: 'sequence', arts: ['dates', 'gift', 'family'] } },
   { target: ['#marketplace'], title: 'Buy from the farm', text: 'Anyone can order dates, honey and fresh produce. Pay the farm at collection or delivery.', frame: { kind: 'zoom', photo: 'marketplace-products.webp' } },

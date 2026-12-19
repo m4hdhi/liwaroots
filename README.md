@@ -307,7 +307,7 @@ No credentials are required. Best with a laptop and a phone.
 
 ## Prototype limitations
 
-- The three seeded farms and their records are fictional and labelled as such. Farm photography is generated illustration.
+- The three seeded farms and their records are fictional and labelled as such. [docs/ASSETS.md](docs/ASSETS.md) records where each picture comes from.
 - No online payment is collected: marketplace orders are paid to the farm at collection or delivery, membership fees are shown but not charged, and no financial returns are offered.
 - Delivery and donation distribution are recorded when the farm confirms them; in demo sandboxes they are simulated. No real logistics or charity partner is integrated yet.
 - There is no email verification or password reset yet. Farmer sign-up is gated by an invite code.

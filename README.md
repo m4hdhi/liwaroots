@@ -9,12 +9,15 @@ Liwa Oasis, Al Dhafra, Abu Dhabi, UAE
 
 [**Open the live demo**](https://tatweer.pagik.eu) · [Try the public marketplace](https://tatweer.pagik.eu/#/marketplace) · [Follow the judge walkthrough](#demonstration-guide)
 
+**Judges:** start with [JUDGES.md](JUDGES.md). It has a 3-minute walkthrough, the demo video, diagrams of how it works, what is new, and what is real and what is simulated.
+
 Liwa Roots is a working web app for an agricultural community in Liwa. Families can follow the progress of a farm project, receive or donate a share of available produce, order from farms and book visits. Growers share updates and move each harvest from allocation to fulfilment. A Node.js API stores everything and pushes changes live to every open screen, so a member on one phone and a grower on another see the same harvest move in real time.
 
 ![Illustrative view of date palm groves and golden dunes at Liwa Oasis](public/images/liwa-oasis.webp)
 
 ## Contents
 
+- [Changes since Milestone 3](#changes-since-milestone-3)
 - [The problem](#the-problem)
 - [Our solution](#our-solution)
 - [Agricultural ecosystem](#agricultural-ecosystem)
@@ -34,6 +37,26 @@ Liwa Roots is a working web app for an agricultural community in Liwa. Families 
 - [Prototype limitations](#prototype-limitations)
 - [Future roadmap](#future-roadmap)
 - [Team and acknowledgements](#team-and-acknowledgements)
+
+## Changes since Milestone 3
+
+Milestone 3 closed on 15 December. Since then:
+
+- **Agrotourism:**
+    - the home page now invites repeat visits: "A farm to come back to, every season.";
+    - visit, follow, share and return are shown as a cycle.
+- **Marketplace and farmer portal:**
+    - a redesigned public marketplace with category chips and product photos;
+    - a new farmer overview with today's to-dos.
+- **Website:**
+    - an animated 3D farm and 3D pictures instead of flat icons;
+    - brighter colours and bold Plus Jakarta Sans headings;
+    - a new logo and a farm visit film;
+    - guided tours of the website and both portals.
+- **Evidence:**
+    - real test results in this README;
+    - [JUDGES.md](JUDGES.md);
+    - a [demo video](https://tatweer.pagik.eu/video/liwa-roots-demo.mp4).
 
 ## The problem
 

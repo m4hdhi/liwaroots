@@ -26,17 +26,36 @@ export function PublicMarketplace({ demo }: { demo: Demo }) {
   const role = demo.session?.user.role
   const [placed, setPlaced] = useState<{ orderIds: number[]; fulfilment: OrderFulfilment }>()
   const orderNumbers = placed?.orderIds.map(id => `#${id}`).join(', ')
-  return <><Header portal={role ? `#/${role}` : undefined} /><main id="main-content" className="wrap section public-market">
+  return <><Header portal={role ? `#/${role}` : undefined} /><main id="main-content" className="wrap public-market">
     <Marketplace demo={demo} onOrder={(orderIds, fulfilment) => { demo.setNotice(''); setPlaced({ orderIds, fulfilment }) }}
+      empty={<><p>Farms list their dates, honey and seasonal produce here when a harvest is ready. Check back soon, or open the demo to see a full farm shop.</p>
+        <div className="actions"><a className="button" href={role ? `#/${role}` : '#/login'}>{role ? 'Back to my portal' : 'Open demo'} <Icon name="arrow" size={16} /></a></div></>}
       heading={cart => <>
-        <p className="eyebrow accent">{demo.session?.workspace.kind === 'demo' ? 'DEMO SANDBOX CATALOGUE' : 'LIWA FARM CATALOGUE'}</p>
-        <div className="market-heading"><h1>Public marketplace</h1>{cart}</div>
-        <p>Order directly from independent Liwa farms. No membership or login required. Farms marked as illustrative in this pilot are fictional.</p>
-        {placed && <p className="notice" role="status">
-          {placed.orderIds.length === 1 ? 'Order' : 'Orders'} {orderNumbers} sent to the farm for {placed.fulfilment === 'Home delivery' ? 'home delivery' : 'collection at the farm'}.
-          {' '}Keep the number for any questions. You pay at {placed.fulfilment === 'Home delivery' ? 'delivery' : 'collection'}; no online payment was taken.
-          {role === 'member' && <> <a className="text-link" href="#/member/orders">See my orders →</a></>}
-        </p>}
+        <header className="market-hero">
+          <div className="market-hero-copy">
+            <p className="eyebrow accent">{demo.session?.workspace.kind === 'demo' ? 'DEMO SANDBOX CATALOGUE' : 'LIWA FARM CATALOGUE'}</p>
+            <h1>Public marketplace</h1>
+            <p>Dates, honey and seasonal produce, straight from independent Liwa farms. No membership or login required.</p>
+            <ul className="market-promises">
+              <li><Icon name="building" size={18} /> Collect at the farm or get it delivered</li>
+              <li><Icon name="receipt" size={18} /> Pay the farm at collection or delivery</li>
+            </ul>
+            <div className="actions">{cart}</div>
+          </div>
+          <figure className="market-hero-photo">
+            <img src={`${import.meta.env.BASE_URL}images/marketplace-products.webp`} alt="Illustration of dates, figs, honey and a box of orchard fruit" width="1200" height="800" decoding="async" />
+            <figcaption>Illustration</figcaption>
+          </figure>
+        </header>
+        <p className="market-honesty">Farms marked as illustrative in this pilot are fictional. Product photos are AI-generated illustrations.</p>
+        {placed && <div className="market-placed" role="status">
+          <span className="feature-icon"><Icon name="receipt" size={21} /></span>
+          <p>
+            <strong>{placed.orderIds.length === 1 ? 'Order' : 'Orders'} {orderNumbers} sent to the farm for {placed.fulfilment === 'Home delivery' ? 'home delivery' : 'collection at the farm'}.</strong>
+            {' '}Keep the number for any questions. You pay at {placed.fulfilment === 'Home delivery' ? 'delivery' : 'collection'}; no online payment was taken.
+            {role === 'member' && <> <a className="text-link" href="#/member/orders">See my orders →</a></>}
+          </p>
+        </div>}
         {demo.notice && <p className="notice" role="status">{demo.notice}</p>}
       </>} />
     <section className="market-details">

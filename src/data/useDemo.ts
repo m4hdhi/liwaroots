@@ -6,6 +6,7 @@ import { memberProjects, type Project } from './projects'
 
 export type LoadStatus = 'idle' | 'loading' | 'ready' | 'error' | 'expired'
 type Result = { state: Snapshot }
+type MarketFarm = { name: string; fictional: boolean }
 
 const CART_KEY = 'liwa-roots-cart'
 
@@ -33,7 +34,7 @@ export function useDemo() {
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [status, setStatus] = useState<LoadStatus>(session ? 'loading' : 'idle')
   const [error, setError] = useState('')
-  const [publicListings, setPublicListings] = useState<Product[]>([])
+  const [publicMarket, setPublicMarket] = useState<{ listings: Product[]; farms: MarketFarm[]; loaded: boolean }>({ listings: [], farms: [], loaded: false })
   const [cart, setCartState] = useState<Record<string, number>>(readCart)
   const [notice, setNotice] = useState('')
   const token = session?.token
@@ -93,7 +94,8 @@ export function useDemo() {
   // Visitors without a session browse the live network's public marketplace.
   useEffect(() => {
     if (token) return
-    api.marketplace('live').then(result => setPublicListings(result.listings)).catch(() => setPublicListings([]))
+    api.marketplace('live').then(result => setPublicMarket({ listings: result.listings ?? [], farms: result.farms ?? [], loaded: true }))
+      .catch(() => setPublicMarket({ listings: [], farms: [], loaded: true }))
   }, [token])
 
   async function run(task: () => Promise<Result>, success?: string) {
@@ -157,7 +159,7 @@ export function useDemo() {
      * Resolves to the new order numbers (one per farm), or undefined when the order failed.
      */
     checkout: async ({ name, ...handover }: Checkout): Promise<number[] | undefined> => {
-      const listed = new Set((snapshot ? data.listings : publicListings).map(item => item.id))
+      const listed = new Set((snapshot ? data.listings : publicMarket.listings).map(item => item.id))
       const items = Object.entries(cart).filter(([id, quantity]) => quantity > 0 && listed.has(id)).map(([listingId, quantity]) => ({ listingId, quantity }))
       if (session?.user.role === 'member') {
         let orderIds: number[] = []
@@ -199,7 +201,11 @@ export function useDemo() {
     experiences: data.experiences,
     tallies: data.tallies,
     catalogue,
-    listings: snapshot ? data.listings : publicListings,
+    listings: snapshot ? data.listings : publicMarket.listings,
+    /** Farms behind the listings, with their fictional flag, for signed-in and guest visitors alike. */
+    marketFarms: (snapshot ? data.farms : publicMarket.farms) as MarketFarm[],
+    /** True until the listings for this visitor have loaded once. */
+    marketLoading: snapshot ? false : session ? status === 'loading' : !publicMarket.loaded,
     farmSettings: data.farmSettings,
     visitStatuses: data.visitStatuses,
     memberships: data.memberships,

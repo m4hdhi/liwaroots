@@ -153,12 +153,12 @@ Captured from the production build of the working prototype. The harvest request
 | Public experience | |
 | --- | --- |
 | **Storytelling landing page**<br>![Liwa Roots landing page with the animated 3D farm](docs/screenshots/landing.webp) | **Interactive farm map**<br>![Isometric demo farm map with the Sunrise palm selected](docs/screenshots/map.webp) |
-| **Public marketplace**<br>![Browsable product catalogue and guest shopping cart](docs/screenshots/marketplace.webp) | **Digital Farm Passport**<br>![Sunrise passport with project details, seasonal cycle and care notes](docs/screenshots/passport.webp) |
+| **Public marketplace**<br>![Farm shop with a photo header, category chips and product cards with illustrative photos](docs/screenshots/marketplace.webp) | **Digital Farm Passport**<br>![Sunrise passport with project details, seasonal cycle and care notes](docs/screenshots/passport.webp) |
 
 | Member and farmer experience | |
 | --- | --- |
 | **Member Dashboard**<br>![Personalised Member overview with project and harvest summaries](docs/screenshots/member.webp) | **My Harvest**<br>![Ready Khalas dates and Sidr honey batches in the Member harvest catalogue](docs/screenshots/member-harvest.webp) |
-| **Farmer Dashboard**<br>![Farmer Portal Lite dashboard with photo, summary figures and the Farmer navigation](docs/screenshots/farmer.webp) | **Harvest & Giving**<br>![Farmer harvest request showing separate family and community allocations](docs/screenshots/farmer-harvest.webp) |
+| **Farmer Dashboard**<br>![Farmer daily cockpit with a greeting, the farm photo and today's to-dos as action cards](docs/screenshots/farmer.webp) | **Harvest & Giving**<br>![Farmer harvest request showing separate family and community allocations](docs/screenshots/farmer-harvest.webp) |
 
 ## Technology stack
 

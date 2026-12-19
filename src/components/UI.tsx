@@ -25,11 +25,11 @@ export function Brand({ light = false }: { light?: boolean }) {
   return <a className="brand" href="#/" aria-label="Liwa Roots home"><img className="brand-mark" src={`${import.meta.env.BASE_URL}oasis-mark${light ? '-light' : ''}.svg`} width="46" height="46" alt="" /><span>Liwa Roots</span></a>
 }
 
-export function Dialog({ title, children, close }: { title: ReactNode; children: ReactNode; close: () => void }) {
+export function Dialog({ title, children, close, className }: { title: ReactNode; children: ReactNode; close: () => void; className?: string }) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   useEffect(() => { ref.current?.showModal() }, [])
-  return <dialog ref={ref} aria-labelledby={titleId} onCancel={close}>
+  return <dialog ref={ref} aria-labelledby={titleId} onCancel={close} className={className}>
     <div className="dialog-heading"><h2 id={titleId}>{title}</h2><button type="button" className="icon-button" onClick={close} aria-label="Close dialog">×</button></div>
     {children}
   </dialog>

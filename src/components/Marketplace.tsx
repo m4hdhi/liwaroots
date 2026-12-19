@@ -3,12 +3,14 @@ import { money, type OrderFulfilment } from '../data/demo'
 import { fulfilments } from '../data/harvest'
 import type { Demo } from '../data/useDemo'
 import { AddressField, ContactField, demoDeliveryHint } from './DeliveryFields'
-import { ProductCatalog } from './ProductCatalog'
-import { Dialog, Select } from './UI'
+import { ProductCatalog, ProductImage } from './ProductCatalog'
+import { Dialog, Icon, Select } from './UI'
 
-export function Marketplace({ demo, heading, onOrder }: {
+export function Marketplace({ demo, heading, empty, onOrder }: {
   demo: Demo
   heading: (cart: ReactNode) => ReactNode
+  /** Shown when no farm lists anything yet. */
+  empty?: ReactNode
   onOrder: (orderIds: number[], fulfilment: OrderFulfilment) => void
 }) {
   const [showCart, setShowCart] = useState(false)
@@ -25,16 +27,46 @@ export function Marketplace({ demo, heading, onOrder }: {
   const changeQuantity = (id: string, by: number) => demo.setCart(previous => ({ ...previous, [id]: Math.max(0, (previous[id] || 0) + by) }))
   const unavailable = items.some(item => item.available === false)
   const total = items.reduce((sum, item) => sum + item.price * demo.cart[item.id], 0)
-  const cart = <button className="button" onClick={() => { setFailed(false); setShowCart(true) }}>Cart ({items.reduce((sum, item) => sum + demo.cart[item.id], 0)})</button>
+  const count = items.reduce((sum, item) => sum + demo.cart[item.id], 0)
+  const farmCount = new Set(items.map(item => item.farm)).size
+  const fictional = new Set(demo.marketFarms.filter(farm => farm.fictional).map(farm => farm.name))
+  const cart = <button className="button cart-button" onClick={() => { setFailed(false); setShowCart(true) }}>
+    <Icon name="basket" size={18} /> Cart ({count}){count > 0 && <span className="cart-button-total">· {money(total)}</span>}
+  </button>
   return <>{heading(cart)}
-    <ProductCatalog products={demo.listings} action={item => <button className="button small secondary" onClick={() => {
-      changeQuantity(item.id, 1)
-      demo.setNotice(`${item.name} added to your cart.`)
-    }}>Add to cart</button>} />
-    {showCart && <Dialog title="Shopping cart" close={() => setShowCart(false)}>
-      {items.length === 0 && <p>Your cart is empty.</p>}
-      <ul className="cart-list">{items.map(item => <li key={item.id}><span>{item.name} × {demo.cart[item.id]}{item.available === false ? ' · Unavailable' : ''}</span><div className="actions"><button className="icon-button" aria-label={`Remove one ${item.name}`} onClick={() => changeQuantity(item.id, -1)}>−</button><button className="icon-button" disabled={item.available === false} aria-label={`Add one ${item.name}`} onClick={() => changeQuantity(item.id, 1)}>+</button></div></li>)}</ul>
-      <p><strong>Total {money(total)}</strong></p>
+    <ProductCatalog products={demo.listings} loading={demo.marketLoading} empty={empty} fictional={fictional} quantity={item => demo.cart[item.id] || 0}
+      action={item => <button className="button small" onClick={() => {
+        changeQuantity(item.id, 1)
+        demo.setNotice(`${item.name} added to your cart.`)
+      }}>Add to cart<span className="sr-only">: {item.name}</span></button>} />
+    {count > 0 && !showCart && <div className="cart-bar">
+      <p><strong>{count} {count === 1 ? 'item' : 'items'}</strong> · {money(total)}</p>
+      <button type="button" className="button small light" onClick={() => { setFailed(false); setShowCart(true) }}>View cart <Icon name="arrow" size={16} /></button>
+    </div>}
+    {showCart && <Dialog title="Shopping cart" className="cart-dialog" close={() => setShowCart(false)}>
+      {items.length === 0 && <div className="cart-empty">
+        <span className="feature-icon"><Icon name="basket" size={22} /></span>
+        <p><strong>Your cart is empty.</strong></p>
+        <p className="hint">Add dates, honey or seasonal produce from the farms.</p>
+        <button type="button" className="button small secondary" onClick={() => setShowCart(false)}>Browse products</button>
+      </div>}
+      {items.length > 0 && <ul className="cart-list">{items.map(item => <li key={item.id}>
+        <ProductImage product={item} className="cart-thumb" />
+        <div className="cart-line">
+          <strong><bdi>{item.name}</bdi></strong>
+          <span><bdi>{item.farm}</bdi> · {money(item.price)} each{item.available === false ? ' · Unavailable' : ''}</span>
+        </div>
+        <div className="cart-stepper">
+          <button type="button" className="icon-button" aria-label={`Remove one ${item.name}`} onClick={() => changeQuantity(item.id, -1)}>−</button>
+          <output aria-label={`${item.name} quantity`}>{demo.cart[item.id]}</output>
+          <button type="button" className="icon-button" disabled={item.available === false} aria-label={`Add one ${item.name}`} onClick={() => changeQuantity(item.id, 1)}>+</button>
+        </div>
+        <strong className="cart-line-total">{money(item.price * demo.cart[item.id])}</strong>
+      </li>)}</ul>}
+      {items.length > 0 && <div className="cart-summary">
+        <p><span>{count} {count === 1 ? 'item' : 'items'}{farmCount > 1 ? ` from ${farmCount} farms` : ''}</span><strong>Total {money(total)}</strong></p>
+        {farmCount > 1 && <p className="hint">Each farm receives its own order, so you get one order number per farm.</p>}
+      </div>}
       {items.length > 0 && <form className="form-stack" onSubmit={async event => {
         event.preventDefault()
         if (unavailable || placing) return

@@ -3,10 +3,10 @@ import { Icon } from '../UI'
 import type { Stage } from '../../three/farm-kit'
 
 const steps = [
-  { title: 'Visit', text: 'Meet a farm and its grower.' },
-  { title: 'Follow', text: 'Pick a palm and watch it grow.' },
-  { title: 'Share', text: 'Keep your dates or give some away.' },
-  { title: 'Return', text: 'Order again. Come back next season.' },
+  { title: 'Visit', text: 'Spend a first morning with a grower.' },
+  { title: 'Follow', text: 'Watch your palm change each season.' },
+  { title: 'Share', text: 'Keep each harvest or give some away.' },
+  { title: 'Return', text: 'Book your next visit: harvest, planting or a tasting.' },
 ]
 const stepTime = 7000
 const base = import.meta.env.BASE_URL
@@ -63,7 +63,7 @@ export function RootsStory() {
     </div>
     <div className="roots-copy wrap">
       <h1>Good things <em>grow together.</em></h1>
-      <p>Visit a Liwa farm once. Stay part of it all year.</p>
+      <p>A farm to come back to, every season.</p>
       <div className="actions">
         <a className="button" href="#/login">Open demo <Icon name="arrow" size={17} /></a>
         <a className="button secondary" href="#/explore">See what you can do</a>

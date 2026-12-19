@@ -58,6 +58,60 @@
 .farmer-request-split strong { font: 1.4rem var(--display); }
 .farmer-empty > a { display: inline-block; margin-top: .45rem; }
 .farmer-giving-note { max-width: 65ch; color: var(--muted); }
+/* Overview: the farm's daily cockpit */
+.cockpit-intro { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.cockpit-intro h1 { font-size: clamp(2.2rem, 4.2vw, 3.7rem); }
+.cockpit-greeting { margin-top: .7rem; font-weight: 650; color: var(--oasis) !important; }
+.cockpit-label { margin-top: .7rem; }
+.cockpit-label .badge { display: inline-block; background: var(--surface); border: 1px solid #d7c39d; color: var(--oasis); font-size: .78rem; font-weight: 700; }
+.cockpit-intro .actions { margin-top: 1rem; }
+.cockpit-intro .actions .button { margin-top: 0; min-height: 44px; }
+.cockpit-intro .farmer-intro-photo { min-height: 280px; }
+.cockpit-section { margin-top: clamp(1.4rem, 3vw, 2rem); }
+.cockpit-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; }
+.cockpit-heading h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+.cockpit-heading p { color: var(--muted); font-size: .9rem; }
+.cockpit-section .stats { margin-bottom: 0; }
+.cockpit-tasks { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: .75rem; }
+.cockpit-task { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; height: 100%; padding: 1.1rem; border-radius: 1rem; border: 1px solid #d7c39d; background: #f6ecd9; transition: border-color .2s, box-shadow .2s; }
+.cockpit-task:hover { border-color: var(--palm); box-shadow: 0 12px 26px -20px #25382c80; }
+.cockpit-task .feature-icon { background: var(--surface); color: var(--clay); margin-bottom: .2rem; }
+.cockpit-task-count { font-weight: 650; line-height: 1.3; }
+.cockpit-task-count strong { display: block; font: clamp(1.9rem, 3vw, 2.4rem) var(--display); font-weight: 400; line-height: 1.05; }
+.cockpit-task-detail { font-size: .84rem; color: var(--muted); }
+.cockpit-task-cta { display: inline-flex; align-items: center; gap: .4rem; margin-top: auto; padding-top: .45rem; min-height: 28px; font-size: .86rem; font-weight: 750; text-decoration: underline; text-underline-offset: .22em; }
+.cockpit-task.clear { background: var(--surface); border-color: var(--line); }
+.cockpit-task.clear .feature-icon { background: #e8eadd; color: var(--palm); }
+.cockpit-task.clear .cockpit-task-count strong { color: var(--muted); }
+.cockpit-columns { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem; align-items: start; margin-top: clamp(1.4rem, 3vw, 2rem); }
+.cockpit-stack { display: grid; gap: 1rem; }
+.cockpit-panel { padding: clamp(1rem, 2.5vw, 1.4rem); }
+.cockpit-panel-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; }
+.cockpit-panel-heading h2 { margin: 0; font-size: clamp(1.35rem, 2.2vw, 1.7rem); }
+.cockpit-panel-heading .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.cockpit-panel .hint { margin-top: .2rem; font-size: .8rem; }
+.cockpit-panel .farmer-list { margin-top: .5rem; }
+.cockpit-panel .farmer-list > li { padding: .7rem 0; }
+.cockpit-panel .farmer-list strong { overflow-wrap: anywhere; }
+.season-bars { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .95rem; }
+.season-bar-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .1rem .8rem; font-size: .9rem; margin-bottom: .35rem; }
+.season-bar-label span { color: var(--muted); font-size: .84rem; }
+.season-bar { height: .7rem; border-radius: 999px; background: #ece3d1; overflow: hidden; }
+.season-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--dune), var(--palm)); }
+@media (max-width: 1050px) {
+  .cockpit-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 740px) {
+  .cockpit-intro { gap: 0; }
+  .cockpit-intro .farmer-intro-photo { order: -1; min-height: 0; height: 160px; }
+}
+@media (max-width: 560px) {
+  .cockpit-tasks { gap: .6rem; }
+  .cockpit-task { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .15rem .85rem; padding: .9rem; }
+  .cockpit-task .feature-icon { grid-row: span 3; width: 40px; height: 40px; margin: 0; }
+  .cockpit-task-count strong { display: inline; font-size: 1.55rem; margin-right: .2rem; }
+  .cockpit-task-cta { padding-top: .25rem; }
+}
 @media (max-width: 740px) {
   .farmer-portal .side-nav { margin-top: .75rem; }
   .farmer-intro, .farmer-request { grid-template-columns: 1fr; }

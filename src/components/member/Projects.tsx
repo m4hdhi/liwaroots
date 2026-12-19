@@ -103,7 +103,7 @@ export function FarmPassport({ demo, id }: { demo: Demo; id: string }) {
   const updates = demo.updates.filter(item => item.farm === project.farm)
   return <><PageHeading title={projectName(project, owned?.membership)} description={`Digital Farm Passport · ${id}`} />
     <article className="member-passport">
-      <StoryImage file={project.photo} alt={project.alt} caption="Illustrative photograph" className="member-passport-photo" />
+      <StoryImage file={project.photo} alt={project.alt} className="member-passport-photo" />
       <div className="member-passport-copy">
         <p className="eyebrow accent">{project.category} · {project.variety}</p><h2><bdi>{project.name}</bdi></h2>
         <p>{project.description}</p>

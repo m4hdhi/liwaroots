@@ -121,23 +121,23 @@ export function Landing() {
     </section>
 
     <section className="wrap home-space story-split" id="harvest" aria-labelledby="harvest-title">
-      <StoryImage file="community-giving.webp" alt="Illustration of hands packing dates into cardboard boxes" className="giving-photo" />
+      <StoryImage file="community-giving.webp" alt="Hands packing dates into cardboard boxes" className="giving-photo" />
       <div className="story-copy"><h2 id="harvest-title">Your harvest. You decide.</h2><HarvestPreview /></div>
     </section>
 
     <section className="photo-band" id="marketplace" aria-labelledby="market-title">
-      <img src={`${base}images/marketplace-products.webp`} alt="Illustration of dates, figs, honey and a box of orchard fruit" width="1200" height="800" loading="lazy" decoding="async" />
+      <img src={`${base}images/marketplace-products.webp`} alt="Dates, figs, honey and a box of orchard fruit" width="1200" height="800" loading="lazy" decoding="async" />
       <div className="wrap" data-reveal><h2 id="market-title">Straight from the farm.</h2><p>No membership needed. Pay the farm when you get your order.</p>
         <a className="button light" href="#/marketplace">Open the marketplace <Icon name="arrow" size={18} /></a></div>
     </section>
 
     <section className="wrap home-space story-split" id="club" aria-labelledby="club-title">
       <div className="story-copy"><h2 id="club-title">Vote on what grows next.</h2><ClubPreview /></div>
-      <StoryImage file="community-tasting.webp" alt="Illustration of guests sharing dates and tea at a farm tasting" className="giving-photo" />
+      <StoryImage file="community-tasting.webp" alt="Guests sharing dates and tea at a farm tasting" className="giving-photo" />
     </section>
 
     <section className="photo-band" id="visits" aria-labelledby="visits-title">
-      <img src={`${base}images/farm-experience.webp`} alt="Illustration of a grower leading visitors through rows of date palms" width="1200" height="800" loading="lazy" decoding="async" />
+      <img src={`${base}images/farm-experience.webp`} alt="A grower leading visitors through rows of date palms" width="1200" height="800" loading="lazy" decoding="async" />
       <div className="wrap" data-reveal><h2 id="visits-title">Spend a day in the grove.</h2><p>Harvest, plant or taste dates with a grower.</p>
         <a className="button light" href="#/member/experiences">See farm visits <Icon name="arrow" size={18} /></a></div>
     </section>
@@ -177,7 +177,7 @@ export function Landing() {
     <section className="approach story-cta" id="start"><div className="wrap cta-grid" data-reveal>
       <div>
         <h2>Try it yourself.</h2>
-        <p>Fictional farms, your own private demo. Photos and film are AI-generated.</p>
+        <p>Fictional farms, your own private demo.</p>
         <div className="actions"><a className="button light" href="#/member">Member demo <Icon name="arrow" size={17} /></a><a className="button light" href="#/farmer">Farmer demo <Icon name="arrow" size={17} /></a><a className="button glass" href="#/login">Sign in or join <Icon name="arrow" size={17} /></a></div>
       </div>
       <div className="cta-art" aria-hidden="true"><Art name="gate" size={320} small={false} /><Art name="family" size={240} small={false} /></div>

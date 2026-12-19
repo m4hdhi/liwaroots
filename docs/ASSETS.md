@@ -58,7 +58,7 @@ Added 16 December 2026. The team generated the picture, logo and film with AI to
 |---|---|---|
 | `public/oasis-mark.svg`, `public/oasis-mark-light.svg`, `public/favicon.svg` | AI-generated logo, traced to vector curves for this project. It replaces the earlier palm and dunes mark. | A date palm whose roots become people. The light version is for dark backgrounds, and the browser icon switches between both. |
 | `public/images/farm-visit.webp` | AI-generated picture, cropped to 16:9 | Still picture of the film. |
-| `public/video/farm-visit.mp4` | AI-generated film made from the same picture, 8 seconds, no sound | Plays once on the home page, labelled "AI-generated film". |
+| `public/video/farm-visit.mp4` | AI-generated film made from the same picture, 8 seconds, no sound | Plays once on the home page. |
 | `public/images/share.jpg` | The same picture with the logo and headline | Preview picture for shared links. |
 
 ## README screenshots

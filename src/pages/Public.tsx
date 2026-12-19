@@ -45,11 +45,10 @@ export function PublicMarketplace({ demo }: { demo: Demo }) {
             <div className="actions">{cart}</div>
           </div>
           <figure className="market-hero-photo">
-            <img src={`${import.meta.env.BASE_URL}images/marketplace-products.webp`} alt="Illustration of dates, figs, honey and a box of orchard fruit" width="1200" height="800" decoding="async" />
-            <figcaption>Illustration</figcaption>
+            <img src={`${import.meta.env.BASE_URL}images/marketplace-products.webp`} alt="Dates, figs, honey and a box of orchard fruit" width="1200" height="800" decoding="async" />
           </figure>
         </header>
-        <p className="market-honesty">Farms marked as illustrative in this pilot are fictional. Product photos are AI-generated illustrations.</p>
+        <p className="market-honesty">Farms marked as illustrative in this pilot are fictional.</p>
         {placed && <div className="market-placed" role="status">
           <ArtBadge name="gift" size={64} />
           <p>

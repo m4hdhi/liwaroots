@@ -85,7 +85,6 @@ export function ProductCatalog({ products, action, quantity, fictional, loading 
           <ProductImage product={item} />
           <span className={`product-category tone-${categoryTone(item.category)}`}>{item.category}</span>
           {inCart > 0 && <span className="product-in-cart"><Icon name="basket" size={14} /> {inCart} in your cart</span>}
-          <figcaption>Illustration</figcaption>
         </figure>
         <div className="product-body">
           <p className="product-farm"><bdi>{item.farm}</bdi>{fictional?.has(item.farm) && <span> · Illustrative farm</span>}</p>

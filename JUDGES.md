@@ -51,7 +51,7 @@ A laptop and a phone show it best.
 | Farms, plants, growers and harvests | **Fictional demo data**, labelled "Fictional demo" on screen. |
 | Payment | **None.** Orders are paid to the farm at collection or delivery. Membership fees are shown but not charged. |
 | Delivery and donation distribution | **Recorded when the farmer confirms them.** In demo sessions this step is simulated. No delivery company or charity is connected yet. |
-| Photos and films | **AI-generated illustrations**, labelled on the site and listed in [docs/ASSETS.md](docs/ASSETS.md). The 3D farm and 3D pictures are made from the site's own three.js models. |
+| Photos and films | **AI-generated illustrations**, listed in [docs/ASSETS.md](docs/ASSETS.md). The 3D farm and 3D pictures are made from the site's own three.js models. |
 
 ## How it works
 

@@ -41,7 +41,6 @@ export function FilmBand({ id, titleId, film, poster, label, children }: {
     <div className="wrap film-copy">{children}</div>
     <div className="film-tools">
       <button type="button" onClick={toggle}><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={icon} /></svg>{text}</button>
-      <span>AI-generated film</span>
     </div>
   </section>
 }

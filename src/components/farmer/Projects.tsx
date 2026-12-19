@@ -29,7 +29,7 @@ export function FarmProjects({ demo, farm }: { demo: Demo; farm: string }) {
         <ArtBadge name={projectArt[project.category] ?? 'seedling'} size={52} />
         <div><strong><bdi>{project.name}</bdi></strong><p>{project.location} · {project.status}{available ? ` · ${weight(available)} available` : ''}</p>
           {project.care.at(-1) && <p className="hint">{project.care.at(-1)?.note}</p>}</div>
-        <button className="button small secondary" onClick={() => { setEdit(project); setCategory(project.category) }} aria-label={`Edit ${project.name}`}>Edit</button>
+        {project.id.startsWith('NP-') ? <span className="hint">Planting request: details follow once the farm plans it.</span> : <button className="button small secondary" onClick={() => { setEdit(project); setCategory(project.category) }} aria-label={`Edit ${project.name}`}>Edit</button>}
       </li>
     })}</ul>
     {edit && <Dialog title={current ? `Edit ${current.name}` : 'Create project'} close={() => setEdit(undefined)}>

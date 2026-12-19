@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AccountPanel } from '../components/Account'
 import { Art, ArtBadge, Brand, Icon } from '../components/UI'
 import { Marketplace } from '../components/Marketplace'
@@ -28,6 +28,12 @@ export function PublicMarketplace({ demo }: { demo: Demo }) {
   const role = demo.session?.user.role
   const [placed, setPlaced] = useState<{ orderIds: number[]; fulfilment: OrderFulfilment }>()
   const orderNumbers = placed?.orderIds.map(id => `#${id}`).join(', ')
+  const placedNote = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!placed) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    placedNote.current?.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'instant' : 'smooth' })
+  }, [placed])
   return <><Header portal={role ? `#/${role}` : undefined} /><main id="main-content" className="wrap public-market">
     <Marketplace demo={demo} onOrder={(orderIds, fulfilment) => { demo.setNotice(''); setPlaced({ orderIds, fulfilment }) }}
       empty={<><p>Farms list their dates, honey and seasonal produce here when a harvest is ready. Check back soon, or open the demo to see a full farm shop.</p>
@@ -49,7 +55,7 @@ export function PublicMarketplace({ demo }: { demo: Demo }) {
           </figure>
         </header>
         <p className="market-honesty">Farms marked as illustrative in this pilot are fictional.</p>
-        {placed && <div className="market-placed" role="status">
+        {placed && <div className="market-placed" role="status" ref={placedNote}>
           <ArtBadge name="gift" size={64} />
           <p>
             <strong>{placed.orderIds.length === 1 ? 'Order' : 'Orders'} {orderNumbers} sent to the farm for {placed.fulfilment === 'Home delivery' ? 'home delivery' : 'collection at the farm'}.</strong>
@@ -67,7 +73,7 @@ export function PublicMarketplace({ demo }: { demo: Demo }) {
         <li className="tone-sky"><Art name="family" size={150} small={false} /><strong>3. Collect or get it delivered</strong><span>Pay the farm when you get it.</span></li>
       </ol>
       <p className="hint">Seasonal farm boxes, gift collections and orders for schools and businesses are ideas for a future service.</p>
-      <div className="actions"><a className="button secondary" href="#/story/marketplace">Back to the marketplace story</a><a className="text-link" href="#/member/orders">Review my orders →</a></div>
+      <div className="actions"><a className="button secondary" href="#/story/marketplace">Back to the marketplace story</a>{role === 'member' && <a className="text-link" href="#/member/orders">Review my orders →</a>}</div>
     </section>
   </main><PublicFooter /></>
 }

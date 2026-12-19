@@ -31,7 +31,9 @@ export function FarmHarvest({ demo, farm }: { demo: Demo; farm: string }) {
               aria-label={`Edit ${project.name} harvest, batch ${batch.id}`}>Edit batch</button>}
           </div>
         )}
-        <button className="button small secondary" aria-label={`Add batch for ${project.name}`} onClick={() => newBatch(project.id)}>Add batch</button>
+        {project.id.startsWith('NP-')
+          ? <p className="hint">Batches start once this new planting is established.</p>
+          : <button className="button small secondary" aria-label={`Add batch for ${project.name}`} onClick={() => newBatch(project.id)}>Add batch</button>}
       </Tile>
     )}</div>
     {draft && <Dialog title={editing ? 'Edit harvest batch' : 'Add harvest batch'} close={() => setDraft(undefined)}>

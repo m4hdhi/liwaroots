@@ -82,7 +82,7 @@ export function Experiences({ role, demo, view, farm }: { role: Role; demo: Demo
       <p>{event.date} · {event.farm}</p>
       <Select label="Guests" value={guests} options={Array.from({ length: Math.max(1, Math.min(event.id === 'education' ? event.capacity : 4, placesLeft(event))) }, (_, index) => String(index + 1))} change={setGuests} />
       <p className="hint">The farm confirms each request. Visits are free to request; no payment is collected.</p>
-      <div className="actions"><button className="button" disabled={saving} onClick={() => void save(demo.act.book(event.id, Number(guests)))}>Request booking</button>
+      <div className="actions"><button className="button" disabled={saving} onClick={() => void save(demo.act.book(event.id, Number(guests)))}>{demo.bookings[event.id] > 0 ? 'Update booking' : 'Request booking'}</button>
         {demo.bookings[event.id] > 0 && <button className="button secondary" disabled={saving} onClick={() => void save(demo.act.cancelBooking(event.id))}>Cancel booking</button>}</div>
     </Dialog>}
   </>

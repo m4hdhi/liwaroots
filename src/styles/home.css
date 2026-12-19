@@ -43,7 +43,7 @@
   .roots-hero-track { --head: 66px; --hero-h: clamp(600px, calc(100svh - var(--head)), 1000px); }
   .roots-steps { column-gap: .8rem; }
   .roots-steps ol { gap: .6rem; }
-  .roots-steps li strong { font-size: 1rem; }
+  .roots-steps li strong { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .roots-steps li span { display: none; }
   .roots-tags b { font-size: .78rem; padding: .35rem .65rem; }
   .roots-copy .button { padding-inline: 1rem; }

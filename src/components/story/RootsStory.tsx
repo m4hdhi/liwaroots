@@ -8,15 +8,16 @@ const steps = [
   { title: 'Share', text: 'Keep each harvest or give some away.' },
   { title: 'Return', text: 'Book your next visit: harvest, planting or a tasting.' },
 ]
-const stepTime = 7000
 const base = import.meta.env.BASE_URL
 
 /** First screen: the whole idea as a short 3D story. Falls back to the oasis picture without WebGL. */
 export function RootsStory() {
   const [step, setStep] = useState(0)
-  const [playing, setPlaying] = useState(false)
   const [drawn, setDrawn] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const track = useRef<HTMLDivElement>(null)
+  const hero = useRef<HTMLElement>(null)
+  const bars = useRef<HTMLDivElement>(null)
   const current = useRef(0)
   const stage = useRef<Stage | undefined>(undefined)
 
@@ -32,23 +33,51 @@ export function RootsStory() {
         shift: aspect => aspect > 1 ? { x: 0, y: 0.1, zoom: Math.min(1.16, aspect / 1.5) } : { x: 0, y: 0.1, zoom: Math.min(0.95, aspect * 1.32) },
         onReady: () => setDrawn(true),
       })
-      if (stage.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true)
     })()
     return () => { closed = true; stage.current?.dispose(); stage.current = undefined }
+  }, [])
+
+  // The hero stays pinned while the visitor scrolls through its track: each quarter of the scroll shows one step.
+  const pinned = () => {
+    const box = track.current, panel = hero.current
+    if (!box || !panel) return null
+    return { box, panel, top: parseFloat(getComputedStyle(panel).top) || 0, total: box.offsetHeight - panel.offsetHeight }
+  }
+
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const pin = pinned()
+      if (!pin) return
+      const progress = pin.total > 0 ? Math.min(1, Math.max(0, (pin.top - pin.box.getBoundingClientRect().top) / pin.total)) : 0
+      const raw = progress * steps.length
+      const next = Math.min(steps.length - 1, Math.floor(raw))
+      bars.current?.style.setProperty('--fill', String(Math.min(1, raw - next)))
+      setStep(next)
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule) }
   }, [])
 
   useEffect(() => {
     current.current = step
     stage.current?.refresh()
-    if (!playing) return
-    const timer = setTimeout(() => setStep((step + 1) % steps.length), stepTime)
-    return () => clearTimeout(timer)
-  }, [step, playing])
+  }, [step])
 
-  const toggle = () => { stage.current?.pause(playing); setPlaying(!playing) }
-  const choose = (index: number) => { stage.current?.pause(false); setPlaying(false); setStep(index) }
+  // Scroll to a step, or past the hero after the last one.
+  const goTo = (index: number) => {
+    const pin = pinned()
+    if (!pin) return
+    const start = pin.box.getBoundingClientRect().top + window.scrollY - pin.top
+    const target = index >= steps.length ? start + pin.box.offsetHeight : start + pin.total * ((index + 0.2) / steps.length)
+    window.scrollTo({ top: target, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
 
-  return <section className="roots-hero" aria-label="Introduction">
+  return <div className="roots-hero-track" ref={track}><section className="roots-hero" aria-label="Introduction" ref={hero}>
     <div className="roots-stage" data-step={step} data-drawn={drawn}>
       <img className="roots-poster" src={`${base}images/liwa-oasis.webp`} alt="" />
       <canvas ref={canvas} role="img" aria-label="3D model of a date farm and a family home. A family visits, follows its own palm, shares the harvest with neighbours and comes back." />
@@ -69,17 +98,17 @@ export function RootsStory() {
         <a className="button secondary" href="#/explore">See what you can do</a>
       </div>
     </div>
-    <div className="roots-steps wrap">
-      <button type="button" className="roots-play" onClick={toggle} aria-label={playing ? 'Pause the animation' : 'Play the animation'}>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={playing ? 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z' : 'M4 2l10 6-10 6z'} /></svg>
+    <div className="roots-steps wrap" ref={bars}>
+      <button type="button" className="roots-play" onClick={() => goTo(step + 1)} aria-label={step < steps.length - 1 ? `Next step: ${steps[step + 1].title}` : 'Continue down the page'}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9" /></svg>
       </button>
       <ol>{steps.map(({ title, text }, index) => <li key={title}>
-        <button type="button" aria-pressed={step === index} onClick={() => choose(index)}>
-          <i aria-hidden="true"><em data-running={playing && step === index} style={{ animationDuration: `${stepTime}ms` }} /></i>
+        <button type="button" aria-pressed={step === index} data-done={index < step} onClick={() => goTo(index)}>
+          <i aria-hidden="true"><em /></i>
           <strong>{index + 1}. {title}</strong><span>{text}</span>
         </button>
       </li>)}</ol>
-      <p className="roots-note">3D model of a fictional farm.</p>
+      <p className="roots-note">Scroll to follow the four steps. 3D model of a fictional farm.</p>
     </div>
-  </section>
+  </section></div>
 }

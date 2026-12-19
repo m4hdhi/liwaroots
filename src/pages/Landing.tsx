@@ -81,6 +81,17 @@ export function Landing() {
     return () => observer.disconnect()
   }, [])
 
+  // More details opens one section at a time; a click on the open one's summary does nothing, so one always stays open.
+  useEffect(() => {
+    const keep = (event: MouseEvent) => {
+      const summary = (event.target as Element | null)?.closest?.('summary')
+      const details = summary?.parentElement
+      if (details instanceof HTMLDetailsElement && details.getAttribute('name') && details.open && details.querySelector(':scope > summary') === summary) event.preventDefault()
+    }
+    document.addEventListener('click', keep)
+    return () => document.removeEventListener('click', keep)
+  }, [])
+
   return <><Header /><main id="main-content" className="story" ref={main}>
     <RootsStory />
 
@@ -146,13 +157,13 @@ export function Landing() {
 
     <section className="wrap home-space home-more" id="more" aria-labelledby="more-title">
       <h2 id="more-title">More details</h2>
-      <details id="membership"><summary><span className="more-title"><ArtBadge name="palm" size={52} />Ways to follow a plant</span></summary>
+      <details id="membership" name="more-info" open><summary><span className="more-title"><ArtBadge name="palm" size={52} />Ways to follow a plant</span></summary>
         <div className="more-body">
           <dl className="editorial-list">{memberships.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
           <p className="hint">Membership is participation in a farm programme. Land ownership stays with the farm, and harvest depends on actual production.</p>
         </div>
       </details>
-      <details id="programmes"><summary><span className="more-title"><ArtBadge name="family" size={52} />Family and school programmes</span></summary>
+      <details id="programmes" name="more-info"><summary><span className="more-title"><ArtBadge name="family" size={52} />Family and school programmes</span></summary>
         <div className="more-body programme-cards">{programmes.map(programme => <article className="programme-card" key={programme.title}>
           <StoryImage file={programme.photo} alt={programme.alt} className="programme-photo" />
           <div className="programme-copy"><h3>{programme.title}</h3><p>{programme.audience}</p>
@@ -160,8 +171,8 @@ export function Landing() {
           </div>
         </article>)}</div>
       </details>
-      <details id="giving"><summary><span className="more-title"><ArtBadge name="gift" size={52} />What happens to donated harvest</span></summary><div className="more-body"><GivingFlow /></div></details>
-      <details id="benefits"><summary><span className="more-title"><ArtBadge name="beehive" size={52} />Who could benefit</span></summary>
+      <details id="giving" name="more-info"><summary><span className="more-title"><ArtBadge name="gift" size={52} />What happens to donated harvest</span></summary><div className="more-body"><GivingFlow /></div></details>
+      <details id="benefits" name="more-info"><summary><span className="more-title"><ArtBadge name="beehive" size={52} />Who could benefit</span></summary>
         <div className="more-body"><p className="hint">These are potential benefits of the Liwa Roots concept.</p>
           <dl className="editorial-list">
             <div><dt>Farmers</dt><dd>Build longer relationships with households and find new channels for seasonal produce.</dd></div>

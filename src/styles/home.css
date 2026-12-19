@@ -28,16 +28,19 @@
 .roots-steps li button { width: 100%; text-align: left; color: var(--oasis); background: none; border: 0; padding: 0 0 .4rem; display: grid; gap: .1rem; }
 .roots-steps li i { display: block; height: 3px; border-radius: 3px; background: #25382c33; overflow: hidden; margin-bottom: .5rem; }
 .roots-steps li em { display: block; height: 100%; width: 0; background: #9c4f2b; }
-.roots-steps li [aria-pressed='true'] em { width: 100%; }
-.roots-steps li em[data-running='true'] { animation: roots-fill linear both; }
+.roots-steps li [data-done='true'] em { width: 100%; }
+.roots-steps li [aria-pressed='true'] em { width: calc(var(--fill, 0) * 100%); }
 .roots-steps li strong { font: 750 1.05rem var(--display); }
 .roots-steps li span { font-size: .86rem; line-height: 1.4; color: #435044; }
 .roots-play { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 0; background: var(--oasis); color: var(--ivory); }
 .roots-play:hover { background: var(--palm); }
 .roots-note { grid-column: 2; font-size: .74rem; color: #566154; }
-@keyframes roots-fill { from { width: 0; } to { width: 100%; } }
+/* The hero stays pinned while its track scrolls past, so each step gets about three quarters of a screen of scrolling. */
+.roots-hero-track { --head: 76px; --hero-h: clamp(640px, calc(100svh - var(--head)), 1000px); position: relative; height: calc(var(--hero-h) + 300svh); background: #f5e3c2; }
+.roots-hero-track > .roots-hero { position: sticky; top: min(var(--head), calc(100svh - var(--hero-h))); }
 @media (max-width: 740px) {
   .roots-hero { height: calc(100svh - 66px); min-height: 600px; }
+  .roots-hero-track { --head: 66px; --hero-h: clamp(600px, calc(100svh - var(--head)), 1000px); }
   .roots-steps { column-gap: .8rem; }
   .roots-steps ol { gap: .6rem; }
   .roots-steps li strong { font-size: 1rem; }
@@ -47,7 +50,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .roots-stage canvas, .roots-poster, .roots-tags b { transition: none; }
-  .roots-steps li em[data-running='true'] { animation: none; width: 100%; }
 }
 
 /* Sections below: pictures first, one short line each. */

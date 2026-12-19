@@ -20,6 +20,36 @@ export function Icon({ name, size = 24 }: { name: string; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
 }
 
+/** 3D stills rendered from the site's own three.js models (tools/render-3d). Each has a colour family from the accent palette. */
+const art = {
+  palm: 'leaf', seedling: 'leaf', dates: 'date', honey: 'honey', beehive: 'honey',
+  family: 'sky', gate: 'sky', calendar: 'pom', gift: 'pom', fruit: 'pom',
+} as const
+export type ArtName = keyof typeof art
+const iconArt: Record<string, ArtName> = {
+  palm: 'palm', leaf: 'seedling', fruit: 'fruit', basket: 'dates', heart: 'gift', group: 'family',
+  building: 'gate', calendar: 'calendar', receipt: 'dates', sun: 'beehive', grid: 'palm',
+}
+export const artFor = (icon: string): ArtName => iconArt[icon] ?? 'dates'
+export const toneOf = (name: ArtName) => art[name]
+
+/** A 3D picture. `small` loads the 192 px version made for icons. */
+export function Art({ name, size = 72, small = size <= 96, className = '', eager = false }: { name: ArtName; size?: number; small?: boolean; className?: string; eager?: boolean }) {
+  return <img className={`art3d ${className}`} src={`${import.meta.env.BASE_URL}images/3d/${name}${small ? '-sm' : ''}.webp`} width={size} height={size} alt=""
+    loading={eager ? undefined : 'lazy'} decoding="async" />
+}
+
+/** An icon tile with a 3D picture on a soft accent colour. */
+export function ArtBadge({ icon, name: chosen, size = 64 }: { icon?: string; name?: ArtName; size?: number }) {
+  const name = chosen ?? artFor(icon ?? '')
+  return <span className={`art-badge tone-${toneOf(name)}`} style={{ width: size, height: size }}><Art name={name} size={Math.round(size * 0.92)} /></span>
+}
+
+/** An empty state with a picture instead of a bare sentence. */
+export function EmptyArt({ name, title, children }: { name: ArtName; title: string; children?: ReactNode }) {
+  return <div className={`empty-art tone-${toneOf(name)}`}><Art name={name} size={110} small={false} /><div><strong>{title}</strong>{children}</div></div>
+}
+
 /** `light` is the version for dark backgrounds. */
 export function Brand({ light = false }: { light?: boolean }) {
   return <a className="brand" href="#/" aria-label="Liwa Roots home"><img className="brand-mark" src={`${import.meta.env.BASE_URL}oasis-mark${light ? '-light' : ''}.svg`} width="46" height="46" alt="" /><span>Liwa Roots</span></a>

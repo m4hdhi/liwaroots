@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { money, type OrderStatus, type Product } from '../../data/demo'
 import type { Demo } from '../../data/useDemo'
 import { PageHeading, Tile } from '../../layouts/Portal'
-import { Dialog } from '../UI'
+import { Dialog, EmptyArt } from '../UI'
 
 export function FarmProducts({ demo, farm }: { demo: Demo; farm: string }) {
   const [editing, setEditing] = useState<Product | 'new'>()
@@ -41,7 +41,7 @@ export function FarmOrders({ demo, farm }: { demo: Demo; farm: string }) {
     if (status !== 'Completed') void demo.act.advanceOrder(id, status)
   }
   return <><PageHeading title="Orders" description="Review marketplace orders and move them through fulfilment. Payment is arranged at collection or delivery." />
-    {!orders.length && <p className="tile">No marketplace orders for this farm yet.</p>}
+    {!orders.length && <EmptyArt name="dates" title="No orders yet"><p>Marketplace orders for this farm appear here.</p></EmptyArt>}
     <div className="card-grid">{orders.map(order => {
       const status = order.status ?? 'Pending'
       return <Tile key={order.id} title={order.items.map(item => item.name).join(', ')} meta={`Order ${order.id} · ${status}${order.fulfilment ? ` · ${order.fulfilment}` : ''}`} icon="basket">

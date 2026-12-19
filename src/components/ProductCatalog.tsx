@@ -1,9 +1,19 @@
 import { useState, type ReactNode } from 'react'
 import { money, type Product } from '../data/demo'
-import { Icon } from './UI'
+import { ArtBadge, Icon } from './UI'
 
 const base = import.meta.env.BASE_URL
 const everything = 'All products'
+
+/** A colour family per category, so shoppers can tell them apart at a glance. */
+const categoryTone = (name: string) => {
+  const text = name.toLowerCase()
+  if (text.includes('date')) return 'date'
+  if (text.includes('pantry') || text.includes('honey')) return 'honey'
+  if (text.includes('fresh') || text.includes('produce') || text.includes('herb')) return 'leaf'
+  if (text.includes('gift') || text.includes('box')) return 'pom'
+  return 'sky'
+}
 
 /** Illustrative photo for a listing, matched on its name, category and details, in this order. */
 const photoRules: [RegExp, string][] = [
@@ -53,14 +63,14 @@ export function ProductCatalog({ products, action, quantity, fictional, loading 
     {[0, 1, 2].map(index => <div className="product-card product-skeleton" key={index} aria-hidden="true"><span /><i /><i /></div>)}
   </div>
   if (!products.length) return <div className="market-empty">
-    <span className="feature-icon"><Icon name="basket" size={24} /></span>
+    <ArtBadge name="dates" size={96} />
     <h2>No products listed right now</h2>
     {empty}
   </div>
   return <>
     <div className="market-toolbar">
       <div className="market-chips" role="group" aria-label="Filter products by category">
-        {categories.map(name => <button key={name} type="button" className="chip" aria-pressed={active === name} onClick={() => setCategory(name)}>
+        {categories.map(name => <button key={name} type="button" className={`chip tone-${categoryTone(name)}`} aria-pressed={active === name} onClick={() => setCategory(name)}>
           {name} <span className="chip-count" aria-hidden="true">{count(name)}</span>
         </button>)}
       </div>
@@ -73,7 +83,7 @@ export function ProductCatalog({ products, action, quantity, fictional, loading 
       return <li key={item.id} className={`product-card${unavailable ? ' unavailable' : ''}`}>
         <figure className="product-photo">
           <ProductImage product={item} />
-          <span className="product-category">{item.category}</span>
+          <span className={`product-category tone-${categoryTone(item.category)}`}>{item.category}</span>
           {inCart > 0 && <span className="product-in-cart"><Icon name="basket" size={14} /> {inCart} in your cart</span>}
           <figcaption>Illustration</figcaption>
         </figure>

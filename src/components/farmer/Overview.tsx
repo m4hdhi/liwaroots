@@ -3,8 +3,11 @@ import { guestCount, money } from '../../data/demo'
 import { weight, type Harvest } from '../../data/harvest'
 import type { Demo } from '../../data/useDemo'
 import { PageHeading, Stats } from '../../layouts/Portal'
-import { Icon } from '../UI'
+import { ArtBadge, EmptyArt, Icon, type ArtName } from '../UI'
 import { StoryImage } from '../story/StoryImage'
+
+/** One distinct 3D picture per to-do, so the four cards read apart at a glance. */
+const taskArt: Record<string, ArtName> = { receipt: 'dates', basket: 'family', heart: 'gift', calendar: 'calendar' }
 
 /** A batch moves through these steps during the season; the bar shows how far it has come. */
 const seasonSteps: Record<Harvest['status'], number> = { Growing: 1, Harvesting: 2, 'Ready to collect': 3, Allocated: 4, Processing: 4, Completed: 5 }
@@ -66,7 +69,7 @@ export function FarmOverview({ demo, farm }: { demo: Demo; farm: string }) {
         <p>{open ? `${plural(open, 'area needs', 'areas need')} your attention.` : 'All caught up. New requests appear here as members act.'}</p></div>
       <ul className="cockpit-tasks">{tasks.map(task => <li key={task.href}>
         <a className={task.count ? 'cockpit-task' : 'cockpit-task clear'} href={task.href}>
-          <span className="feature-icon"><Icon name={task.icon} size={21} /></span>
+          <ArtBadge name={taskArt[task.icon]} icon={task.icon} size={58} />
           <span className="cockpit-task-count"><strong>{task.count}</strong> {task.label}</span>
           <span className="cockpit-task-detail">{task.detail}</span>
           <span className="cockpit-task-cta">{task.count ? task.cta : 'Open'} <Icon name="arrow" size={16} /></span>
@@ -99,7 +102,7 @@ export function FarmOverview({ demo, farm }: { demo: Demo; farm: string }) {
             const status = demo.visitStatuses[item.id] ?? 'Requested'
             return <li key={item.id}><div><p className="eyebrow accent">{item.date}</p><strong>{item.name}</strong>
               <p>{guestCount(demo.bookings[item.id])} · {status}</p></div></li>
-          })}</ul> : <p className="farmer-empty">No visits booked yet. Bookings from members appear here.</p>}
+          })}</ul> : <EmptyArt name="calendar" title="No visits booked yet"><p>Bookings from members appear here.</p></EmptyArt>}
         </section>
         <section className="tile cockpit-panel" aria-labelledby="cockpit-orders">
           <div className="cockpit-panel-heading"><h2 id="cockpit-orders">Recent orders</h2><a className="text-link" href="#/farmer/orders">All orders →</a></div>
@@ -107,7 +110,7 @@ export function FarmOverview({ demo, farm }: { demo: Demo; farm: string }) {
             <p className="eyebrow accent">Order {order.id} · {order.status ?? 'Pending'}</p>
             <strong>{order.items.map(item => `${item.quantity} × ${item.name}`).join(', ')}</strong>
             <p>{money(order.total)}{order.fulfilment ? ` · ${order.fulfilment}` : ''}{order.customer ? <> · <bdi>{order.customer}</bdi></> : ''}</p>
-          </div></li>)}</ul> : <p className="farmer-empty">No marketplace orders yet. Orders from the public marketplace appear here.</p>}
+          </div></li>)}</ul> : <EmptyArt name="dates" title="No orders yet"><p>Marketplace orders appear here.</p></EmptyArt>}
         </section>
       </div>
     </div>

@@ -8,7 +8,7 @@ import { memberProjects, projectName } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
 import { AddressField, ContactField, demoDeliveryHint } from '../DeliveryFields'
 import { StoryImage } from '../story/StoryImage'
-import { Dialog, Select } from '../UI'
+import { Dialog, EmptyArt, Select } from '../UI'
 
 const filters = ['All batches', 'Available', 'Growing', 'Allocated'] as const
 type Filter = typeof filters[number]
@@ -140,7 +140,7 @@ export function HarvestHistory({ demo }: { demo: Demo }) {
   return <section className="member-section">
     <h2>Harvest fulfilment</h2>
     {entries.length ? <ul className="harvest-history">{entries.map(entry => <HistoryItem entry={entry} key={entry.batch.id} />)}</ul> :
-      <p className="tile">Confirmed harvest allocations will appear here.</p>}
+      <EmptyArt name="dates" title="Nothing confirmed yet"><p>Confirmed harvest allocations appear here.</p></EmptyArt>}
     <a className="text-link" href="#/member/harvest">Browse my harvest →</a>
   </section>
 }
@@ -157,7 +157,7 @@ export function Impact({ demo }: { demo: Demo }) {
     <section className="member-section"><h2>Donation history</h2>
       <p>The farm or platform coordinates direct food support or potential marketplace sales for farm sustainability and authorised charitable programmes. Members receive no financial returns.</p>
       {donations.length ? <ul className="harvest-history">{donations.map(entry => <HistoryItem entry={entry} key={entry.batch.id} donationOnly />)}</ul> :
-        <p className="tile">No demo produce allocated to giving yet.</p>}
+        <EmptyArt name="gift" title="No giving yet"><p>No demo produce allocated to giving yet.</p></EmptyArt>}
       <a className="text-link" href="#/member/harvest">Review my harvest →</a>
     </section>
   </>

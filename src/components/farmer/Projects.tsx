@@ -5,7 +5,9 @@ import { canAllocate, weight } from '../../data/harvest'
 import type { Demo } from '../../data/useDemo'
 import { FarmMap } from '../story/FarmStory'
 import { StoryImage } from '../story/StoryImage'
-import { Dialog, Select } from '../UI'
+import { ArtBadge, Dialog, Select, type ArtName } from '../UI'
+
+const projectArt: Record<string, ArtName> = { 'Date palm': 'palm', Beehive: 'beehive', 'Fruit tree': 'fruit', 'Vegetable plot': 'seedling', 'Herb garden': 'seedling' }
 
 export function FarmProjects({ demo, farm }: { demo: Demo; farm: string }) {
   const [edit, setEdit] = useState<Project | 'new'>()
@@ -23,7 +25,8 @@ export function FarmProjects({ demo, farm }: { demo: Demo; farm: string }) {
       <button className="button small secondary" onClick={() => { setCategory('Date palm'); setEdit('new') }}>Create project</button></div>
     <ul className="farmer-list">{farmProjects.map(project => {
       const available = demo.harvests.filter(batch => batch.projectId === project.id && canAllocate(batch)).reduce((sum, batch) => sum + batch.grams, 0)
-      return <li key={project.id}>
+      return <li key={project.id} className="with-art">
+        <ArtBadge name={projectArt[project.category] ?? 'seedling'} size={52} />
         <div><strong><bdi>{project.name}</bdi></strong><p>{project.location} · {project.status}{available ? ` · ${weight(available)} available` : ''}</p>
           {project.care.at(-1) && <p className="hint">{project.care.at(-1)?.note}</p>}</div>
         <button className="button small secondary" onClick={() => { setEdit(project); setCategory(project.category) }} aria-label={`Edit ${project.name}`}>Edit</button>

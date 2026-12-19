@@ -3,7 +3,7 @@ import { guestCount } from '../../data/demo'
 import { harvestForMember, harvestTotals, weight } from '../../data/harvest'
 import { memberProjects, projectName } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
-import { Icon } from '../UI'
+import { Art, ArtBadge, Icon } from '../UI'
 import { StoryImage } from '../story/StoryImage'
 import { PageHeading } from '../../layouts/Portal'
 import { ProjectCard } from './Projects'
@@ -23,10 +23,10 @@ export function Overview({ demo }: { demo: Demo }) {
       </div>
     </header>
     <div className="member-quick">
-      <a href="#/member/memberships"><Icon name="palm" /><strong>{active.length} active</strong><span>{[...new Set(active.map(item => item.programme ?? 'Family'))].join(' & ')} Membership</span></a>
-      <a href="#/member/harvest"><Icon name="basket" /><strong>{weight(totals.available)}</strong><span>Available harvest</span></a>
-      <a href="#/member/impact"><Icon name="heart" /><strong>{weight(totals.giving)}</strong><span>Allocated to giving</span></a>
-      <a href="#/member/experiences"><Icon name="calendar" /><strong>{bookings.length}</strong><span>Upcoming bookings</span></a>
+      <a href="#/member/memberships" className="tone-leaf"><ArtBadge name="palm" size={52} /><strong>{active.length} active</strong><span>{[...new Set(active.map(item => item.programme ?? 'Family'))].join(' & ')} Membership</span></a>
+      <a href="#/member/harvest" className="tone-date"><ArtBadge name="dates" size={52} /><strong>{weight(totals.available)}</strong><span>Available harvest</span></a>
+      <a href="#/member/impact" className="tone-pom"><ArtBadge name="gift" size={52} /><strong>{weight(totals.giving)}</strong><span>Allocated to giving</span></a>
+      <a href="#/member/experiences" className="tone-sky"><ArtBadge name="calendar" size={52} /><strong>{bookings.length}</strong><span>Upcoming bookings</span></a>
     </div>
     <section className="member-section">
       <div className="member-section-heading"><h2>My Farm Projects</h2><a className="text-link" href="#/member/projects">View all projects →</a></div>
@@ -39,6 +39,7 @@ export function Overview({ demo }: { demo: Demo }) {
       <section><h2>Recent farm updates</h2><ul className="member-timeline">{updates.slice(0, 3).map((item, index) =>
         <li key={index}><p className="eyebrow accent">{item.farm}</p><b dir="auto">{item.title}</b><p dir="auto">{item.message}</p></li>)}</ul></section>
       <section className="member-agenda">
+        <Art name="calendar" size={96} className="agenda-art" />
         <h2>Upcoming visits</h2>
         {bookings.length ? <ul className="member-timeline">{bookings.map(item => <li key={item.id}><b>{item.name}</b><p>{item.date} · {guestCount(demo.bookings[item.id])} · {demo.visitStatuses[item.id] ?? 'Requested'}</p></li>)}</ul> : <p>No bookings yet. Guided visits can be reserved in advance.</p>}
         <a className="text-link" href="#/member/experiences">Browse farm visits →</a>

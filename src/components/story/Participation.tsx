@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { Icon } from '../UI'
+import { Art, ArtBadge } from '../UI'
 
 const presets = [
   ['Keep all', 0],
@@ -40,8 +40,8 @@ export function GivingFlow() {
     <p className="eyebrow accent">PROPOSED OPERATIONAL MODEL</p>
     <h3>What happens to donated harvest?</h3>
     <ol className="giving-steps">
-      <li><Icon name="heart" size={21} /><div><strong>Members donate available produce</strong><p>The farm or platform receives the donated share.</p></div></li>
-      <li><Icon name="leaf" size={21} /><div><strong>The farm or platform coordinates its use</strong>
+      <li><ArtBadge name="gift" size={56} /><div><strong>Members donate available produce</strong><p>The farm or platform receives the donated share.</p></div></li>
+      <li><ArtBadge name="dates" size={56} /><div><strong>The farm or platform coordinates its use</strong>
         <ul><li>Distribute produce directly through authorised community organisations.</li>
           <li>Sell it through the public marketplace and potentially use the proceeds for farm maintenance, farm development or authorised charitable programmes.</li></ul>
       </div></li>
@@ -57,6 +57,7 @@ export function ClubPreview() {
   const [choice, setChoice] = useState('')
   const [vote, setVote] = useState('')
   return <form className="club-preview" onSubmit={event => { event.preventDefault(); if (choice) setVote(choice) }}>
+    <Art name="fruit" size={96} className="club-art" />
     <fieldset>
       <legend>What should the farm grow next?</legend>
       <p className="hint">Try a fictional club poll.</p>

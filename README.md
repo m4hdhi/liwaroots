@@ -116,6 +116,7 @@ Family fulfilment and donation distribution progress independently. **My Impact*
 | Farm operations | Project and care edits, harvest batch preparation, independent family fulfilment and donation coordination |
 | Visits and community | Booking requests with capacity limits, farm confirmations, guided activities, tastings, crop and product voting with live tallies |
 | Feedback | Rating and comment form in both portals, stored for pilot evidence |
+| Guided tour | First-visit welcome panel, a seven-step tour of the home page with spotlight and animated 3D frames, short Member and Farmer portal tours; restart any time with "Take a tour" or "Tour" |
 
 ## Community impact
 
@@ -152,17 +153,17 @@ Captured from the production build of the working prototype. The harvest request
 
 | Public experience | |
 | --- | --- |
-| **Storytelling landing page**<br>![Liwa Roots landing page with the animated 3D farm](docs/screenshots/landing.webp) | **Interactive farm map**<br>![Isometric demo farm map with the Sunrise palm selected](docs/screenshots/map.webp) |
-| **Public marketplace**<br>![Farm shop with a photo header, category chips and product cards with illustrative photos](docs/screenshots/marketplace.webp) | **Digital Farm Passport**<br>![Sunrise passport with project details, seasonal cycle and care notes](docs/screenshots/passport.webp) |
+| **Storytelling landing page**<br>![Liwa Roots landing page with the animated 3D farm](docs/screenshots/landing.webp) | **Interactive farm map**<br>![3D farm map rendered from the project's own model, with the Sunrise palm selected](docs/screenshots/map.webp) |
+| **Public marketplace**<br>![Farm shop with a photo header, colour-coded category chips and product cards with illustrative photos](docs/screenshots/marketplace.webp) | **Digital Farm Passport**<br>![Sunrise passport with project details, seasonal cycle and care notes](docs/screenshots/passport.webp) |
 
 | Member and farmer experience | |
 | --- | --- |
-| **Member Dashboard**<br>![Personalised Member overview with project and harvest summaries](docs/screenshots/member.webp) | **My Harvest**<br>![Ready Khalas dates and Sidr honey batches in the Member harvest catalogue](docs/screenshots/member-harvest.webp) |
-| **Farmer Dashboard**<br>![Farmer daily cockpit with a greeting, the farm photo and today's to-dos as action cards](docs/screenshots/farmer.webp) | **Harvest & Giving**<br>![Farmer harvest request showing separate family and community allocations](docs/screenshots/farmer-harvest.webp) |
+| **Member Dashboard**<br>![Personalised Member overview with 3D quick links, project and harvest summaries](docs/screenshots/member.webp) | **My Harvest**<br>![Ready Khalas dates and Sidr honey batches in the Member harvest catalogue](docs/screenshots/member-harvest.webp) |
+| **Farmer Dashboard**<br>![Farmer daily cockpit with a greeting, the farm photo and today's to-dos as action cards with 3D pictures](docs/screenshots/farmer.webp) | **Harvest & Giving**<br>![Farmer harvest request showing separate family and community allocations](docs/screenshots/farmer-harvest.webp) |
 
 ## Technology stack
 
-- **React and TypeScript** for typed interface components. **Vite** for development and the static build. Relative asset paths and hash routing support GitHub Pages and direct links.
+- **React and TypeScript** for typed interface components, set in self-hosted **Plus Jakarta Sans** (SIL Open Font License). **Vite** for development and the static build. Relative asset paths and hash routing support GitHub Pages and direct links.
 - **Node.js 22, Hono and TypeScript** for the API in `server/`, with **zod** validation on every request.
 - **SQLite** (better-sqlite3, WAL mode) with numbered SQL migrations.
 - **Server-sent events** for live updates, **Vitest** for business-rule and flow tests, and a **Docker** image for deployment.

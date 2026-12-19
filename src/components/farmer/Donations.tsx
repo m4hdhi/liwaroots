@@ -3,7 +3,7 @@ import { farmData } from '../../data/farm'
 import { splitHarvest, weight } from '../../data/harvest'
 import type { Demo } from '../../data/useDemo'
 import { Stats } from '../../layouts/Portal'
-import { Dialog } from '../UI'
+import { Dialog, EmptyArt } from '../UI'
 
 export function Donations({ demo, farm }: { demo: Demo; farm: string }) {
   const { donations, donationGrams } = farmData(demo, farm)
@@ -17,7 +17,7 @@ export function Donations({ demo, farm }: { demo: Demo; farm: string }) {
     <Stats values={[[weight(donationGrams('Allocated')), 'Allocated · awaiting processing'],
       [weight(donationGrams('Processing')), 'Processing'], [weight(donationGrams('Completed')), 'Distributed']]} />
     <p className="farmer-giving-note">The farm coordinates direct food support through authorised organisations or proposed marketplace sales for farm sustainability and authorised charitable programmes. Members receive no financial returns.</p>
-    {!donations.length && <p className="farmer-empty">No donated batches for this farm yet. Member harvest allocations appear here.</p>}
+    {!donations.length && <EmptyArt name="gift" title="No donated batches yet"><p>Member harvest allocations appear here.</p></EmptyArt>}
     <div className="card-grid">{donations.map(({ batch, donation, project }) => <article className="tile" key={batch.id}>
       <p className="eyebrow accent">{batch.id} · {donation.status}</p>
       <h2><bdi>{project.name}</bdi></h2><p>{weight(batch.allocation.givingGrams)} donated</p>

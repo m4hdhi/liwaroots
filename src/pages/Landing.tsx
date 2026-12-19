@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { Icon } from '../components/UI'
+import { Art, ArtBadge, Icon } from '../components/UI'
 import { FarmMap, PlantPassport } from '../components/story/FarmStory'
 import { ClubPreview, GivingFlow, HarvestPreview } from '../components/story/Participation'
 import { FilmBand } from '../components/story/FilmBand'
 import { RootsStory } from '../components/story/RootsStory'
 import { StoryImage } from '../components/story/StoryImage'
 import { LiveImpact } from '../components/story/LiveImpact'
+import { HomeTour } from '../components/tours'
 import { storyPlants, type StoryPlant } from '../data/story'
 import { Header, PublicFooter } from './Public'
 import '../styles/story.css'
@@ -145,13 +146,13 @@ export function Landing() {
 
     <section className="wrap home-space home-more" id="more" aria-labelledby="more-title">
       <h2 id="more-title">More details</h2>
-      <details id="membership"><summary>Ways to follow a plant</summary>
+      <details id="membership"><summary><span className="more-title"><ArtBadge name="palm" size={52} />Ways to follow a plant</span></summary>
         <div className="more-body">
           <dl className="editorial-list">{memberships.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
           <p className="hint">Membership is participation in a farm programme. Land ownership stays with the farm, and harvest depends on actual production.</p>
         </div>
       </details>
-      <details id="programmes"><summary>Family and school programmes</summary>
+      <details id="programmes"><summary><span className="more-title"><ArtBadge name="family" size={52} />Family and school programmes</span></summary>
         <div className="more-body programme-cards">{programmes.map(programme => <article className="programme-card" key={programme.title}>
           <StoryImage file={programme.photo} alt={programme.alt} className="programme-photo" />
           <div className="programme-copy"><h3>{programme.title}</h3><p>{programme.audience}</p>
@@ -159,8 +160,8 @@ export function Landing() {
           </div>
         </article>)}</div>
       </details>
-      <details id="giving"><summary>What happens to donated harvest</summary><div className="more-body"><GivingFlow /></div></details>
-      <details id="benefits"><summary>Who could benefit</summary>
+      <details id="giving"><summary><span className="more-title"><ArtBadge name="gift" size={52} />What happens to donated harvest</span></summary><div className="more-body"><GivingFlow /></div></details>
+      <details id="benefits"><summary><span className="more-title"><ArtBadge name="beehive" size={52} />Who could benefit</span></summary>
         <div className="more-body"><p className="hint">These are potential benefits of the Liwa Roots concept.</p>
           <dl className="editorial-list">
             <div><dt>Farmers</dt><dd>Build longer relationships with households and find new channels for seasonal produce.</dd></div>
@@ -173,10 +174,13 @@ export function Landing() {
       </details>
     </section>
 
-    <section className="approach story-cta" id="start"><div className="wrap" data-reveal>
-      <h2>Try it yourself.</h2>
-      <p>Fictional farms, your own private demo. Photos and film are AI-generated.</p>
-      <div className="actions"><a className="button light" href="#/member">Member demo <Icon name="arrow" size={17} /></a><a className="button light" href="#/farmer">Farmer demo <Icon name="arrow" size={17} /></a><a className="button glass" href="#/login">Sign in or join <Icon name="arrow" size={17} /></a></div>
+    <section className="approach story-cta" id="start"><div className="wrap cta-grid" data-reveal>
+      <div>
+        <h2>Try it yourself.</h2>
+        <p>Fictional farms, your own private demo. Photos and film are AI-generated.</p>
+        <div className="actions"><a className="button light" href="#/member">Member demo <Icon name="arrow" size={17} /></a><a className="button light" href="#/farmer">Farmer demo <Icon name="arrow" size={17} /></a><a className="button glass" href="#/login">Sign in or join <Icon name="arrow" size={17} /></a></div>
+      </div>
+      <div className="cta-art" aria-hidden="true"><Art name="gate" size={320} small={false} /><Art name="family" size={240} small={false} /></div>
     </div></section>
-  </main><PublicFooter /></>
+  </main><PublicFooter /><HomeTour /></>
 }

@@ -3,6 +3,7 @@ import { isAllocated, weight } from '../../data/harvest'
 import { projectName, memberProjects } from '../../data/projects'
 import type { Demo } from '../../data/useDemo'
 import { StoryImage } from '../story/StoryImage'
+import { EmptyArt } from '../UI'
 
 export function HarvestRequests({ demo, farm }: { demo: Demo; farm: string }) {
   const { batches, projects } = farmData(demo, farm)
@@ -38,9 +39,9 @@ export function HarvestRequests({ demo, farm }: { demo: Demo; farm: string }) {
           </div>
         </div>
       </article>
-    })}</div> : <div className="farmer-empty tile"><h2>No harvest requests yet</h2>
-      <p>Allocate a ready batch in the Member Portal, then return here to process the request.</p>
+    })}</div> : <EmptyArt name="dates" title="No harvest requests yet">
+      <p>Allocate a ready batch in the Member Portal, then come back here.</p>
       <a className="text-link" href="#/member/harvest">Open Member harvest →</a>
-    </div>}
+    </EmptyArt>}
   </section>
 }

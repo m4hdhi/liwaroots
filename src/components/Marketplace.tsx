@@ -4,7 +4,7 @@ import { fulfilments } from '../data/harvest'
 import type { Demo } from '../data/useDemo'
 import { AddressField, ContactField, demoDeliveryHint } from './DeliveryFields'
 import { ProductCatalog, ProductImage } from './ProductCatalog'
-import { Dialog, Icon, Select } from './UI'
+import { ArtBadge, Dialog, Icon, Select } from './UI'
 
 export function Marketplace({ demo, heading, empty, onOrder }: {
   demo: Demo
@@ -45,7 +45,7 @@ export function Marketplace({ demo, heading, empty, onOrder }: {
     </div>}
     {showCart && <Dialog title="Shopping cart" className="cart-dialog" close={() => setShowCart(false)}>
       {items.length === 0 && <div className="cart-empty">
-        <span className="feature-icon"><Icon name="basket" size={22} /></span>
+        <ArtBadge name="dates" size={84} />
         <p><strong>Your cart is empty.</strong></p>
         <p className="hint">Add dates, honey or seasonal produce from the farms.</p>
         <button type="button" className="button small secondary" onClick={() => setShowCart(false)}>Browse products</button>

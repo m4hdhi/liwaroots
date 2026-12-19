@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { api, type Role } from '../api/client'
 import type { Demo } from '../data/useDemo'
-import { Dialog, Icon } from './UI'
+import { ArtBadge, Dialog, Icon } from './UI'
 
 type Mode = 'demo' | 'signin' | 'signup'
 
@@ -41,8 +41,8 @@ export function AccountPanel({ demo, destination }: { demo: Demo; destination?: 
   }
 
   const roles = <fieldset className="role-options"><legend className="sr-only">Role</legend>
-    <label><input type="radio" name="role" checked={role === 'member'} onChange={() => setRole('member')} /><Icon name="palm" /><span><strong>Member</strong><small>Follow farm projects, share a harvest, order and book visits.</small></span></label>
-    <label><input type="radio" name="role" checked={role === 'farmer'} onChange={() => setRole('farmer')} /><Icon name="leaf" /><span><strong>Farmer</strong><small>Manage projects, harvests, orders and visits.</small></span></label>
+    <label><input type="radio" name="role" checked={role === 'member'} onChange={() => setRole('member')} /><ArtBadge name="family" size={52} /><span><strong>Member</strong><small>Follow farm projects, share a harvest, order and book visits.</small></span></label>
+    <label><input type="radio" name="role" checked={role === 'farmer'} onChange={() => setRole('farmer')} /><ArtBadge name="palm" size={52} /><span><strong>Farmer</strong><small>Manage projects, harvests, orders and visits.</small></span></label>
   </fieldset>
 
   return <section className="login-panel">

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { AccountPanel } from '../components/Account'
-import { Brand, Icon } from '../components/UI'
+import { Art, ArtBadge, Brand, Icon } from '../components/UI'
 import { Marketplace } from '../components/Marketplace'
+import { TourButton, startHomeTour } from '../components/tours'
 import type { OrderFulfilment } from '../data/demo'
 import type { Demo } from '../data/useDemo'
 
@@ -10,8 +11,9 @@ export function Header({ showDemoLink = true, portal }: { showDemoLink?: boolean
   return <header className="public-header"><div className="public-nav">
     <Brand />
     <nav aria-label="Main navigation"><a href="#/explore">Explore</a><a href="#/about">Our mission</a><a href="#/marketplace">Marketplace</a></nav>
-    {portal ? <a className="button small" href={portal}>Back to my portal <Icon name="arrow" size={16} /></a>
-      : showDemoLink && <a className="button small" href="#/login">Open demo <Icon name="arrow" size={16} /></a>}
+    <div className="header-actions"><TourButton onClick={startHomeTour} />
+      {portal ? <a className="button small" href={portal}>Back to my portal <Icon name="arrow" size={16} /></a>
+        : showDemoLink && <a className="button small" href="#/login">Open demo <Icon name="arrow" size={16} /></a>}</div>
   </div></header>
 }
 
@@ -37,8 +39,8 @@ export function PublicMarketplace({ demo }: { demo: Demo }) {
             <h1>Public marketplace</h1>
             <p>Dates, honey and seasonal produce, straight from independent Liwa farms. No membership or login required.</p>
             <ul className="market-promises">
-              <li><Icon name="building" size={18} /> Collect at the farm or get it delivered</li>
-              <li><Icon name="receipt" size={18} /> Pay the farm at collection or delivery</li>
+              <li><ArtBadge name="gate" size={44} /> Collect at the farm or get it delivered</li>
+              <li><ArtBadge name="gift" size={44} /> Pay the farm at collection or delivery</li>
             </ul>
             <div className="actions">{cart}</div>
           </div>
@@ -49,7 +51,7 @@ export function PublicMarketplace({ demo }: { demo: Demo }) {
         </header>
         <p className="market-honesty">Farms marked as illustrative in this pilot are fictional. Product photos are AI-generated illustrations.</p>
         {placed && <div className="market-placed" role="status">
-          <span className="feature-icon"><Icon name="receipt" size={21} /></span>
+          <ArtBadge name="gift" size={64} />
           <p>
             <strong>{placed.orderIds.length === 1 ? 'Order' : 'Orders'} {orderNumbers} sent to the farm for {placed.fulfilment === 'Home delivery' ? 'home delivery' : 'collection at the farm'}.</strong>
             {' '}Keep the number for any questions. You pay at {placed.fulfilment === 'Home delivery' ? 'delivery' : 'collection'}; no online payment was taken.
@@ -60,7 +62,12 @@ export function PublicMarketplace({ demo }: { demo: Demo }) {
       </>} />
     <section className="market-details">
       <h2>From the farm to your table</h2>
-      <p>The marketplace concept includes seasonal farm boxes, gift collections and institutional orders for schools and local businesses. In a future service, farms could offer home delivery or collection at the farm.</p>
+      <ol className="market-steps">
+        <li className="tone-leaf"><Art name="palm" size={150} small={false} /><strong>1. The farm lists its harvest</strong><span>Dates, honey and fresh produce.</span></li>
+        <li className="tone-pom"><Art name="gift" size={150} small={false} /><strong>2. You order</strong><span>No login or membership needed.</span></li>
+        <li className="tone-sky"><Art name="family" size={150} small={false} /><strong>3. Collect or get it delivered</strong><span>Pay the farm when you get it.</span></li>
+      </ol>
+      <p className="hint">Seasonal farm boxes, gift collections and orders for schools and businesses are ideas for a future service.</p>
       <div className="actions"><a className="button secondary" href="#/story/marketplace">Back to the marketplace story</a><a className="text-link" href="#/member/orders">Review my orders →</a></div>
     </section>
   </main><PublicFooter /></>

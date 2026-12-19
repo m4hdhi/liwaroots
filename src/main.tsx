@@ -7,6 +7,7 @@ import { Login, PublicMarketplace } from './pages/Public'
 import { Landing } from './pages/Landing'
 import { Member } from './pages/Member'
 import { Farmer, farmerRedirects } from './pages/Farmer'
+import '@fontsource-variable/plus-jakarta-sans'
 import './styles/main.css'
 
 const currentRoute = () => window.location.hash.replace(/^#\/?/, '')

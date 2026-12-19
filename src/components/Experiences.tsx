@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { guestCount, type Role } from '../data/demo'
 import type { Demo } from '../data/useDemo'
 import { PageHeading, Tile } from '../layouts/Portal'
-import { Dialog, Select } from './UI'
+import { Dialog, EmptyArt, Select } from './UI'
 import { StoryImage } from './story/StoryImage'
 
 const photos: Record<string, [string, string]> = {
@@ -23,7 +23,7 @@ export function FarmerVisits({ demo, farm }: { demo: Demo; farm: string }) {
   const calendar = schedule.filter(item => !upcoming.includes(item))
   return <><PageHeading title="Farm Visits" description="Review bookings for family visits, educational excursions and farm events." />
     <section><h2>Upcoming bookings</h2>
-      {!upcoming.length && <p className="tile">No upcoming bookings for this farm yet.</p>}
+      {!upcoming.length && <EmptyArt name="calendar" title="No upcoming bookings"><p>Bookings for this farm appear here.</p></EmptyArt>}
       <ul className="farmer-list">{upcoming.map(item => {
         const status = demo.visitStatuses[item.id] ?? 'Requested'
         return <li key={item.id}><div><p className="eyebrow accent">{item.date}</p><strong>{item.name}</strong>

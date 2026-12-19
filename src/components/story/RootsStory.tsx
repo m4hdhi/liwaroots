@@ -62,7 +62,7 @@ export function RootsStory() {
       </div>
     </div>
     <div className="roots-copy wrap">
-      <h1>Good things <em>grow together.</em></h1>
+      <h1>Good things <span className="accent">grow together.</span></h1>
       <p>A farm to come back to, every season.</p>
       <div className="actions">
         <a className="button" href="#/login">Open demo <Icon name="arrow" size={17} /></a>

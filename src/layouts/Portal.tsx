@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Feedback, ShareDevice } from '../components/Account'
-import { Brand, Icon } from '../components/UI'
+import { ArtBadge, Brand, Icon, type ArtName } from '../components/UI'
+import { TourButton, usePortalTour } from '../components/tours'
 import type { Role } from '../data/demo'
 import type { Demo } from '../data/useDemo'
 
@@ -27,6 +28,7 @@ export function Portal({ role, page, demo, children }: { role: Role; page: strin
   const [open, setOpen] = useState(false)
   const { notice, session } = demo
   const sandbox = session?.workspace.kind === 'demo'
+  const tour = usePortalTour(role, sandbox, setOpen)
   const expires = session?.workspace.expiresAt ? new Date(session.workspace.expiresAt).toLocaleDateString('en-AE', { day: 'numeric', month: 'short' }) : undefined
   function switchRole() {
     const next = demo.switchRole()
@@ -52,6 +54,7 @@ export function Portal({ role, page, demo, children }: { role: Role; page: strin
         <div className="portal-session">
           <span className={`badge ${sandbox ? '' : 'live'}`} title={sandbox ? 'A private sandbox with fictional farms. Changes are saved on the server.' : 'Real accounts on the Liwa Roots network.'}>
             {sandbox ? `Demo sandbox${expires ? ` · until ${expires}` : ''}` : 'Live network'}</span>
+          <TourButton onClick={tour.restart} text="Tour" label={`Take a tour of the ${role} portal`} />
           <ShareDevice demo={demo} />
         </div>
       </div>
@@ -59,6 +62,7 @@ export function Portal({ role, page, demo, children }: { role: Role; page: strin
       {children}
       <Feedback demo={demo} page={page} />
     </main>
+    {tour.view}
   </div>
 }
 
@@ -71,9 +75,9 @@ export function Stats({ values }: { values: [string | number, string][] }) {
   return <div className="stats">{values.map(([value, label]) => <div className="stat" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
 }
 
-export function Tile({ title, meta, detail, icon, children }: { title: string; meta?: string; detail?: string; icon?: string; children?: ReactNode }) {
+export function Tile({ title, meta, detail, icon, art, children }: { title: string; meta?: string; detail?: string; icon?: string; art?: ArtName; children?: ReactNode }) {
   return <article className="tile">
-    {icon && <span className="feature-icon"><Icon name={icon} size={21} /></span>}
+    {(icon || art) && <ArtBadge icon={icon} name={art} />}
     {meta && <p className="tile-meta">{meta}</p>}
     <h2><bdi>{title}</bdi></h2>{detail && <p>{detail}</p>}{children}
   </article>

@@ -63,7 +63,11 @@ Added 16 December 2026. The team generated the picture, logo and film with AI to
 
 ## README screenshots
 
-The eight WebP files in `docs/screenshots/` were captured from the working app in Chromium at 1440 × 940 and optimised for the README. The Harvest & Giving screenshot records an allocation created in the demo browser session.
+The eight WebP files in `docs/screenshots/` were captured from the working app in Chromium at 1440 × 940 and optimised for the README (`cwebp -q 82`). The Harvest & Giving screenshot records an allocation created in the demo browser session. All eight were retaken on 2026-12-19 after the switch to Plus Jakarta Sans and capital-letter headings.
+
+## Font
+
+Plus Jakarta Sans (variable), © 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans), licensed under the SIL Open Font License 1.1. It is bundled from the npm package `@fontsource-variable/plus-jakarta-sans` and served with the site; the license text ships in that package.
 
 ## 3D scene on the home page
 
@@ -71,3 +75,23 @@ The eight WebP files in `docs/screenshots/` were captured from the working app i
 |---|---|---|
 | `src/three/roots-farm.ts`, `src/three/farm-kit.ts` | Original low-poly geometry built in code for Liwa Roots. No external model files are used. | Animated first screen showing a visit, a followed palm, a shared harvest and a return visit. The farm and people are fictional. |
 | `three` 0.187 | Bundled dependency under the MIT licence. | Draws the 3D scene. |
+
+## 3D pictures (stills)
+
+Added 19 December 2026. All files in `public/images/3d/` are still renders of original low-poly models built in code for Liwa Roots with the same kit as the home scene (`src/three/farm-kit.ts`). No external model files, textures or AI image tools were used. They show a fictional farm.
+
+| Asset in `public/images/3d/` | Model | Use |
+|---|---|---|
+| `farm.webp` | One block of desert with a palm grove, an orchard, herb beds, beehives and a farmhouse | Tap-a-plant farm map (home, Member projects, Farmer farm map). The plant buttons sit on the projected positions of the modelled plants. |
+| `palm.webp` | Date palm with date clusters on a round sand base | Palm projects, plant details, login role, "More details" |
+| `seedling.webp` | Terracotta pot with a young plant | Leaf/seedling projects, community crop vote |
+| `dates.webp` | Wooden crate of dates with a label | Orders, harvest, empty states |
+| `honey.webp` | Honey jar with honeycomb and dipper | Community vote on the next farm product |
+| `beehive.webp` | Three-box beehive with bees | Beehive projects, "Who could benefit" |
+| `family.webp` | A visiting family with a basket of dates | Visits, family fulfilment, marketplace step 3, login role |
+| `gate.webp` | Farm gate between two palms | Education/school tiles, marketplace collection, closing call to action |
+| `calendar.webp` | Desk calendar with a visit ticket | Visits and events, empty booking states |
+| `gift.webp` | Gift crate with dates, honey and a ribbon | Giving, donations, marketplace step 2 |
+| `fruit.webp` | Bowl of pomegranates, figs and citrus | Fruit projects, community vote |
+
+Each model has a full version (640 × 640, or 1384 × 1042 for the farm) and a `-sm` version (192 × 192) for icon tiles. To render them again: run the dev server, open `tools/render-3d/index.html?prop=<name>&w=640&h=640` (or `prop=farm&w=2000&h=1250`) in a browser, screenshot the canvas with a transparent background, crop to the visible model and convert with `cwebp -q 80 -alpha_q 85`. The tool folder is not part of the production build. The page prints the farm's plant positions, which are stored as percentages in `src/data/story.ts`.
